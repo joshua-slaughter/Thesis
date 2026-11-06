@@ -1,0 +1,62 @@
+\chapter{Conclusion}\label{chap:conclusion}
+
+This thesis addressed the challenge of identifying genetic effects on disease risk under conditions where standard parametric assumptions may fail, with application to Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS).
+The work presented here makes two main contributions: the application of semi-parametric frameworks that enable robust estimation of genetic effects while minimising bias from model misspecification into GWAS, and the first replicated genetic associations for ME/CFS.
+
+\section{Identification of Genetic Effects on Disease Risk in Biased Sampling Regimes}
+
+Chapter~\ref{chap:targeted-learning} adapted the theoretical foundations for semi-parametric efficient estimation of genetic effects, formalising the targeted learning framework as applied to genome-wide association studies.
+Traditional GWAS methods, while computationally efficient, impose parametric assumptions on the outcome model that may not hold in practice.
+By targeting the efficient influence function directly and employing data-adaptive machine learning for nuisance parameter estimation, targeted minimum loss-based estimation (TMLE) achieves asymptotic efficiency while remaining robust to model misspecification.
+
+A particular contribution of this work was the development of case-control weighted TMLE for replication studies, addressing the practical challenge that replication cohorts often have different case-control ratios than the target population of scientific interest.
+By incorporating inverse probability of sampling weights, the framework enables valid transport of causal inferences across cohorts with different sampling designs.
+
+Chapter~\ref{chap:targene} presented TarGene, a scalable implementation of these methods in a bioinformatics pipeline.
+Built on the Julia programming language and the Nextflow workflow management system, TarGene makes semi-parametric efficient estimation accessible for genome-wide analyses comprising hundreds of thousands of variants.
+The core estimation routines are implemented in TMLE.jl, an open-source Julia package that provides a general-purpose interface for targeted learning.
+
+\section{Elucidating the Underlying Biology of ME/CFS}
+
+Chapter~\ref{chap:biobank-mecfs} applied the semi-parametric GWAS framework to ME/CFS using data from the UK Biobank and All of Us Research Program.
+By constructing case and control phenotypes from multiple lines of evidence (diagnostic codes, self-report data, symptom questionnaires, and overall health ratings), we identified 183 variants significantly associated with ME/CFS risk in the discovery cohort after controlling the false discovery rate.
+Of these, seven variants were replicated in effect in at least one of two independent replication cohorts.
+
+Fine-mapping and colocalisation analyses prioritised a risk locus on chromosome 13 that colocalises with expression of \textit{CLYBL} in putamen brain tissue ($PP.H4 = 0.99$).
+This gene participates in mitochondrial vitamin B12 metabolism and the degradation of itaconate-derived intermediates, pathways that have been previously hypothesised to contribute to ME/CFS pathophysiology.
+The tissue specificity of this association in the putamen suggests that neurological mechanisms may underlie at least part of ME/CFS aetiology.
+
+\section{Limitations and Future Directions}
+
+The absence of post-exertional malaise data in UKB and AoU means our case definitions may capture broader chronic fatigue phenotypes rather than ME/CFS specifically.
+The modest sizes of our replication cohorts limited statistical power to detect variants with small true effects.
+Our analyses were restricted to European ancestry participants, limiting generalisability to other populations.
+And whilst TMLE provides robustness to model misspecification, our estimates remain subject to residual confounding from unmeasured variables.
+
+A practical limitation of the TarGene framework is its computational burden relative to conventional GWAS methods.
+Semi-parametric estimation requires fitting both outcome and propensity score models for each allelic transition, resulting in up to six model fits per biallelic locus when using machine learning algorithms for nuisance estimation.
+While parallelisation across high-performance computing clusters makes genome-wide analyses feasible, the computational cost remains substantially higher than parametric alternatives.
+
+These limitations point to natural directions for future research.
+Replication in larger, well-phenotyped ME/CFS cohorts such as DecodeME would clarify whether the associations identified here generalise to clinically diagnosed ME/CFS defined by criteria requiring post-exertional malaise.
+Extension of the semi-parametric framework to diverse ancestry populations would improve equity in ME/CFS research and potentially reveal population-specific genetic architecture.
+Functional validation of the \textit{CLYBL} association through cellular and animal models would elucidate the biological mechanisms connecting this locus to ME/CFS risk.
+
+\section{Contributions}
+
+This thesis makes the following contributions:
+
+\begin{enumerate}
+    \item \textbf{Theoretical framework for semi-parametric GWAS}: Development of a targeted learning pipeline and software for genome-wide association studies that provides asymptotic efficiency and double robustness, enabling valid inference under model misspecification.
+
+    \item \textbf{Open-source software}: Implementation of these methods in TarGene, a scalable Nextflow pipeline for genome-wide semi-parametric estimation, and TMLE.jl, a general-purpose Julia package for targeted learning.
+
+    \item \textbf{First replicated genetic associations for ME/CFS}: Identification of seven genetic variants associated with ME/CFS risk that replicate across independent cohorts.
+
+    \item \textbf{Biological insights into ME/CFS aetiology}: Prioritisation of \textit{CLYBL} as a candidate gene through colocalisation with putamen eQTLs, potentially implicating mitochondrial metabolism and itaconate degradation pathways in ME/CFS aetiology.
+
+    \item \textbf{Case-control weighted TMLE for replication}: Extension of the semi-parametric estimation framework to accommodate biased sampling designs, enabling transport of causal inferences across cohorts with different case-control ratios.
+    However, application to real genomic data warrants further investigation and continued work.
+\end{enumerate}
+
+These contributions advance both the methodological tools available for GWAS and our understanding of the biological basis of ME/CFS.

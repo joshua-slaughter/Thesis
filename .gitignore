@@ -1,0 +1,39 @@
+# --- LaTeX build output ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.dvi
+*.nav
+*.snm
+*.idx
+*.ilg
+*.ind
+
+# Compiled PDF (rebuild from source; remove this line to track it)
+/main.pdf
+
+# minted cache
+_minted-*/
+
+# --- Backups and archives ---
+*.bak
+*~
+*.zip
+eushield-normal-old.pdf
+
+# --- Editor / OS ---
+.DS_Store
+Thumbs.db
+*.swp

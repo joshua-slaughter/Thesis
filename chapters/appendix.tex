@@ -1,0 +1,238 @@
+\appendix
+\chapter{Simulation Details}\label{app:simulations}
+
+\section{Model Misspecification Bias}\label{app:misspecification}
+This section specifies the simulation underlying Figure~\ref{fig:misspecification-bias}, which illustrates the asymptotic behaviour of a parametric plug-in estimator against a targeted estimator sharing the same initial fit.
+The purpose of the simulation is to demonstrate that model misspecification bias does not diminish with sample size, and that the targeted update step removes it.
+The quantities referred to below, in particular the outcome regression $Q$, the treatment mechanism $g$, and the targeting step, are defined in Sections~\ref{sec:semi-parametric} and~\ref{sec:tmle}.
+
+\subsection{Data-Generating Process}
+The observed data unit is $O = (W_1, W_2, W_3, A, Y) \sim P_0$, where $W_1$, $W_2$ and $W_3$ are baseline covariates, $A \in \{0,1\}$ is a binary treatment, and $Y \in \{0,1\}$ is a binary outcome.
+Covariates are drawn independently as $W_1 \sim \mathrm{Uniform}(-2, 2)$, $W_2 \sim \mathrm{Bernoulli}(0.5)$, and $W_3$ as a standard normal truncated to $[-2.5, 2.5]$.
+The treatment mechanism is
+\begin{equation}
+\begin{split}
+    g_0(W) = P(A = 1 \mid W) = \operatorname{expit}\big(&-0.20 + 0.30 W_2 + 0.50 W_3 \\
+    &+ 0.25 \sin(1.5 W_1) + 0.10\left(W_1^2 - \tfrac{4}{3}\right)\big)
+\end{split}
+\label{eq:app_g0}
+\end{equation}
+and the outcome regression is
+\begin{equation}
+\begin{split}
+    \bar{Q}_0(A, W) = \mathbb{E}[Y \mid A, W] = \operatorname{expit}\big(&-1.50 + 0.80 A + 1.50 \sin(1.5 W_1) \\
+    &+ 0.70 W_1^2 - 0.40 W_3^2 + 0.90 A W_3 + 0.40 W_2\big)
+\end{split}
+\label{eq:app_Q0}
+\end{equation}
+The target parameter is the marginal risk difference, $\psi_0 = \mathbb{E}_W\left[\bar{Q}_0(1, W) - \bar{Q}_0(0, W)\right]$, evaluated by Monte Carlo integration over $4 \times 10^6$ covariate draws to give $\psi_0 = 0.1381$.
+
+Three features of this specification are deliberate.
+First, both $g_0$ and $\bar{Q}_0$ are non-linear in $W_1$, and the treatment mechanism depends on the same non-linear terms that the working outcome model omits.
+Confounding therefore operates through the part of the covariate space that the misspecified model cannot represent; where the omitted non-linearity lies in a covariate unrelated to treatment, the resulting bias is negligible.
+Second, the outcome regression contains an $A \times W_3$ interaction, so the treatment effect is heterogeneous across the covariate space.
+Third, the covariates $W_1$ and $W_3$ are bounded, which keeps the propensity score within approximately $[0.15, 0.84]$ across the covariate space, so that the behaviour illustrated is attributable to misspecification and not to weak overlap.
+
+\subsection{Estimators}
+Both estimators use the same initial estimate of the outcome regression, obtained by maximum likelihood from the main-terms logistic working model
+\begin{equation}
+    \bar{Q}_n(A, W) = \operatorname{expit}\!\left(\beta_0 + \beta_A A + \beta_1 W_1 + \beta_2 W_2 + \beta_3 W_3\right),
+    \label{eq:app_Qmis}
+\end{equation}
+which omits the sine, quadratic and interaction terms of \eqref{eq:app_Q0} and is therefore misspecified.
+This is the sense in which the two estimators share an initial fit: any difference between them is attributable to the targeting step alone.
+
+The parametric plug-in evaluates the target parameter directly at this fit, giving $\hat\psi_{\text{param}} = n^{-1}\sum_i \left[\bar{Q}_n(1, W_i) - \bar{Q}_n(0, W_i)\right]$.
+This is the g-computation estimator obtained from a misspecified outcome model, and corresponds to the model-first strategy described in Section~\ref{sec:association testing}.
+
+The targeted estimator fluctuates the same initial fit along the least favourable submodel before substitution.
+The treatment mechanism is estimated by maximum likelihood from the logistic working model
+\begin{equation}
+    g_n(W) = \operatorname{expit}\!\left(\alpha_0 + \alpha_2 W_2 + \alpha_3 W_3 + \alpha_4 \sin(1.5 W_1) + \alpha_5 W_1^2\right),
+    \label{eq:app_gcorrect}
+\end{equation}
+which contains the functional form of \eqref{eq:app_g0} and is therefore correctly specified.
+Estimates are truncated to $[0.01, 0.99]$, though this bound is not active given the overlap described above.
+The clever covariate is $H(A, W) = A / g_n(W) - (1 - A) / (1 - g_n(W))$, and the fluctuation parameter is obtained by maximum likelihood in the logistic submodel with $\operatorname{logit}\bar{Q}_n(A, W)$ as offset.
+Since only one nuisance function must be correctly specified for the targeted estimator to be consistent, and here it is the treatment mechanism, this simulation illustrates the double robustness property established in Section~\ref{sec:second-order-remainder}.
+Explicitly, the outcome regression is misspecified for both estimators, but only the parametric plug-in is biased by it.
+
+Both nuisance functions are fitted by maximum likelihood rather than by a machine learning library, so that the difference between the two estimators isolates the targeting step rather than reflecting differences in the flexibility of the initial fits.
+The rate conditions of Section~\ref{sec:remainder} are satisfied trivially here, since the correctly specified $g_n$ converges at the parametric rate.
+
+\subsection{Simulation Settings and Results}
+Sample sizes are $n \in \{500,\ 1000,\ 2000,\ 5000,\ 10000,\ 20000,\ 50000\}$, with $500$ replicates at each.
+Random number generation is seeded deterministically, so the results reported are exactly reproducible from the script accompanying this thesis.
+Results are given in Table~\ref{tab:app_misspec}.
+
+\begin{table}[H]
+    \centering
+    \caption{Bias and coverage of nominal $95\%$ confidence intervals for the parametric plug-in and the targeted estimator across sample size, over $500$ replicates at each $n$, with $\psi_0 = 0.1381$.
+    The bias of the parametric plug-in is constant in $n$ while its standard error shrinks at rate $n^{-1/2}$, so coverage degrades toward zero.
+    The targeted estimator, from the same initial fit, is unbiased and retains nominal coverage.}
+    \label{tab:app_misspec}
+    \begin{tabular}{lcccc}
+        \toprule
+        & \multicolumn{2}{c}{Bias} & \multicolumn{2}{c}{Coverage} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        $n$ & Parametric & Targeted & Parametric & Targeted \\
+        \midrule
+        500     & $+0.0292$ & $+0.0000$ & 0.900 & 0.968 \\
+        1{,}000  & $+0.0291$ & $+0.0006$ & 0.832 & 0.962 \\
+        2{,}000  & $+0.0268$ & $-0.0018$ & 0.754 & 0.964 \\
+        5{,}000  & $+0.0278$ & $-0.0008$ & 0.424 & 0.962 \\
+        10{,}000 & $+0.0289$ & $+0.0003$ & 0.156 & 0.960 \\
+        20{,}000 & $+0.0282$ & $-0.0005$ & 0.006 & 0.976 \\
+        50{,}000 & $+0.0287$ & $+0.0002$ & 0.000 & 0.946 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The bias of the parametric plug-in is $0.029$ at every sample size, approximately $21\%$ of $\psi_0$, and does not diminish as $n$ increases.
+Its standard error shrinks at rate $n^{-1/2}$, so the confidence intervals contract around a value that is not the target parameter and coverage falls from $0.900$ to zero.
+The targeted estimator has bias below $0.002$ throughout and retains coverage between $0.946$ and $0.976$.
+
+\chapter{Software Testing}
+\section{Unit Test} \label{sec:unit-test}
+\begin{minted}[
+    fontsize=\small,
+    frame=lines,
+    framesep=2mm,
+    breaklines
+]{julia}
+@testset "Test TMLE.gradient_and_estimate: case control weighting" 
+begin
+    ct_aggregate = [1, 2, 3, 4, 5, 6, 7]
+    gradient_Y_X = [1, 2, 3, 4, 5, 6, 7]
+    y            = [0, 1, 0, 1, 0, 0, 0]
+    weights      = [0.2, 0.8, 0.2, 0.8, 0.2, 0.2, 0.2]
+    q_0 = 0.8
+    q_0_bar_over_J = 0.2
+    gradient, point_estimate = TMLE.gradient_and_estimate(ct_aggregate, gradient_Y_X, y, weights)
+    @test point_estimate == 0.5*(
+        (q_0 * 2) + q_0_bar_over_J * (1 + 3) 
+        +
+        (q_0 * 4) + q_0_bar_over_J * (5 + 6)
+    )
+    @test gradient == [
+        (q_0 * (2 + 2)) + q_0_bar_over_J * ((1 + 1) + (3 + 3)),
+        (q_0 * (4 + 4)) + q_0_bar_over_J * ((5 + 5) + (6 + 6))
+    ] .- point_estimate
+end
+\end{minted}
+
+\section{Integration Test}\label{sec:integration-test}
+\begin{minted}[
+    fontsize=\small,
+    frame=lines,
+    framesep=2mm,
+    breaklines
+]{julia}
+@testset "Test Fluctuation in case-control weighted TMLE" 
+begin
+    Psi = ATE(
+        outcome=:Y,
+        treatment_confounders=(T=[:W],),
+        treatment_values=(T=(case=1, control=0),),
+    )
+    dataset = DataFrame(
+        T = categorical([1, 1, 0, 0, 0, 1, 1, 0]),
+        Y = categorical([0, 1, 0, 1, 0, 1, 1, 0]),
+        W = [0.20, 0.70, 0.10, 0.50, 0.80, 0.40, 0.55, 0.35]
+    )
+    eta = TMLE.CMRelevantFactors(
+        TMLE.ConditionalDistribution(:Y, [:T, :W]),
+        TMLE.ConditionalDistribution(:T, [:W])
+    )
+    prevalence_weights = TMLE.compute_prevalence_weights(
+        0.05,
+        dataset[!, :Y]
+    )
+    eta_hat = TMLE.CMRelevantFactorsEstimator(
+        models=Dict(
+            :Y => with_encoder(MLJGLMInterface.LinearBinaryClassifier()), 
+            :T => with_encoder(MLJGLMInterface.LinearBinaryClassifier())
+        ),
+        prevalence_weights
+    )
+    eta_hat_n = eta_hat(eta, dataset, verbosity = 0)
+    X = dataset[!, collect(eta_hat_n.outcome_mean.estimand.parents)]
+    y = dataset[!, eta_hat_n.outcome_mean.estimand.outcome]
+
+    fluctuation = TMLE.Fluctuation(Psi, eta_hat_n; weighted=false, 
+        prevalence_weights=prevalence_weights, max_iter=5)
+    machs, cache, report = MLJBase.fit(fluctuation, 0, X, y)
+    gradient = report.gradients[1]
+    @test mean(gradient) ≈ 0.0 atol=1e-4
+end
+\end{minted}
+
+\section{End-to-end Test} \label{sec:e2e-test}
+\begin{minted}[
+    fontsize=\small,
+    frame=lines,
+    framesep=2mm,
+    breaklines
+]{julia}
+@testset "CCW-TMLE bootstrapping test" begin
+    Random.seed!(42)
+    Npop = 2_000_000
+    # Simulate population
+    W = rand(Bernoulli(0.5), Npop)
+    etaA = -0.2 .+ 0.8 .* W
+    pA = 1 ./ (1 .+ exp.(-etaA))
+    A = rand.(Bernoulli.(pA))
+    alpha, beta, gamma = -3, log(2), log(1.5)
+    pY = pY_given_A_W(A, W; alpha=alpha, beta=beta, gamma=gamma)
+    Y = rand.(Bernoulli.(pY))
+    pop = DataFrame(W=W, A=A, Y=Y)
+    q0 = mean(pop.Y .== 1)
+
+    # Obtain the true risk difference (ATE)
+    true_rd = mean(pY_given_A_W(1, pop.W) .- pY_given_A_W(0, pop.W))
+
+    # Define ATE estimand
+    Psi = ATE(
+        outcome=:Y,
+        treatment_values=(A=(case=true, control=false),),
+        treatment_confounders=(A=[:W],)
+    )
+    # Standard TMLE (no prevalence correction)
+    tmle_std = Tmle(weighted=false)
+    # CCW-TMLE (with true prevalence)
+    tmle_ccw = Tmle(prevalence=q0, weighted=false)
+
+    # Draw a series of biased samples of size n_sample
+    n_sample = 10_000
+    cc_prev = 0.2
+    B = 30
+    ccw_tmle_results = Vector{Any}(undef, B)
+    std_tmle_results = Vector{Any}(undef, B)
+    ccw_coverage = Vector{Bool}(undef, B)
+    std_coverage = Vector{Bool}(undef, B)
+
+    for i in 1:B
+        sample = subsample_case_control(pop, n_sample, cc_prev, 
+            rng=Random.MersenneTwister(i))
+        std_result, _ = tmle_std(Psi, sample; verbosity=0)
+        ccw_result, _ = tmle_ccw(Psi, sample; verbosity=0)
+        std_tmle_results[i] = std_result.estimate
+        ccw_tmle_results[i] = ccw_result.estimate
+        # Compare bias: CCW-TMLE should be much less biased than standard TMLE
+        std_bias = abs(std_result.estimate - true_rd)
+        ccw_bias = abs(ccw_result.estimate - true_rd)
+        @test ccw_bias < std_bias / 2
+        # Retrieve coverage
+        lb, ub = confint(significance_test(ccw_result))
+        ccw_coverage[i] = lb < true_rd < ub
+        lb, ub = confint(significance_test(std_result))
+        std_coverage[i] = lb < true_rd < ub
+    end
+    # See if, on average, CCW-TMLE outperforms standard TMLE
+    @test (mean(ccw_tmle_results) - true_rd) < (mean(std_tmle_results) - true_rd)
+    # Test coverage is improved as well
+    @test mean(ccw_coverage) > mean(std_coverage)
+    @test mean(ccw_coverage) > 0.80
+end
+\end{minted}
+
