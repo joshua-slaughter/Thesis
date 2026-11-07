@@ -109,44 +109,101 @@
 \graphicspath{ {./images/} }
 
 %% Information about the title, etc.
-\title{Using Semi-Parametric Estimation to Generate Robust Evidence of Genetic Risk in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome}
+\title{Using Semi-Parametric Estimation to Generate Robust Evidence of Genetic
+Risk in Myalgic Encephalomyelitis/Chronic Fatigue Syndrome}
 \author{Joshua David Fiaklu Slaughter}
 
-\abstract{Genome-wide association studies (GWAS) have facilitated the discovery of thousands of genetic associations linked to human disease.
-Such associations provide key insights into disease aetiology through the identification of genomic regions containing likely-causal DNA variations.
-These genomic risk loci can then be used to inform medical interventions for disease prevention, treatment, or cures.
-However, the statistical models used in conventional GWAS approaches make strong assumptions on the data-generating procedure that governs disease risk leading to bias that can lead to spurious associations.
-This thesis advances GWAS methodology by applying a framework grounded in causal inference, mathematical statistics, and machine learning to construct semiparametric estimators that yield asymptotically unbiased estimates of genetic effects on human traits.
+\abstract{Genome-wide association studies (GWAS) have facilitated the discovery
+of thousands of genetic associations linked to human disease.
+Such associations provide key insights into disease aetiology through the
+identification of genomic regions containing likely-causal DNA variations.
+These genomic risk loci can then be used to inform medical interventions for
+disease prevention, treatment, or cures.
+However, the statistical models used in conventional GWAS approaches make strong
+assumptions on the data-generating procedure that governs disease risk leading
+to bias that can lead to spurious associations.
+This thesis advances GWAS methodology by applying a framework grounded in causal
+inference, mathematical statistics, and machine learning to construct
+semiparametric estimators that yield asymptotically unbiased estimates of
+genetic effects on human traits.
 
-We applied this bespoke estimation strategy to the field of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS) genetics, an area in which research has not yet produced robust evidence for genetic contribution to disease risk despite significant reported heritability estimates.
-ME/CFS is a female-biased, heterogeneous, chronic disease that presents with a wide range of debilitating symptoms, a largely unknown disease aetiology, and no effective treatment nor cure.
-Thus, the identification of ME/CFS risk variants remains a primary goal of the research area as their discovery can lead to an improved understanding of the biological mechanisms involved in ME/CFS pathogenesis.
-Furthermore, the independent replication of previously identified risk variant effects improves confidence in discoveries.
-However, due to the heterogenous presentation of ME/CFS, diagnosis of the condition remains a challenge to healthcare systems and subsequent misdiagnoses induce errors in disease research.
-To account for this, we performed analyses across several ME/CFS populations in the UK Biobank and the All of Us Research Program using multiple lines of evidence from biobank data to affirm ME/CFS status to uncover and replicate novel genetic associations with ME/CFS risk.
-Here, we successfully replicated genetic variant effects that contribute to ME/CFS risk across disjoint populations, marking the first instance of replicated genetic associations with the illness.
+We applied this bespoke estimation strategy to the field of Myalgic
+Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS) genetics, an area in which
+research has not yet produced robust evidence for genetic contribution to
+disease risk despite significant reported heritability estimates.
+ME/CFS is a female-biased, heterogeneous, chronic disease that presents with a
+wide range of debilitating symptoms, a largely unknown disease aetiology, and no
+effective treatment nor cure.
+Thus, the identification of ME/CFS risk variants remains a primary goal of the
+research area as their discovery can lead to an improved understanding of the
+biological mechanisms involved in ME/CFS pathogenesis.
+Furthermore, the independent replication of previously identified risk variant
+effects improves confidence in discoveries.
+However, due to the heterogenous presentation of ME/CFS, diagnosis of the
+condition remains a challenge to healthcare systems and subsequent misdiagnoses
+induce errors in disease research.
+To account for this, we performed analyses across several ME/CFS populations in
+the UK Biobank and the All of Us Research Program using multiple lines of
+evidence from biobank data to affirm ME/CFS status to uncover and replicate
+novel genetic associations with ME/CFS risk.
+Here, we successfully replicated genetic variant effects that contribute to
+ME/CFS risk across disjoint populations, marking the first instance of
+replicated genetic associations with the illness.
 
-For the construction of bias-minimised estimators, we adapted the Roadmap for causal and statistical estimation, henceforth referred to as ``the Roadmap'', for population genetics to establish a principled strategy for estimating genetic effects in ME/CFS and replication studies.
-The Roadmap establishes model-independent estimands for genetic effects, including k-order interaction effects and non-linear (dominance) effects, a priori to reduce bias from potential model misspecification in the estimation of the statistical quantity of interest.
-Estimation proceeds via semi-parametric efficient estimation, including one-step estimation and Targeted Maximum Likelihood Estimation (TMLE).
-These estimators, by construction, avoid parametric assumptions on the data-generating procedure for genetic ME/CFS risk circumventing model misspecification bias.
-We further present a strategy for replicating genetic effects in case-control studies by exploiting the known parameters of the sampling distribution from the initial study.
+For the construction of bias-minimised estimators, we adapted the Roadmap for
+causal and statistical estimation, henceforth referred to as ``the Roadmap'',
+for population genetics to establish a principled strategy for estimating
+genetic effects in ME/CFS and replication studies.
+The Roadmap establishes model-independent estimands for genetic effects,
+including k-order interaction effects and non-linear (dominance) effects, a
+priori to reduce bias from potential model misspecification in the estimation of
+the statistical quantity of interest.
+Estimation proceeds via semi-parametric efficient estimation, including one-step
+estimation and Targeted Maximum Likelihood Estimation (TMLE).
+These estimators, by construction, avoid parametric assumptions on the
+data-generating procedure for genetic ME/CFS risk circumventing model
+misspecification bias.
+We further present a strategy for replicating genetic effects in case-control
+studies by exploiting the known parameters of the sampling distribution from the
+initial study.
 
-Second, this thesis details contributions to TarGene, an open-source bioinformatics pipeline that enables the bias-minimised estimation of genetic effects from biobank-scale data.
-In doing so, we provide an overview of the TarGene GWAS pipeline, including benchmarks for performance relative to conventional methods and systems design choices.
-Furthermore, we discuss an early implementation of the case-control estimation strategy.
+Second, this thesis details contributions to TarGene, an open-source
+bioinformatics pipeline that enables the bias-minimised estimation of genetic
+effects from biobank-scale data.
+In doing so, we provide an overview of the TarGene GWAS pipeline, including
+benchmarks for performance relative to conventional methods and systems design
+choices.
+Furthermore, we discuss an early implementation of the case-control estimation
+strategy.
 
-Third, following recent publications in the ME/CFS literature, we propose inclusion-exclusion criteria for affirming ME/CFS status using multiple lines of evidence from biobank data.
-We then define three disjoint ME/CFS cohorts for analysis: the largest, most-powered cohort is explicitly a discovery cohort, while the other two smaller cohorts are for replication.
-In discovery, we uncovered 183 genetic effects, seven of which we successfully replicated in one of the two replication cohorts.
-Prioritising genomic regions containing replicated genetic signals for ME/CFS risk, we performed fine-mapping and colocalisation with quantitative trait loci.
-We then performed interaction studies with genetic sex and socioeconomic deprivation to identify context-specific effects that may further elucidate ME/CFS aetiology.
+Third, following recent publications in the ME/CFS literature, we propose
+inclusion-exclusion criteria for affirming ME/CFS status using multiple lines of
+evidence from biobank data.
+We then define three disjoint ME/CFS cohorts for analysis: the largest,
+most-powered cohort is explicitly a discovery cohort, while the other two
+smaller cohorts are for replication.
+In discovery, we uncovered 183 genetic effects, seven of which we successfully
+replicated in one of the two replication cohorts.
+Prioritising genomic regions containing replicated genetic signals for ME/CFS
+risk, we performed fine-mapping and colocalisation with quantitative trait loci.
+We then performed interaction studies with genetic sex and socioeconomic
+deprivation to identify context-specific effects that may further elucidate
+ME/CFS aetiology.
 
-Finally, this thesis introduces work towards the ongoing development for a strategy for replicating genetic effect estimates across populations with different sampling biases in case-control settings.
-Here, I will present simulations demonstrating the finite state properties of such and estimator and its current shortcomings in application to real data from the DecodeME cohort.
+Finally, this thesis introduces work towards the ongoing development for a
+strategy for replicating genetic effect estimates across populations with
+different sampling biases in case-control settings.
+Here, I will present simulations demonstrating the finite state properties of
+such and estimator and its current shortcomings in application to real data from
+the DecodeME cohort.
 
-This work contributes to the field of population genetics by providing open-source software for semiparametric estimation of genetic effects at a genome-wide scale and a novel procedure for replicating effects across case-control studies with differing ascertainment.
-Moreover, this work contributes to the ME/CFS research area by identifying and replicating genetic risk loci across disjoint populations as well as validating DecodeME associations with different methodologies.}
+This work contributes to the field of population genetics by providing
+open-source software for semiparametric estimation of genetic effects at a
+genome-wide scale and a novel procedure for replicating effects across
+case-control studies with differing ascertainment.
+Moreover, this work contributes to the ME/CFS research area by identifying and
+replicating genetic risk loci across disjoint populations as well as validating
+DecodeME associations with different methodologies.}
 
 \newenvironment{laysummary}{
   \cleardoublepage
@@ -165,57 +222,98 @@ Moreover, this work contributes to the ME/CFS research area by identifying and r
 \maketitle
 
 \chapter*{\centering \LARGE Lay Summary}
-Genome-wide association studies (GWAS) scan the entire genome for differences in DNA linked with traits or illnesses.
+Genome-wide association studies (GWAS) scan the entire genome for differences in
+DNA linked with traits or illnesses.
 They have been powerful in generating insights about disease biology.
-However, traditional approaches can struggle to estimate the true size of genetic effects or replicate findings across populations due to limitations of experimental design.
+However, traditional approaches can struggle to estimate the true size of
+genetic effects or replicate findings across populations due to limitations of
+experimental design.
 
-This research introduces improved methods for estimating genetic effects that reduce bias and better reflect true biological relationships.
-It also develops a strategy for reliably replicating genetic findings even when different groups of participants have been selected in different ways—something that is especially challenging in case-control studies.
+This research introduces improved methods for estimating genetic effects that
+reduce bias and better reflect true biological relationships.
+It also develops a strategy for reliably replicating genetic findings even when
+different groups of participants have been selected in different ways—something
+that is especially challenging in case-control studies.
 
-A notable application of these methods is the study of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS), a condition that has lacked confirmed genetic risk factors across studies.
-By combining multiple sources of medical and survey data, this work identifies ME/CFS cases in large biobank datasets with greater confidence.
-Using a statistical approach, called Targeted Learning, we identify several genetic signals associated with ME/CFS and, most importantly, replicate some of them in independent populations.
-This marks the first time that any genetic associations for ME/CFS have been verified in disjoint groups.
-The research also explores how genetic effects might depend on factors such as sex or socioeconomic deprivation.
-While no differences were found for ME/CFS specifically, additional analyses show that some genetic regions with complex inheritance patterns are more likely to interact with environmental conditions to modify disease.
+A notable application of these methods is the study of Myalgic
+Encephalomyelitis/Chronic Fatigue Syndrome (ME/CFS), a condition that has lacked
+confirmed genetic risk factors across studies.
+By combining multiple sources of medical and survey data, this work identifies
+ME/CFS cases in large biobank datasets with greater confidence.
+Using a statistical approach, called Targeted Learning, we identify several
+genetic signals associated with ME/CFS and, most importantly, replicate some of
+them in independent populations.
+This marks the first time that any genetic associations for ME/CFS have been
+verified in disjoint groups.
+The research also explores how genetic effects might depend on factors such as
+sex or socioeconomic deprivation.
+While no differences were found for ME/CFS specifically, additional analyses
+show that some genetic regions with complex inheritance patterns are more likely
+to interact with environmental conditions to modify disease.
 
-Beyond its scientific findings, this work contributes to open-source software that allows for the application of these methods to large genetic datasets.
-In doing so, it helps move the field toward more trustworthy, reproducible genetic discoveries.
+Beyond its scientific findings, this work contributes to open-source software
+that allows for the application of these methods to large genetic datasets.
+In doing so, it helps move the field toward more trustworthy, reproducible
+genetic discoveries.
 \newpage
 
 %% Acknowledgements
 \begin{acknowledgements}
 
-Over the course of my research career, I have learned that good science is not done in a vacuum, but with the support and contributions of others.
-So, I have immense gratitude for my supervisory team and mentors who have exceeded expectations in providing both.
-Thank you, Ava, for welcoming me with open arms into this community and teaching me not to accept standards at face value but to first interrogate their usefulness.
-Thank you, Chris, thank you for your incredible patience throughout this journey.
-As a witness to your character and impact on the ME/CFS community, you have not only inspired me but countless others to engage in a future that leverages scientific research with advocacy.
+Over the course of my research career, I have learned that good science is not
+done in a vacuum, but with the support and contributions of others.
+So, I have immense gratitude for my supervisory team and mentors who have
+exceeded expectations in providing both.
+Thank you, Ava, for welcoming me with open arms into this community and teaching
+me not to accept standards at face value but to first interrogate their
+usefulness.
+Thank you, Chris, thank you for your incredible patience throughout this
+journey.
+As a witness to your character and impact on the ME/CFS community, you have not
+only inspired me but countless others to engage in a future that leverages
+scientific research with advocacy.
 Thank you, Sjoerd, who was not officially on my supervisory team.
-Still, I would be none the wiser to think otherwise, as whenever I had any methodological question, Sjoerd was always there to triple-check my proposals.
-Thank you, Olivier, for teaching me how to persevere through hard problems and new challenges in both statistics and software development.
-Thank you, Dr. Chuck LaBerge, for teaching me that good engineers must learn to deal with ambiguity.
-Without your mentorship, I would not have been able to achieve the work presented and even omitted from this thesis.
+Still, I would be none the wiser to think otherwise, as whenever I had any
+methodological question, Sjoerd was always there to triple-check my proposals.
+Thank you, Olivier, for teaching me how to persevere through hard problems and
+new challenges in both statistics and software development.
+Thank you, Dr. Chuck LaBerge, for teaching me that good engineers must learn to
+deal with ambiguity.
+Without your mentorship, I would not have been able to achieve the work
+presented and even omitted from this thesis.
 
-And good science is not just done in the lab, but sometimes over coffee, and in cooking dinner, or on long walks.
-And for this, I am incredibly grateful to my family and friends who made Edinburgh such a wonderful place.
-To my entire family, for visiting me every summer, I cannot express in words how much those days meant and will continue to mean to me.
+And good science is not just done in the lab, but sometimes over coffee, and in
+cooking dinner, or on long walks.
+And for this, I am incredibly grateful to my family and friends who made
+Edinburgh such a wonderful place.
+To my entire family, for visiting me every summer, I cannot express in words how
+much those days meant and will continue to mean to me.
 To my mother, whose pursuit of science inspired my own journey.
 To my father, who taught me the power of good conversation and connection.
-To my brother, Chris, who joined me on this UK adventure and made every 6 am Lumo service worth it.
+To my brother, Chris, who joined me on this UK adventure and made every 6 am
+Lumo service worth it.
 To my sister, Jessie, who never let me get away with doubting myself.
 
-Thank you, and apologies to my friends, who had to endure my every mention of bizarre things like `\textit{bioinformatics pipelines}' and `\textit{semi-parametric estimation}' while politely following up with a statement like "I hope debugging is going well!" when it surely was not.
-Thank you, Carson, for every single adventure, from trips new countries to the walk between our flats.
+Thank you, and apologies to my friends, who had to endure my every mention of
+bizarre things like `\textit{bioinformatics pipelines}' and
+`\textit{semi-parametric estimation}' while politely following up with a
+statement like "I hope debugging is going well!" when it surely was not.
+Thank you, Carson, for every single adventure, from trips new countries to the
+walk between our flats.
 Mark, for every after-work conversation and introduction to a new friend.
 Jesko, for an uncountable number of dinners.
 Kelsey, for an uncountable number of coffees.
-Joshua, for not only sharing my name and struggles with harmonizing participant data, but also sharing your friends and community with me when mine had left the city.
-It is the combination of these experiences that makes me who I am and will contribute to who I will become.
-Thank you all for helping me on my journey to do good, but most importantly, thank you for your love.
+Joshua, for not only sharing my name and struggles with harmonizing participant
+data, but also sharing your friends and community with me when mine had left the
+city.
+It is the combination of these experiences that makes me who I am and will
+contribute to who I will become.
+Thank you all for helping me on my journey to do good, but most importantly,
+thank you for your love.
 
 \setlength{\epigraphwidth}{0.55\textwidth}
-\epigraph{``And now that you don't have to be perfect, you can be good.''}{---John Steinbeck, \emph{East of Eden}}
+\epigraph{``And now that you don't have to be perfect, you can be
+good.''}{---John Steinbeck, \emph{East of Eden}}
 \end{acknowledgements}
 
 %% Next we need to have the declaration.
@@ -224,7 +322,8 @@ Thank you all for helping me on my journey to do good, but most importantly, tha
 %% Finally, a dedication (this is optional -- uncomment the following line if
 %% you want one).
 
-\dedication{\centering\textit{To my Oma, \\ for it was the greatest honour to know and be known by your kindness.}}
+\dedication{\centering\textit{To my Oma, \\ for it was the greatest honour to
+know and be known by your kindness.}}
 
 %% Create the table of contents
 \tableofcontents

@@ -1,67 +1,134 @@
 \chapter{TarGene-GWAS}\label{chap:targene}
 \section{Introduction}
-A central ambition of this work was to contribute to the development of open-source and reproducible software to enable the semi-parametric estimation of genetic effects at genome-wide scale.
-To this end, I have contributed to the open-source software TarGene (Targeted Estimation of Genetic Effects) which, in its complete form, is a bioinformatics pipeline that estimates the effects of genetic variation in humans on human traits using Targeted Learning.
-Although widely used GWAS software implementations exist (REGENIE \cite{mbatchou_computationally_2021}, SAIGE \cite{Zhou2018}, BOLT-LMM \cite{loh_efficient_2015}, and GCTA \cite{yang_gcta_2011}), these methods rely on strong parametric assumptions and thus do not provide unbiased or efficient estimators under model misspecification, revealing an important methodological gap that TarGene has been designed to address.
-My key contributions to TarGene involve the development of the GWAS pipeline and the implementation of case-control weighted semi-parametric estimators.
-This chapter describes the design, implementation, and rationale behind these components, including the command-line interface, core functionalities, and pipeline infrastructure.
-Through the provision of open-sourced and modular software, TarGene supports reproducible genomics research and facilitates future contributions to the work.
+A central ambition of this work was to contribute to the development of
+open-source and reproducible software to enable the semi-parametric estimation
+of genetic effects at genome-wide scale.
+To this end, I have contributed to the open-source software TarGene (Targeted
+Estimation of Genetic Effects) which, in its complete form, is a bioinformatics
+pipeline that estimates the effects of genetic variation in humans on human
+traits using Targeted Learning.
+Although widely used GWAS software implementations exist (REGENIE
+\cite{mbatchou_computationally_2021}, SAIGE \cite{Zhou2018}, BOLT-LMM
+\cite{loh_efficient_2015}, and GCTA \cite{yang_gcta_2011}), these methods rely
+on strong parametric assumptions and thus do not provide unbiased or efficient
+estimators under model misspecification, revealing an important methodological
+gap that TarGene has been designed to address.
+My key contributions to TarGene involve the development of the GWAS pipeline and
+the implementation of case-control weighted semi-parametric estimators.
+This chapter describes the design, implementation, and rationale behind these
+components, including the command-line interface, core functionalities, and
+pipeline infrastructure.
+Through the provision of open-sourced and modular software, TarGene supports
+reproducible genomics research and facilitates future contributions to the work.
 \newpage
 \section{Design and Development Methodology}\label{sec:design-development}
-The TarGene software was designed using a top-down hierarchical approach (Figure~\ref{fig:targene-design}) which resulted in the development of an ecosystem comprising of several linked modules, each with distinct responsibilities.
-The top-down approach is largely preferred in software development as developers start with a clear vision of the minimal viable product and then subsequently develop modules to meet the requirements necessary to achieve the end-product.
-The result is a software ecosystem comprised of modules made for a specific purpose, reducing code complexity.
-This approach also motivates the construction of tests to evaluate the software to be done with a context-specific lens as the expected behaviour of modules is known.
+The TarGene software was designed using a top-down hierarchical approach
+(Figure~\ref{fig:targene-design}) which resulted in the development of an
+ecosystem comprising of several linked modules, each with distinct
+responsibilities.
+The top-down approach is largely preferred in software development as developers
+start with a clear vision of the minimal viable product and then subsequently
+develop modules to meet the requirements necessary to achieve the end-product.
+The result is a software ecosystem comprised of modules made for a specific
+purpose, reducing code complexity.
+This approach also motivates the construction of tests to evaluate the software
+to be done with a context-specific lens as the expected behaviour of modules is
+known.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/targene_top_down_design.png}
-    \caption{A reduced top-down design structure representing the overall aim of TarGene and how it broadly motivates the rationale for its distinct modules.}
+    \caption{A reduced top-down design structure representing the overall aim of
+    TarGene and how it broadly motivates the rationale for its distinct
+    modules.}
     \label{fig:targene-design}
 \end{figure}
 
-The modularity that this approach provides further enables code maintenance and further development as it allows for ease of contributions to the software from the greater open-source community.
-These contributions can then be reviewed by the developers to see if the changes support the overall aims of the software.
-This ideology towards developing software is best modelled by the Agile approach.
-This approach is an iterative process that encourages collaboration between involved parties to achieve a shared goal that is to be accomplished by the developed software.
-This in contrast with the traditional ``waterfall'' approach by which projects have dedicated teams to address them before passing them to other disjoint teams.
-In the academic setting, the Agile approach is preferred as it enables quick feedback and frequent discussions about software direction under a shared vision where each involved party provides a perspective that sets the standard for quality, reusability, and completeness.
-As such, development under this model is flexible and adapts to the needs of the developers and users.
-During my PhD and involvement in contributing to TarGene, I joined the project after its initial development phase and adapted to this approach.
-My role involved extending the existing architecture to implement novel functionality including the case-control weighted TMLE methodology and GWAS pipeline.
-This required understanding the existing codebase, adhering to established conventions, and aligning new contributions with the software's existing design philosophy.
-The Agile framework facilitated contributing process through  frequent code reviews and feedback with other developers.
-My contributions were integrated through pull requests that underwent review to verify compatibility with existing functionality and adherence to testing standards which will be discussed further in Section~\ref{sec:testing} and Section~\ref{sec:deployment}.
+The modularity that this approach provides further enables code maintenance and
+further development as it allows for ease of contributions to the software from
+the greater open-source community.
+These contributions can then be reviewed by the developers to see if the changes
+support the overall aims of the software.
+This ideology towards developing software is best modelled by the Agile
+approach.
+This approach is an iterative process that encourages collaboration between
+involved parties to achieve a shared goal that is to be accomplished by the
+developed software.
+This in contrast with the traditional ``waterfall'' approach by which projects
+have dedicated teams to address them before passing them to other disjoint
+teams.
+In the academic setting, the Agile approach is preferred as it enables quick
+feedback and frequent discussions about software direction under a shared vision
+where each involved party provides a perspective that sets the standard for
+quality, reusability, and completeness.
+As such, development under this model is flexible and adapts to the needs of the
+developers and users.
+During my PhD and involvement in contributing to TarGene, I joined the project
+after its initial development phase and adapted to this approach.
+My role involved extending the existing architecture to implement novel
+functionality including the case-control weighted TMLE methodology and GWAS
+pipeline.
+This required understanding the existing codebase, adhering to established
+conventions, and aligning new contributions with the software's existing design
+philosophy.
+The Agile framework facilitated contributing process through frequent code
+reviews and feedback with other developers.
+My contributions were integrated through pull requests that underwent review to
+verify compatibility with existing functionality and adherence to testing
+standards which will be discussed further in Section~\ref{sec:testing} and
+Section~\ref{sec:deployment}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/agile_framework.png}
     \caption{The Agile methodology framework for software development.
-    An iterative process that supports collaboration between teams on a project with a united goal or deliverable in mind. }
+    An iterative process that supports collaboration between teams on a project
+    with a united goal or deliverable in mind. }
     \label{fig:agile}
 \end{figure}
 
-Under the Agile approach, the main goal of the TarGene software is to provide a pipeline that enables targeted learning for the estimation of genetic effects in large cohort study designs.
-To this end, it was determined that it would be most appropriate for the software to implemented in \Nextflow, a domain-specific language that enables the construction of reproducible, scalable, and portable bioinformatics pipelines \cite{DiTommaso2017}.
-With Nextflow, the pipeline was constructed with the expected processes, inputs, and outputs prior to the functionality being implemented.
-It could then be evaluated if the criteria for certain processes could be met by external software such as PLINK \cite{chang_second-generation_2015} and FlashPCA2 \cite{abraham_flashpca2_2017} or if the development of bespoke modules were necessary.
-During the development of TarGene, no such modules existed to construct semi-parametric estimators in the application space of population genetics, thus the modules presented in Section~\ref{sec:software-architecture} were developed.
+Under the Agile approach, the main goal of the TarGene software is to provide a
+pipeline that enables targeted learning for the estimation of genetic effects in
+large cohort study designs.
+To this end, it was determined that it would be most appropriate for the
+software to implemented in \Nextflow, a domain-specific language that enables
+the construction of reproducible, scalable, and portable bioinformatics
+pipelines \cite{DiTommaso2017}.
+With Nextflow, the pipeline was constructed with the expected processes, inputs,
+and outputs prior to the functionality being implemented.
+It could then be evaluated if the criteria for certain processes could be met by
+external software such as PLINK \cite{chang_second-generation_2015} and
+FlashPCA2 \cite{abraham_flashpca2_2017} or if the development of bespoke modules
+were necessary.
+During the development of TarGene, no such modules existed to construct
+semi-parametric estimators in the application space of population genetics, thus
+the modules presented in Section~\ref{sec:software-architecture} were developed.
 
 \section{Software Architecture}\label{sec:software-architecture}
 TarGene's architecture appears as shown in Figure~\ref{fig:targene-software}.
-While the pipeline itself is written in Nextflow, all the modules developed to fill the gaps in existing software for semi-parametric estimation were written in \Julia.
-These modules are then containerised and executed within the pipeline workflow using software such as Docker and Singularity.
-This section will provide an overview of the modules that I have contributed to during my PhD as they are directly relevant to the implementation of the GWAS pipeline.
+While the pipeline itself is written in Nextflow, all the modules developed to
+fill the gaps in existing software for semi-parametric estimation were written
+in \Julia.
+These modules are then containerised and executed within the pipeline workflow
+using software such as Docker and Singularity.
+This section will provide an overview of the modules that I have contributed to
+during my PhD as they are directly relevant to the implementation of the GWAS
+pipeline.
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{images/targene_arch.pdf}
-    \caption{The TarGene ecosystem, comprised of both external and internal packages.}
+    \caption{The TarGene ecosystem, comprised of both external and internal
+    packages.}
     \label{fig:targene-software}
 \end{figure}
 
 \subsection{TMLE.jl: Core Estimation Library} \label{sec:tmle-software}
-\TMLE \ provides the statistical foundation required for the semi-parametric estimation of genetic effects in the TarGene pipeline.
-TMLE.jl has also been updated for general use outside of the TarGene pipeline and has its own \href{https://targene.github.io/TMLE.jl/stable/}{documentation}.  It implements both Targeted Maximum Likelihood Estimation (TMLE) and One-Step Estimation (OSE), with cross-validated and weighted versions.
+\TMLE \ provides the statistical foundation required for the semi-parametric
+estimation of genetic effects in the TarGene pipeline.
+TMLE.jl has also been updated for general use outside of the TarGene pipeline
+and has its own \href{https://targene.github.io/TMLE.jl/stable/}{documentation}.
+It implements both Targeted Maximum Likelihood Estimation (TMLE) and One-Step
+Estimation (OSE), with cross-validated and weighted versions.
 Explicitly, the package exports two constructors for the base estimators:
 \begin{listing}[H]
 \begin{minted}[mathescape,
@@ -75,30 +142,58 @@ Explicitly, the package exports two constructors for the base estimators:
         resampling=nothing)
 \end{minted}
 \end{listing}
-Here, the models for nuisance estimation can be specified via the \texttt{models} parameter, where the defaults are logistic regression for binary outcomes and propensity function fitting and the linear regression for continuous outcomes.
-The \texttt{weighted} keyword allows for the construction of the weighted TMLE which provides more robust estimation in scenarios with near-positivity violations, while the \texttt{resampling} parameter enforces cross-fitting when provided with a resampling strategy.
-When these estimators are constructed for replication studies or independent case-control designs, the \texttt{prevalence} parameter can be specified to the desired prevalence $q_0$ to appropriately weight the empirical distribution to match the population of interest providing unbiased estimates under different outcome-dependent sampling regimes.
+Here, the models for nuisance estimation can be specified via the
+\texttt{models} parameter, where the defaults are logistic regression for binary
+outcomes and propensity function fitting and the linear regression for
+continuous outcomes.
+The \texttt{weighted} keyword allows for the construction of the weighted TMLE
+which provides more robust estimation in scenarios with near-positivity
+violations, while the \texttt{resampling} parameter enforces cross-fitting when
+provided with a resampling strategy.
+When these estimators are constructed for replication studies or independent
+case-control designs, the \texttt{prevalence} parameter can be specified to the
+desired prevalence $q_0$ to appropriately weight the empirical distribution to
+match the population of interest providing unbiased estimates under different
+outcome-dependent sampling regimes.
 
-Currently, the package supports three classes of causal estimands: the Counterfactual Mean (CM), Average Treatment Effect (ATE) and Average Interaction Effect (AIE).
-These estimands are represented as data structures that encode treatment, outcome, and confounding adjustment sets.
-Composite estimands such as the Allelic Effect Difference (AED) can be defined via functional composition and differentiated via Julia's Automatic Differentiation module.
-Other estimands of interest for GWAS such as the Odds Ratio (OR) and Risk Ratio (RR) are planned for later releases of the TMLE.jl package.
+Currently, the package supports three classes of causal estimands: the
+Counterfactual Mean (CM), Average Treatment Effect (ATE) and Average Interaction
+Effect (AIE).
+These estimands are represented as data structures that encode treatment,
+outcome, and confounding adjustment sets.
+Composite estimands such as the Allelic Effect Difference (AED) can be defined
+via functional composition and differentiated via Julia's Automatic
+Differentiation module.
+Other estimands of interest for GWAS such as the Odds Ratio (OR) and Risk Ratio
+(RR) are planned for later releases of the TMLE.jl package.
 
-A key feature of the TMLE.jl package is its compatibility with the MLJ.jl package, Julia's machine learning framework.
-Thus, any MLJ-compliant model can be used for nuisance estimation, enabling users to leverage a wide variety of algorithms including ensemble methods, gradient boosting, and neural networks.
+A key feature of the TMLE.jl package is its compatibility with the MLJ.jl
+package, Julia's machine learning framework.
+Thus, any MLJ-compliant model can be used for nuisance estimation, enabling
+users to leverage a wide variety of algorithms including ensemble methods,
+gradient boosting, and neural networks.
 
 \subsection{TMLECLI.jl: Command Line Interface} \label{sec:cli}
-\CLI \ as the executable interface to TMLE.jl, designed for integration with workflow managers, such as Nextflow, and batch processing systems.
+\CLI \ as the executable interface to TMLE.jl, designed for integration with
+workflow managers, such as Nextflow, and batch processing systems.
 The primary functionalities of the TMLECLI.jl include:
 
-\textbf{Simple Model Registry}: A string-based model specification system that allows for estimators to be instantiated from the command line without writing Julia code.
-Additionally, the user can supply their own customised MLJ-compliant models for use in nuisance estimation via the command line interface by specifying the path to the Julia file in which it is defined.
-The current implementation of TMLECLI.jl includes the models shown in Table~\ref{tab:model-registry}.
+\textbf{Simple Model Registry}: A string-based model specification system that
+allows for estimators to be instantiated from the command line without writing
+Julia code.
+Additionally, the user can supply their own customised MLJ-compliant models for
+use in nuisance estimation via the command line interface by specifying the path
+to the Julia file in which it is defined.
+The current implementation of TMLECLI.jl includes the models shown in
+Table~\ref{tab:model-registry}.
 \newpage
 \begin{table}[H]
 \centering
-\caption{TMLECLI.jl Model Registry: String-based configuration options for estimators and nuisance models.
-Configuration strings follow the format \texttt{estimator--Q\_fit--g\_fit}, where multiple estimators can be specified with hyphens (e.g., \texttt{wtmle-ose--glmnet--glm}).}
+\caption{TMLECLI.jl Model Registry: String-based configuration options for
+estimators and nuisance models.
+Configuration strings follow the format \texttt{estimator--Q\_fit--g\_fit},
+where multiple estimators can be specified with hyphens (e.g.,
+\texttt{wtmle-ose--glmnet--glm}).}
 \label{tab:model-registry}
 
 \begin{subtable}{\textwidth}
@@ -136,19 +231,33 @@ Configuration strings follow the format \texttt{estimator--Q\_fit--g\_fit}, wher
 \end{subtable}
 \end{table}
 
-\textbf{Cache Management:} Three caching strategies are implemented to balance memory usage with computational resources.
-The \texttt{ReleaseUnusableCacheManager} tracks nuisance function usage counts and releases cached fits when they are no longer needed by remaining estimands.
-This is particularly important for GWAS applications where thousands of estimands may share propensity score models.
-Other options include the \texttt{MaxSizeManager} which sets the cache size to a specified fixed amount if there are resource limitations and \texttt{NoCacheManager} which empties the cache after every estimand.
+\textbf{Cache Management:} Three caching strategies are implemented to balance
+memory usage with computational resources.
+The \texttt{ReleaseUnusableCacheManager} tracks nuisance function usage counts
+and releases cached fits when they are no longer needed by remaining estimands.
+This is particularly important for GWAS applications where thousands of
+estimands may share propensity score models.
+Other options include the \texttt{MaxSizeManager} which sets the cache size to a
+specified fixed amount if there are resource limitations and
+\texttt{NoCacheManager} which empties the cache after every estimand.
 
-\textbf{Output Serialisation:} Results are written to Hierarchical Data Format version 5 (HDF5) and Julia Serialised Object (JLS) formats for efficient storage and downstream analysis and an additional JSON format for a human-readable format.
+\textbf{Output Serialisation:} Results are written to Hierarchical Data Format
+version 5 (HDF5) and Julia Serialised Object (JLS) formats for efficient storage
+and downstream analysis and an additional JSON format for a human-readable
+format.
 
 \subsection{TargeneCore.jl: Domain-Specific Functionality} \label{sec:core}
-\href{https://github.com/TARGENE/TargeneCore.jl}{TargeneCore.jl} is responsible for data processing and estimand generation logic specific to population genetics applications.
-In this section, we will focus particularly on the functions relevant to my contributions to the GWAS implementation.
+\href{https://github.com/TARGENE/TargeneCore.jl}{TargeneCore.jl} is responsible
+for data processing and estimand generation logic specific to population
+genetics applications.
+In this section, we will focus particularly on the functions relevant to my
+contributions to the GWAS implementation.
 
-For GWAS inputs, TargeneCore.jl instantiates tabular datasets containing all the variables necessary for the estimation of user-defined estimands.
-In the most minimal GWAS setting, this dataset will contain phenotype-genotype data and the corresponding PCs marking genetic ancestry at the individual level for the observed population as this is sufficient to construct the ATE.
+For GWAS inputs, TargeneCore.jl instantiates tabular datasets containing all the
+variables necessary for the estimation of user-defined estimands.
+In the most minimal GWAS setting, this dataset will contain phenotype-genotype
+data and the corresponding PCs marking genetic ancestry at the individual level
+for the observed population as this is sufficient to construct the ATE.
 Thus, the configuration file to specify the GWAS is simply:
 \begin{minted}[mathescape,
                numbersep=5pt,
@@ -159,16 +268,30 @@ Thus, the configuration file to specify the GWAS is simply:
 \end{minted}
 as no specifications besides the \texttt{type} of run are required.
 
-For genotype data, TarGene-GWAS supports the PLINK BED format which is conventionally used to store hard-called genotypes.
-When loading genotype data, TargeneCore.jl applies a consistent ordering scheme in which genotype levels are sorted by allele frequencies although the treatment unit is the specific genotype.
-This ensures that the case and control genotype selection is done in such a way that downstream analyses can compose estimands of the AED at loci in which both ATEs (from $AA \rightarrow Aa$ and $Aa\rightarrow aa$) are sufficiently powered.
-The set of PCs are generated upstream of \TC \ in the full pipeline from provided genotype data using FlashPCA2 \cite{abraham_flashpca2_2017} and as a result we will discuss this further in Section \ref{sec:pipeline}.
+For genotype data, TarGene-GWAS supports the PLINK BED format which is
+conventionally used to store hard-called genotypes.
+When loading genotype data, TargeneCore.jl applies a consistent ordering scheme
+in which genotype levels are sorted by allele frequencies although the treatment
+unit is the specific genotype.
+This ensures that the case and control genotype selection is done in such a way
+that downstream analyses can compose estimands of the AED at loci in which both
+ATEs (from $AA \rightarrow Aa$ and $Aa\rightarrow aa$) are sufficiently powered.
+The set of PCs are generated upstream of \TC \ in the full pipeline from
+provided genotype data using FlashPCA2 \cite{abraham_flashpca2_2017} and as a
+result we will discuss this further in Section \ref{sec:pipeline}.
 
-Additionally, the GWAS configuration file allows for the specification of parameters that can be used to alter the estimand of interest or improve nuisance estimation.
-From the set of traits, the user can specify features to include in the initial estimation of the outcome model that reduce noise in estimation.
-These features should be selected with prior knowledge about their involvement in the pathology of the trait of interest.
-For example, for sex-biased traits, it would be desirable to include a trait such as ``genetic sex'' as a covariate for the outcome model.
-Furthermore, if one was interested in estimating k-point interactions across the genome either with environmental variables (gene-by-environment interaction) or other genetic variants (epistasis) this can be specified as well.
+Additionally, the GWAS configuration file allows for the specification of
+parameters that can be used to alter the estimand of interest or improve
+nuisance estimation.
+From the set of traits, the user can specify features to include in the initial
+estimation of the outcome model that reduce noise in estimation.
+These features should be selected with prior knowledge about their involvement
+in the pathology of the trait of interest.
+For example, for sex-biased traits, it would be desirable to include a trait
+such as ``genetic sex'' as a covariate for the outcome model.
+Furthermore, if one was interested in estimating k-point interactions across the
+genome either with environmental variables (gene-by-environment interaction) or
+other genetic variants (epistasis) this can be specified as well.
 
 For a GWAS the configuration file could appear as such:
 \begin{minted}[mathescape,
@@ -191,31 +314,59 @@ For a GWAS the configuration file could appear as such:
         - age
         - sex_assigned_at_birth
 \end{minted}
-In this example, the estimands are defined to be both the ATE, the two-, and three-point AIE with age and sex as outcome model covariates.
-The treatments evaluated for interaction with each genotype are specified under \texttt{extra\_treatments}.
-This means that in this configuration estimands will be formed for the marginal effect of each variant, the two-point interaction effect between each variant and variant rs1234, the two-point interaction effect between each variant and smoking status, and the three-point interaction between each variant, rs1234, and smoking status.
-While this configuration is useful for addressing multiple genomic queries at once, detecting interaction effects requires substantially larger sample sizes than detecting marginal effects due to typically reduced effect magnitude of interaction effects and sparsity in genotype combinations.
-These factors collectively induce quadratic or worse scaling in required sample size relative to single-effect analyses (Figure~\ref{fig:interactions-power}).
+In this example, the estimands are defined to be both the ATE, the two-, and
+three-point AIE with age and sex as outcome model covariates.
+The treatments evaluated for interaction with each genotype are specified under
+\texttt{extra\_treatments}.
+This means that in this configuration estimands will be formed for the marginal
+effect of each variant, the two-point interaction effect between each variant
+and variant rs1234, the two-point interaction effect between each variant and
+smoking status, and the three-point interaction between each variant, rs1234,
+and smoking status.
+While this configuration is useful for addressing multiple genomic queries at
+once, detecting interaction effects requires substantially larger sample sizes
+than detecting marginal effects due to typically reduced effect magnitude of
+interaction effects and sparsity in genotype combinations.
+These factors collectively induce quadratic or worse scaling in required sample
+size relative to single-effect analyses (Figure~\ref{fig:interactions-power}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/interaction_power_curves.png}
-    \caption{Statistical power to detect k-point interactions as a function of sample size.
-    Power was estimated from simulation studies with 100 replicates per sample size, using a binary outcome with a prevalence of 10\%. and binary treatment variables representing common variants within a homogeneous population (MAF = 0.4).
-    Here, the data-generating process has each of $k$-point interactions have a notable causal effect on outcome ($\beta = 0.3$) which is much larger than what is typically seen in genetic studies.
-    Both the TMLE (solid lines) and OSE (dashed lines) were evaluated, however the choice estimator does not change performance.}
+    \caption{Statistical power to detect k-point interactions as a function of
+    sample size.
+    Power was estimated from simulation studies with 100 replicates per sample
+    size, using a binary outcome with a prevalence of 10\%. and binary treatment
+    variables representing common variants within a homogeneous population (MAF
+    = 0.4).
+    Here, the data-generating process has each of $k$-point interactions have a
+    notable causal effect on outcome ($\beta = 0.3$) which is much larger than
+    what is typically seen in genetic studies.
+    Both the TMLE (solid lines) and OSE (dashed lines) were evaluated, however
+    the choice estimator does not change performance.}
     \label{fig:interactions-power}
 \end{figure}
 
 \subsection{The TarGene Pipeline}\label{sec:pipeline}
-The \TP \ serves as the main interface for the user to define their genetic study.
-Prior to my involvement in TarGene's development, there only existed configurations to query the effects of specific genetic variants on a single trait or to query the effect of preselected genetic variants across a series of traits (PheWAS).
-These configurations are helpful when trying to evaluate a priori hypotheses about particularly interesting loci such as when estimating the non-linear effects of the well-known intronic \textit{FTO} variant rs1421085 across several traits \cite{labayle_semiparametric_2025}.
-However, this is limited to having knowledge about a genetic locus or variant prior to estimation.
+The \TP \ serves as the main interface for the user to define their genetic
+study.
+Prior to my involvement in TarGene's development, there only existed
+configurations to query the effects of specific genetic variants on a single
+trait or to query the effect of preselected genetic variants across a series of
+traits (PheWAS).
+These configurations are helpful when trying to evaluate a priori hypotheses
+about particularly interesting loci such as when estimating the non-linear
+effects of the well-known intronic \textit{FTO} variant rs1421085 across several
+traits \cite{labayle_semiparametric_2025}.
+However, this is limited to having knowledge about a genetic locus or variant
+prior to estimation.
 Thus, the need for a genome-wide estimation pipeline arose.
-The \texttt{GWAS} workflow provides such functionality enabling hypothesis-free discovery under the targeted learning framework.
+The \texttt{GWAS} workflow provides such functionality enabling hypothesis-free
+discovery under the targeted learning framework.
 
-The GWAS pipeline can be run simply with the \texttt{nextflow run} command and two required configuration files corresponding to platform-specific runtime environments and input parameters.
+The GWAS pipeline can be run simply with the \texttt{nextflow run} command and
+two required configuration files corresponding to platform-specific runtime
+environments and input parameters.
 An example of this would be:
 \begin{minted}[
     fontsize=\small,
@@ -229,13 +380,18 @@ nextflow run https://github.com/TARGENE/targene-pipeline.git \
     -c gwas.config
 \end{minted} 
 
-Here,  the \texttt{-r} flag allows for the user to execute any existing version of the pipeline for the purpose of reproducing results even if the stable release has surpassed a previously run version.
-The \texttt{-profile} flag allows the specification of resources specific to the machine or cluster the pipeline is being executed by (Table~\ref{tab:nextflow-profiles}).
+Here, the \texttt{-r} flag allows for the user to execute any existing version
+of the pipeline for the purpose of reproducing results even if the stable
+release has surpassed a previously run version.
+The \texttt{-profile} flag allows the specification of resources specific to the
+machine or cluster the pipeline is being executed by
+(Table~\ref{tab:nextflow-profiles}).
 
 \begin{table}[H]
 \centering
 \caption{Nextflow execution profiles available in the TarGene pipeline.
-Here, SGE is the Sun Grid Executor which is commonly used in high power computing (HPC) clusters and GBE is the Google Batch Executor.}
+Here, SGE is the Sun Grid Executor which is commonly used in high power
+computing (HPC) clusters and GBE is the Google Batch Executor.}
 \label{tab:nextflow-profiles}
 \begin{tabular}{@{}llllp{4cm}@{}}
 \toprule
@@ -250,7 +406,8 @@ Here, SGE is the Sun Grid Executor which is commonly used in high power computin
 \end{table}
 
 The configuration flag,\texttt{-c}, allows for the main user inputs.
-To run a minimal GWAS in a custom cohort, the configuration file can appear as such:
+To run a minimal GWAS in a custom cohort, the configuration file can appear as
+such:
 
 \begin{minted}[mathescape,
                numbersep=5pt,
@@ -264,38 +421,68 @@ To run a minimal GWAS in a custom cohort, the configuration file can appear as s
         TRAITS_DATASET = "dataset.csv"
     }
 \end{minted}
-This configuration will run the genome-wide analysis with estimands corresponding to the specification of the GWAS configuration file introduced in Section~\ref{sec:core}.
-The full data flow diagram for TarGene-GWAS is presented in Figure~\ref{fig:TarGene-GWAS} and the full functionality is detailed in the \href{https://targene.github.io/targene-pipeline/stable/}{documentation}.
+This configuration will run the genome-wide analysis with estimands
+corresponding to the specification of the GWAS configuration file introduced in
+Section~\ref{sec:core}.
+The full data flow diagram for TarGene-GWAS is presented in
+Figure~\ref{fig:TarGene-GWAS} and the full functionality is detailed in the
+\href{https://targene.github.io/targene-pipeline/stable/}{documentation}.
 \begin{landscape}
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/TarGene_GWAS.png}
     \caption{The full data flow diagram for the TarGene-GWAS workflow.
-    Here the inputs are specified in a configuration file provided to Nextflow via the command line.
-    Depending on the parameters specified in the configuration the granularity of the GWAS can change.
-    The base discovery GWAS is run using directly genotyped variants from BED files and its workflow can be followed using the solid black lines.
-    However, options exist for a post-GWAS analyses to gain a dense mapping of unbiased estimates of genetic effects in regions of interest to support downstream functional analyses.
-    The option Sieve Plateau Variance (SPV) correction is also available to adjust the variance to account for relatedness within a population.}
+    Here the inputs are specified in a configuration file provided to Nextflow
+    via the command line.
+    Depending on the parameters specified in the configuration the granularity
+    of the GWAS can change.
+    The base discovery GWAS is run using directly genotyped variants from BED
+    files and its workflow can be followed using the solid black lines.
+    However, options exist for a post-GWAS analyses to gain a dense mapping of
+    unbiased estimates of genetic effects in regions of interest to support
+    downstream functional analyses.
+    The option Sieve Plateau Variance (SPV) correction is also available to
+    adjust the variance to account for relatedness within a population.}
     \label{fig:TarGene-GWAS}
 \end{figure}
 \end{landscape}
 \section{Benchmarking}\label{sec:benchmark}
-In GWAS, reducing computational burden in estimation is paramount as studies aim to test millions of genotype-phenotype associations.
-TarGene utilises estimation procedures that are more algorithmically complex than conventional GWAS methods.
-For the analysis of biallelic SNPs, the estimation of both nuisance functions $Q$ and $g$ as well as the targeted update step for each allelic transition are required, resulting in a total of six fits per locus at maximum for the single-ordered average treatment effect.
-Thus, the choice of models for estimation is non-trivial in settings with limited computational resources.
-In previous work, benchmarking was done for the GWAS configuration using the canonical TMLE with different nuisance fitting procedures (GLM, GLMNet, XGBoost, and the Super Learner) \cite{olivier_labayle_integrating_2025}.
-Since, then several changes have been made across software dependencies and the estimation modules themselves that may have impacted estimation speed.
-This section will present an updated benchmark, whilst also investigating the performance of the other semi-parametric estimation strategies.
-For consistency, we will use a similar design as the original benchmark consisting of 500,000 samples with six principal components representing population structure, and age and sex as covariates for a GWAS across a set of 600,000 genotyped variants.
+In GWAS, reducing computational burden in estimation is paramount as studies aim
+to test millions of genotype-phenotype associations.
+TarGene utilises estimation procedures that are more algorithmically complex
+than conventional GWAS methods.
+For the analysis of biallelic SNPs, the estimation of both nuisance functions
+$Q$ and $g$ as well as the targeted update step for each allelic transition are
+required, resulting in a total of six fits per locus at maximum for the
+single-ordered average treatment effect.
+Thus, the choice of models for estimation is non-trivial in settings with
+limited computational resources.
+In previous work, benchmarking was done for the GWAS configuration using the
+canonical TMLE with different nuisance fitting procedures (GLM, GLMNet, XGBoost,
+and the Super Learner) \cite{olivier_labayle_integrating_2025}.
+Since, then several changes have been made across software dependencies and the
+estimation modules themselves that may have impacted estimation speed.
+This section will present an updated benchmark, whilst also investigating the
+performance of the other semi-parametric estimation strategies.
+For consistency, we will use a similar design as the original benchmark
+consisting of 500,000 samples with six principal components representing
+population structure, and age and sex as covariates for a GWAS across a set of
+600,000 genotyped variants.
 
-From Table ~\ref{tab:benchmark-results-1000} we can observe that as the nuisance fits increase in complexity for each semi-parametric estimation strategy the computational burden grows noticeably.
-Similar behaviour can be observed when using more complex semi-parametric strategies as the cross-validated versions are far more burdensome than the canonical implementations and the OSE is more computationally efficient than the TMLE counterpart.
-This is largely because the OSE does not need to perform a targeting step, circumventing the additional fitting of a generalised linear model.
+From Table ~\ref{tab:benchmark-results-1000} we can observe that as the nuisance
+fits increase in complexity for each semi-parametric estimation strategy the
+computational burden grows noticeably.
+Similar behaviour can be observed when using more complex semi-parametric
+strategies as the cross-validated versions are far more burdensome than the
+canonical implementations and the OSE is more computationally efficient than the
+TMLE counterpart.
+This is largely because the OSE does not need to perform a targeting step,
+circumventing the additional fitting of a generalised linear model.
 \begin{table}[H]
 \centering
 \caption{Projected GWAS runtime (hours) for 600,000 variants across 1,000 cores.
-Results based on single-variant estimation with 500,000 samples and 8 confounders.}
+Results based on single-variant estimation with 500,000 samples and 8
+confounders.}
 \label{tab:benchmark-results-1000}
 \begin{tabular}{lrrrr}
 \toprule
@@ -309,166 +496,298 @@ Super Learner  &  63.7 &  74.7 &  130.9 & 126.6 \\
 \end{tabular}
 \end{table}
 
-While the number of CPU hours required to perform GWAS on a single core machine may not be feasible, the use of high-performance computing (HPC) clusters can support its completion in a reasonable timeline.
-At the University of Edinburgh, researchers have access to the HPC cluster \href{}{Eddie}, where a user can request up to 1,000 cores enabling parallelisation to 1000-fold.
-In \ref{sec:targene-discussion}, I will present a strategy that can enable a significant speed-up for the GWAS implementation that has been employed by other parametric GWAS pipelines.
+While the number of CPU hours required to perform GWAS on a single core machine
+may not be feasible, the use of high-performance computing (HPC) clusters can
+support its completion in a reasonable timeline.
+At the University of Edinburgh, researchers have access to the HPC cluster
+\href{}{Eddie}, where a user can request up to 1,000 cores enabling
+parallelisation to 1000-fold.
+In \ref{sec:targene-discussion}, I will present a strategy that can enable a
+significant speed-up for the GWAS implementation that has been employed by other
+parametric GWAS pipelines.
 
 \section{Testing Framework}\label{sec:testing}
-In contributing to existing software, it is essential that developers build tests to ensure their contributions are robust to the application space in which the software will be applied.
+In contributing to existing software, it is essential that developers build
+tests to ensure their contributions are robust to the application space in which
+the software will be applied.
 It is important to perform these tests at different levels of granularity.
 These levels include: unit tests, integration tests, and end-to-end tests.
-Here, the unit test is at the lowest level of granularity as it evaluates the performance and behaviour of  one ``unit'' of code meaning that each function, method, or class is evaluated to ensure that it has the expected behaviour across use cases.
-These unit tests are then used to define what is known as code coverage which is the proportion of the codebase that has corresponding unit tests.
-Tools such as \href{https://about.codecov.io/}{Codecov} are helpful for evaluating this coverage and have been linked to TarGene's modules to keep track of the extent of unit testing at the current release.
-At the time of writing, the code coverage for all of TarGene's main modules have above 90\% code coverage which is well above the industry standard of 80\%-90\% for exemplary coverage.
-A coded example of a unit test from \TMLE \ for the case-control weighted \texttt{gradient\_and\_estimate} function can be found in Appendix~\ref{sec:unit-test}.  The function computes the case-control weighted efficient influence curve (EIC) and point estimate for TMLE.
-In case-control studies, subjects are sampled conditional on outcome status rather than at random, which introduces selection bias.
-To correct for this, the function applies prevalence weights that weights the contribution of cases and controls to match the target population.
+Here, the unit test is at the lowest level of granularity as it evaluates the
+performance and behaviour of one ``unit'' of code meaning that each function,
+method, or class is evaluated to ensure that it has the expected behaviour
+across use cases.
+These unit tests are then used to define what is known as code coverage which is
+the proportion of the codebase that has corresponding unit tests.
+Tools such as \href{https://about.codecov.io/}{Codecov} are helpful for
+evaluating this coverage and have been linked to TarGene's modules to keep track
+of the extent of unit testing at the current release.
+At the time of writing, the code coverage for all of TarGene's main modules have
+above 90\% code coverage which is well above the industry standard of 80\%-90\%
+for exemplary coverage.
+A coded example of a unit test from \TMLE \ for the case-control weighted
+\texttt{gradient\_and\_estimate} function can be found in
+Appendix~\ref{sec:unit-test}.
+The function computes the case-control weighted
+efficient influence curve (EIC) and point estimate for TMLE.
+In case-control studies, subjects are sampled conditional on outcome status
+rather than at random, which introduces selection bias.
+To correct for this, the function applies prevalence weights that weights the
+contribution of cases and controls to match the target population.
 
-Given the true population prevalence $q_0$ and $J$ controls matched per case, the case-control corrected point estimate for a counterfactual mean is:
+Given the true population prevalence $q_0$ and $J$ controls matched per case,
+the case-control corrected point estimate for a counterfactual mean is:
 \begin{equation}
     \hat{\Psi}_{cc} = \frac{1}{n_{cases}} \sum_{i: Y_i=1} \left[ q_0 \cdot \hat{Q}(A_i, W_i) + \frac{\bar{q}_0}{J} \sum_{j \in C_i} \hat{Q}(A_j, W_j) \right]
 \end{equation}
-where $\bar{q}_0 = 1 - q_0$ and $C_i$ denotes the $J$ controls matched to case $i$.
+where $\bar{q}_0 = 1 - q_0$ and $C_i$ denotes the $J$ controls matched to case
+$i$.
 
 The EIC is similarly weighted, with each case-control group contributing:
 \begin{equation}
     D_{cc,i} = q_0 \cdot D_i^{case} + \frac{\bar{q}_0}{J} \sum_{j \in C_i} D_j^{control} - \hat{\Psi}_{cc}
 \end{equation}
-The test verifies that: (1) cases and controls are grouped correctly, (2) prevalence weights are applied properly, and (3) excess controls that cannot be evenly matched are excluded from computations.
+The test verifies that: (1) cases and controls are grouped correctly, (2)
+prevalence weights are applied properly, and (3) excess controls that cannot be
+evenly matched are excluded from computations.
 
-At a higher level of abstraction, integration tests evaluate how code units work together within the codebase.
-These tests are less common than unit tests but are especially helpful in determining if contributions made by different developers work well or ``integrate'' with each other.
-Extending the unit test example, we evaluate the full weighted fluctuation step in the context of case-control sampling.
+At a higher level of abstraction, integration tests evaluate how code units work
+together within the codebase.
+These tests are less common than unit tests but are especially helpful in
+determining if contributions made by different developers work well or
+``integrate'' with each other.
+Extending the unit test example, we evaluate the full weighted fluctuation step
+in the context of case-control sampling.
 A coded example can be found in Appendix~\ref{sec:integration-test}.
 
-The fluctuation step updates the initial outcome model estimate $\hat{Q}^0$ along a parametric submodel defined by the clever covariate, targeting the specific estimand of interest.
-For case-control TMLE, this step correctly incorporates the prevalence weights computed from the known population prevalence $q_0$.
+The fluctuation step updates the initial outcome model estimate $\hat{Q}^0$
+along a parametric submodel defined by the clever covariate, targeting the
+specific estimand of interest.
+For case-control TMLE, this step correctly incorporates the prevalence weights
+computed from the known population prevalence $q_0$.
 
 The integration test verifies that multiple components work together correctly:
 \begin{enumerate}
-    \item An ATE estimand $\Psi$ is defined with outcome $Y$, binary treatment $T$, and confounder $W$.
-    \item The \texttt{compute\_prevalence\_weights} function calculates case-control weights from the specified population prevalence (5\% in the test).
-    \item The \texttt{CMRelevantFactorsEstimator} fits both the outcome model $\hat{Q}(Y \mid T, W)$ and propensity score $\hat{g}(T \mid W)$, incorporating the prevalence weights during model fitting.
-    \item The \texttt{Fluctuation} object is constructed with the prevalence weights and fitted using MLJ's interface.
+    \item An ATE estimand $\Psi$ is defined with outcome $Y$, binary treatment
+    $T$, and confounder $W$.
+    \item The \texttt{compute\_prevalence\_weights} function calculates
+    case-control weights from the specified population prevalence (5\% in the
+    test).
+    \item The \texttt{CMRelevantFactorsEstimator} fits both the outcome model
+    $\hat{Q}(Y \mid T, W)$ and propensity score $\hat{g}(T \mid W)$,
+    incorporating the prevalence weights during model fitting.
+    \item The \texttt{Fluctuation} object is constructed with the prevalence
+    weights and fitted using MLJ's interface.
 \end{enumerate}
 
-Here, the integration test passes when after the completion of the update step the mean of the EIC is approximately zero:
+Here, the integration test passes when after the completion of the update step
+the mean of the EIC is approximately zero:
 \begin{equation}
     \frac{1}{n} \sum_{i=1}^{n} D^*(O_i; \hat{Q}^*, \hat{g}) \approx 0
 \end{equation}
-Under this condition the EIC is solved, meaning that the TMLE update has successfully converged to the ground truth.
-The test that asserts this holds to a tolerance of $10^{-4}$, confirming that the case-control weighted fluctuation correctly solves the score equation with weights to address biased sampling.
+Under this condition the EIC is solved, meaning that the TMLE update has
+successfully converged to the ground truth.
+The test that asserts this holds to a tolerance of $10^{-4}$, confirming that
+the case-control weighted fluctuation correctly solves the score equation with
+weights to address biased sampling.
 
-The final level of abstraction is the end-to-end test which evaluates the deployed code's behaviour from the user's perspective.
-Continuing from our example, the end-to-end test for the full case-control weighted TMLE is found in Appendix~\ref{sec:e2e-test}.
+The final level of abstraction is the end-to-end test which evaluates the
+deployed code's behaviour from the user's perspective.
+Continuing from our example, the end-to-end test for the full case-control
+weighted TMLE is found in Appendix~\ref{sec:e2e-test}.
 Here, the test proceeds as follows:
 \begin{enumerate}
-    \item A large population ($N = 2,000,000$) is generated with known data-generating process:
+    \item A large population ($N = 2,000,000$) is generated with known
+    data-generating process:
     \begin{align}
         W &\sim \text{Bernoulli}(0.5) \\
         P(A=1 \mid W) &= \text{logit}^{-1}(-0.2 + 0.8W) \\
         P(Y=1 \mid A, W) &= \text{logit}^{-1}(-3 + \log(2) \cdot A + \log(1.5) \cdot W)
     \end{align}
-    The true population prevalence $q_0$ and true ATE $\Psi_0$ are computed directly from this population.
+    The true population prevalence $q_0$ and true ATE $\Psi_0$ are computed
+    directly from this population.
 
-    \item Biased samples ($n = 10,000$) are drawn with inflated case prevalence (20\% vs.\ the true $\sim$5\%).
+    \item Biased samples ($n = 10,000$) are drawn with inflated case prevalence
+    (20\% vs.\ the true $\sim$5\%).
 
-    \item Both canonical TMLE (ignoring sampling bias) and case-control weighted TMLE (with known prevalence $q_0$) are applied to each sample.
+    \item Both canonical TMLE (ignoring sampling bias) and case-control weighted
+    TMLE (with known prevalence $q_0$) are applied to each sample.
 
-    \item The procedure is repeated $B = 30$ times with different random seeds to assess finite-sample performance.
+    \item The procedure is repeated $B = 30$ times with different random seeds
+    to assess finite-sample performance.
 \end{enumerate}
 
-The test then evaluates that the case-control weighted TMLE's performance in comparison to the canonical TMLE's performance to estimate the true effect in the biased population:
+The test then evaluates that the case-control weighted TMLE's performance in
+comparison to the canonical TMLE's performance to estimate the true effect in
+the biased population:
 \begin{enumerate}
-    \item For each bootstrap iteration the bias of CCW-TMLE must be less than half that of canonical TMLE:
+    \item For each bootstrap iteration the bias of CCW-TMLE must be less than
+    half that of canonical TMLE:
     \begin{equation}
         |\hat{\Psi}_{ccw} - \Psi_0| < \frac{1}{2}|\hat{\Psi}_{std} - \Psi_0|
     \end{equation}
-    \item Across all iterations, the average CCW-TMLE estimate must be closer to the truth than the average canonical TMLE estimate.
+    \item Across all iterations, the average CCW-TMLE estimate must be closer to
+    the truth than the average canonical TMLE estimate.
 
-    \item The 95\% confidence interval coverage of CCW-TMLE must exceed that of canonical TMLE and achieve at least 80\% nominal coverage.
+    \item The 95\% confidence interval coverage of CCW-TMLE must exceed that of
+    canonical TMLE and achieve at least 80\% nominal coverage.
 \end{enumerate}
 
 \section{Deployment}\label{sec:deployment}
-\href{https://github.com}{GitHub} serves as the central platform for the distribution of TarGene.
-All modules are hosted under the \href{https://github.com/TARGENE}{TarGene organisation}, providing a namespace that facilitates discovery and contribution from the open-source community.
-In what follows, we will discuss how modules within the TarGene codebase are maintained and deployed.
+\href{https://github.com}{GitHub} serves as the central platform for the
+distribution of TarGene.
+All modules are hosted under the \href{https://github.com/TARGENE}{TarGene
+organisation}, providing a namespace that facilitates discovery and contribution
+from the open-source community.
+In what follows, we will discuss how modules within the TarGene codebase are
+maintained and deployed.
 
-\href{https://git-scm.com/}{Git}, a distributed version control system, enables collaboration in developing software.
-Each module maintains its own repository with a \texttt{main} branch representing the stable release of the codebase.
-If changes are needed for addressing errors uncovered in the release branch or simply adding new features, users can raise an issue on the respective Github page and then use Git to create branches from \texttt{main} and implement changes.
-Before changes are merged to the \texttt{main} branch, users submit a pull request for code review by developers allowing for discussion of implementation details and the analyses of best practices, reducing risk in the implementation of new changes.
-This collaborative review process was particularly valuable during my contributions to the TarGene organisation, where feedback from other developers ensured the new functionality integrated seamlessly with existing code.
+\href{https://git-scm.com/}{Git}, a distributed version control system, enables
+collaboration in developing software.
+Each module maintains its own repository with a \texttt{main} branch
+representing the stable release of the codebase.
+If changes are needed for addressing errors uncovered in the release branch or
+simply adding new features, users can raise an issue on the respective Github
+page and then use Git to create branches from \texttt{main} and implement
+changes.
+Before changes are merged to the \texttt{main} branch, users submit a pull
+request for code review by developers allowing for discussion of implementation
+details and the analyses of best practices, reducing risk in the implementation
+of new changes.
+This collaborative review process was particularly valuable during my
+contributions to the TarGene organisation, where feedback from other developers
+ensured the new functionality integrated seamlessly with existing code.
 
 \subsection{Continuous Integration and Continuous Deployment}
-Each TarGene module also employs \href{https://github.com/features/actions}{GitHub Actions} for continuous integration (CI), automatically executing a series of tests at multiple levels of granularity as described in Section~\ref{sec:testing} whenever code is pushed to a branch or a pull request is opened.
-This automation ensures that regressions are detected immediately, preventing broken code from being merged into the main branch.
+Each TarGene module also employs
+\href{https://github.com/features/actions}{GitHub Actions} for continuous
+integration (CI), automatically executing a series of tests at multiple levels
+of granularity as described in Section~\ref{sec:testing} whenever code is pushed
+to a branch or a pull request is opened.
+This automation ensures that regressions are detected immediately, preventing
+broken code from being merged into the main branch.
 
 The CI pipeline for each Julia module typically includes:
 \begin{enumerate}
-    \item \textbf{Multi-version testing}: Tests are executed across multiple Julia versions (e.g., 1.10, 1.11) to ensure compatibility.
-    \item \textbf{Multi-platform testing}: Where applicable, tests run on Linux, macOS, and Windows to verify cross-platform functionality.
-    \item \textbf{Code coverage reporting}: After test execution, coverage reports are uploaded to \href{https://codecov.io}{Codecov}, which tracks coverage trends over time and flags pull requests that decrease coverage below acceptable thresholds.
-    \item \textbf{Documentation building}: For modules with documentation (e.g., \TMLE), the CI pipeline builds and deploys documentation to GitHub Pages.
+    \item \textbf{Multi-version testing}: Tests are executed across multiple
+    Julia versions (e.g., 1.10, 1.11) to ensure compatibility.
+    \item \textbf{Multi-platform testing}: Where applicable, tests run on Linux,
+    macOS, and Windows to verify cross-platform functionality.
+    \item \textbf{Code coverage reporting}: After test execution, coverage
+    reports are uploaded to \href{https://codecov.io}{Codecov}, which tracks
+    coverage trends over time and flags pull requests that decrease coverage
+    below acceptable thresholds.
+    \item \textbf{Documentation building}: For modules with documentation (e.g.,
+    \TMLE), the CI pipeline builds and deploys documentation to GitHub Pages.
 \end{enumerate}
 
 The continuous deployment (CD) aspect automates the release process.
-When a new version tag is pushed to a repository, GitHub Actions triggers workflows that publish the Julia package to the \href{https://github.com/JuliaRegistries/General}{General} registry and build updated Docker images.
+When a new version tag is pushed to a repository, GitHub Actions triggers
+workflows that publish the Julia package to the
+\href{https://github.com/JuliaRegistries/General}{General} registry and build
+updated Docker images.
 The functionality of these images will be discussed in the following section.
 
 \subsection{Containerisation}
-\href{https://www.docker.com/}{Docker} containers provide isolated environments for executing TarGene's estimation modules.
-Each Julia module (\TMLE, \CLI, \TC) has an associated Dockerfile that specifies the complete runtime environment, including the Julia version, system dependencies, and pre-compiled package images.
+\href{https://www.docker.com/}{Docker} containers provide isolated environments
+for executing TarGene's estimation modules.
+Each Julia module (\TMLE, \CLI, \TC) has an associated Dockerfile that specifies
+the complete runtime environment, including the Julia version, system
+dependencies, and pre-compiled package images.
 This containerisation strategy offers several advantages:
 
 \begin{itemize}
-    \item \textbf{Reproducibility}: Containers capture the exact software environment, ensuring analyses can be reproduced regardless of the host system.
-    \item \textbf{Portability}: Containers run identically on local machines, HPC clusters, and cloud platforms.
-    \item \textbf{Reduced startup time}: Pre-compiled Julia system images within containers eliminate the compilation overhead typically associated with Julia's just-in-time (JIT) compilation.
+    \item \textbf{Reproducibility}: Containers capture the exact software
+    environment, ensuring analyses can be reproduced regardless of the host
+    system.
+    \item \textbf{Portability}: Containers run identically on local machines,
+    HPC clusters, and cloud platforms.
+    \item \textbf{Reduced startup time}: Pre-compiled Julia system images within
+    containers eliminate the compilation overhead typically associated with
+    Julia's just-in-time (JIT) compilation.
 \end{itemize}
 
-GitHub Actions workflows automatically build and push Docker images to \href{https://hub.docker.com/}{DockerHub} upon new releases.
-The \TP \ Nextflow pipeline references these images by version (or feature branch) tag, ensuring that pipeline executions use consistent, tested software versions.
-For example, if a Nextflow process in the pipeline requires the use of the TMLE CLI, it specifies the container as:
+GitHub Actions workflows automatically build and push Docker images to
+\href{https://hub.docker.com/}{DockerHub} upon new releases.
+The \TP \ Nextflow pipeline references these images by version (or feature
+branch) tag, ensuring that pipeline executions use consistent, tested software
+versions.
+For example, if a Nextflow process in the pipeline requires the use of the TMLE
+CLI, it specifies the container as:
 \begin{minted}[fontsize=\small, frame=lines, framesep=2mm]{groovy}
 process TMLE_ESTIMATION {
     container ".../targeted-estimation:v0.10"
     ...
 }
 \end{minted}
-where only the major and minor version numbers are required and the latest patch is pulled automatically.
+where only the major and minor version numbers are required and the latest patch
+is pulled automatically.
 
 \subsection{Versioning and Release Management}
-TarGene follows \href{https://semver.org/}{Semantic Versioning} (SemVer), where version numbers take the form \texttt{MAJOR.MINOR.PATCH}:
+TarGene follows \href{https://semver.org/}{Semantic Versioning} (SemVer), where
+version numbers take the form \texttt{MAJOR.MINOR.PATCH}:
 \begin{itemize}
-    \item \textbf{MAJOR}: Incremented for backwards-incompatible API changes or breaking changes.
-    \item \textbf{MINOR}: Incremented for new functionality that is backwards-compatible or non-breaking changes.
+    \item \textbf{MAJOR}: Incremented for backwards-incompatible API changes or
+    breaking changes.
+    \item \textbf{MINOR}: Incremented for new functionality that is
+    backwards-compatible or non-breaking changes.
     \item \textbf{PATCH}: Incremented for backwards-compatible bug fixes.
 \end{itemize}
 
-This versioning scheme communicates the nature of changes to users, allowing them to assess upgrade risks.
-The \TP \ pipeline pins specific versions of its Julia dependencies, ensuring that users can reproduce analyses even as the underlying modules evolve.
+This versioning scheme communicates the nature of changes to users, allowing
+them to assess upgrade risks.
+The \TP \ pipeline pins specific versions of its Julia dependencies, ensuring
+that users can reproduce analyses even as the underlying modules evolve.
 
-Each release is accompanied by a changelog documenting new features, bug fixes, and breaking changes.
-GitHub's release functionality associates release notes with tagged commits, providing a record of the software's development.
+Each release is accompanied by a changelog documenting new features, bug fixes,
+and breaking changes.
+GitHub's release functionality associates release notes with tagged commits,
+providing a record of the software's development.
 
 \section{Discussion}\label{sec:targene-discussion}
-The TarGene software now provides both a workflow for GWAS in population-based cohorts as well as large case-control cohorts.
-This implementation marks the first application of the targeted learning framework in GWAS designs, filling a technical gap in the field of computational genetics as all estimates are guaranteed to be asymptotically unbiased and doubly robust to possible model misspecification of the outcome model.
-The estimands supported by TarGene-GWAS allows for the estimation of marginal variant, interaction (gene-by-environment interaction and epistasis), and non-linear (genetic dominance) effects further enhancing TarGene's usefulness in the discovery of genetic architecture implicated in human traits.
+The TarGene software now provides both a workflow for GWAS in population-based
+cohorts as well as large case-control cohorts.
+This implementation marks the first application of the targeted learning
+framework in GWAS designs, filling a technical gap in the field of computational
+genetics as all estimates are guaranteed to be asymptotically unbiased and
+doubly robust to possible model misspecification of the outcome model.
+The estimands supported by TarGene-GWAS allows for the estimation of marginal
+variant, interaction (gene-by-environment interaction and epistasis), and
+non-linear (genetic dominance) effects further enhancing TarGene's usefulness in
+the discovery of genetic architecture implicated in human traits.
 
-This implementation, however, is not without drawbacks in comparison to existing conventional methods.
-These drawbacks reside almost chiefly in computational burden of the machine learning algorithms leveraged to achieve such analyses as discussed in Section~\ref{sec:benchmark}.
-As a result, we recommend running TarGene-GWAS in two-stages: the first for discovery across a set of genotyped variants and the second using TarGene's dense GWAS functionality to further inspect regions of interest.
-This way, one can avoid the unnecessary use of computational resources in estimating the effects of variants in genomic regions with no genetic signals whilst obtaining the same dense mapping of imputed variants that conventional GWAS methods offer.
-Considerations are being made to further improve the computational efficiency of the TarGene-GWAS pipeline as this is a critical dimension in software design and development.
-One such consideration being the estimation of a single null baseline outcome model $Q_0(Y|\mathbf{W}, \mathbf{C})$ that excludes variant effects, followed by variant-specific targeted update steps that incorporate genotypes as the treatment variables.
-It is important to note that this strategy would only modify the approximation of the nuisance function of the data-generating process.
-The target parameter and its efficient influence function would remain unchanged.
-Consequently, the asymptotic behaviour of the estimators is identical under both implementations.
-This implementation can introduce the potential trade-off in finite-sample performance and needs to be investigated further.
+This implementation, however, is not without drawbacks in comparison to existing
+conventional methods.
+These drawbacks reside almost chiefly in computational burden of the machine
+learning algorithms leveraged to achieve such analyses as discussed in
+Section~\ref{sec:benchmark}.
+As a result, we recommend running TarGene-GWAS in two-stages: the first for
+discovery across a set of genotyped variants and the second using TarGene's
+dense GWAS functionality to further inspect regions of interest.
+This way, one can avoid the unnecessary use of computational resources in
+estimating the effects of variants in genomic regions with no genetic signals
+whilst obtaining the same dense mapping of imputed variants that conventional
+GWAS methods offer.
+Considerations are being made to further improve the computational efficiency of
+the TarGene-GWAS pipeline as this is a critical dimension in software design and
+development.
+One such consideration being the estimation of a single null baseline outcome
+model $Q_0(Y|\mathbf{W}, \mathbf{C})$ that excludes variant effects, followed by
+variant-specific targeted update steps that incorporate genotypes as the
+treatment variables.
+It is important to note that this strategy would only modify the approximation
+of the nuisance function of the data-generating process.
+The target parameter and its efficient influence function would remain
+unchanged.
+Consequently, the asymptotic behaviour of the estimators is identical under both
+implementations.
+This implementation can introduce the potential trade-off in finite-sample
+performance and needs to be investigated further.
 
-Additionally, the full potential of the targeted learning framework to enable the estimation of causal effects from observational data is not achieved by this pipeline due to the problem of LD.
-Although we use PCs to account for population structure, this is a heuristic and more robust methods must be employed in future work to eventually close the causal gap observed in this current design.
-TarGene's modular implementation and open-source community further enables the possibility of these implementations to be made in the near future.
+Additionally, the full potential of the targeted learning framework to enable
+the estimation of causal effects from observational data is not achieved by this
+pipeline due to the problem of LD.
+Although we use PCs to account for population structure, this is a heuristic and
+more robust methods must be employed in future work to eventually close the
+causal gap observed in this current design.
+TarGene's modular implementation and open-source community further enables the
+possibility of these implementations to be made in the near future.

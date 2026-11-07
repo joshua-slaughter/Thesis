@@ -2,102 +2,239 @@
 \label{chap:biobank-mecfs}
 
 \section{Introduction}
-As previously discussed in Chapter~\ref{chap:background}, previous GWAS for ME/CFS have largely failed to produce robustly replicated genetic associations.
-We suspect this lack of replication to be attributable to three primary factors: reliance on phenotype definitions based on single lines of, often weak, evidence of ME/CFS in the absence of clinical diagnoses; the use of conventional parametric GWAS methods that may introduce bias through model misspecification; and a phenomenon known as winner's curse, in which a study's significant effect estimates are systematically inflated \cite{zollner_overcoming_2007, kraft_curseswinners_2008, shi_winners_2016}.
-In this chapter, we apply the methodological framework and practices presented in Chapters~\ref{chap:background} and~\ref{chap:targeted-learning}, implemented in the bioinformatics GWAS pipeline TarGene introduced in Chapter~\ref{chap:targene}, to address the first two limitations.
-We then address the third through the design of replication studies and meta-analysis, to determine whether associations with systematically inflated effect estimates are robust across independent cohorts.
+As previously discussed in Chapter~\ref{chap:background}, previous GWAS for
+ME/CFS have largely failed to produce robustly replicated genetic associations.
+We suspect this lack of replication to be attributable to three primary factors:
+reliance on phenotype definitions based on single lines of, often weak, evidence
+of ME/CFS in the absence of clinical diagnoses; the use of conventional
+parametric GWAS methods that may introduce bias through model misspecification;
+and a phenomenon known as winner's curse, in which a study's significant effect
+estimates are systematically inflated \cite{zollner_overcoming_2007,
+kraft_curseswinners_2008, shi_winners_2016}.
+In this chapter, we apply the methodological framework and practices presented
+in Chapters~\ref{chap:background} and~\ref{chap:targeted-learning}, implemented
+in the bioinformatics GWAS pipeline TarGene introduced in
+Chapter~\ref{chap:targene}, to address the first two limitations.
+We then address the third through the design of replication studies and
+meta-analysis, to determine whether associations with systematically inflated
+effect estimates are robust across independent cohorts.
 
-First, we derived an ME/CFS cohort for genetic discovery from the UK Biobank using case criteria consisting of multiple lines of evidence concordant with the lived experience of people with ME/CFS.
-A similar strategy was applied for determining non-ME/CFS controls, in which multiple lines of evidence were used to affirm that individuals included as controls had no evidence linking them to a positive ME/CFS status.
-This was done to make phenotype definitions for ME/CFS more robust to diagnostic error, as there exist a number of factors that support the incorrect reporting of ME/CFS status by healthcare systems and individuals \cite{bowen_chronic_2005, iom_2015, tidmore_lack_2015, malato_impact_2023}.
-This phenotyping strategy follows the framework for determining ME/CFS caseness in the UK Biobank established by Samms and Ponting~\cite{samms_defining_2025} and applied by Beentjes et al.~\cite{beentjes_replicated_2025} in a two-stage replication analysis for the discovery of blood-based ME/CFS biomarkers.
-This multi-evidence approach aims to reduce ME/CFS phenotype misclassification that can dilute genetic signals.
-Second, we employed the TarGene-GWAS software's semi-parametric estimation framework to obtain estimates of genetic effects on ME/CFS risk without imposing unnecessary parametric assumptions on the relationship between the variables involved in the observed data-generating procedure.
-Lastly, we derived disjoint replication cohorts in both the UK Biobank and the All of Us Research Program using similar selection criteria, and applied the same estimation framework to attempt replication of the significant genetic effects from discovery, distinguishing true genetic signals from those whose significance may have been driven in discovery by inflated effect estimates.
+First, we derived an ME/CFS cohort for genetic discovery from the UK Biobank
+using case criteria consisting of multiple lines of evidence concordant with the
+lived experience of people with ME/CFS.
+A similar strategy was applied for determining non-ME/CFS controls, in which
+multiple lines of evidence were used to affirm that individuals included as
+controls had no evidence linking them to a positive ME/CFS status.
+This was done to make phenotype definitions for ME/CFS more robust to diagnostic
+error, as there exist a number of factors that support the incorrect reporting
+of ME/CFS status by healthcare systems and individuals \cite{bowen_chronic_2005,
+iom_2015, tidmore_lack_2015, malato_impact_2023}.
+This phenotyping strategy follows the framework for determining ME/CFS caseness
+in the UK Biobank established by Samms and Ponting~\cite{samms_defining_2025}
+and applied by Beentjes et al.~\cite{beentjes_replicated_2025} in a two-stage
+replication analysis for the discovery of blood-based ME/CFS biomarkers.
+This multi-evidence approach aims to reduce ME/CFS phenotype misclassification
+that can dilute genetic signals.
+Second, we employed the TarGene-GWAS software's semi-parametric estimation
+framework to obtain estimates of genetic effects on ME/CFS risk without imposing
+unnecessary parametric assumptions on the relationship between the variables
+involved in the observed data-generating procedure.
+Lastly, we derived disjoint replication cohorts in both the UK Biobank and the
+All of Us Research Program using similar selection criteria, and applied the
+same estimation framework to attempt replication of the significant genetic
+effects from discovery, distinguishing true genetic signals from those whose
+significance may have been driven in discovery by inflated effect estimates.
 
-A key aspect of this work is the design of a replication strategy using disjoint cohorts.
-As discussed in Chapter~\ref{chap:background}, differential ascertainment across cohorts can introduce bias that must be accounted for when comparing effect estimates across studies.
-Because our discovery and replication cohorts are drawn from populations with differing ME/CFS prevalences, effects estimated at one prevalence are not directly comparable to those estimated at another.
-This is a consequence of the marginal estimands that our estimation strategy targets being sensitive to the case-control ratio for binary outcomes within the observed sample.
-To ensure comparability, the replication cohorts were constructed so that the proportion of cases approximately matched that of the discovery cohort ($q_0 \approx 1.10\%$), so that all effects are estimated at a common prevalence and can be compared on the same scale.
-This design-based matching removes the need to re-weight for differing case-control ratios post hoc, and enables us to test whether associations identified in the discovery cohort (UKB1) replicate in two independent populations: a second disjoint UKB cohort (UKB2) and the All of Us Research Program (AoU).
+A key aspect of this work is the design of a replication strategy using disjoint
+cohorts.
+As discussed in Chapter~\ref{chap:background}, differential ascertainment across
+cohorts can introduce bias that must be accounted for when comparing effect
+estimates across studies.
+Because our discovery and replication cohorts are drawn from populations with
+differing ME/CFS prevalences, effects estimated at one prevalence are not
+directly comparable to those estimated at another.
+This is a consequence of the marginal estimands that our estimation strategy
+targets being sensitive to the case-control ratio for binary outcomes within the
+observed sample.
+To ensure comparability, the replication cohorts were constructed so that the
+proportion of cases approximately matched that of the discovery cohort ($q_0
+\approx 1.10\%$), so that all effects are estimated at a common prevalence and
+can be compared on the same scale.
+This design-based matching removes the need to re-weight for differing
+case-control ratios post hoc, and enables us to test whether associations
+identified in the discovery cohort (UKB1) replicate in two independent
+populations: a second disjoint UKB cohort (UKB2) and the All of Us Research
+Program (AoU).
 
 Once the cohorts were formed, we carried out a GWAS using the UKB1 population.
-GWAS most commonly targets the additive effect of a variant on trait, but this is only one of several quantities of interest in quantitative genetics.
+GWAS most commonly targets the additive effect of a variant on trait, but this
+is only one of several quantities of interest in quantitative genetics.
 The effect of a variant is not always constant across contexts or genotypes.
-Gene-by-sex interactions, in which a variant's effect on outcome differs between males and females, are documented across a range of complex traits and can reveal sex-specific genetic architecture that a sex-combined analysis obscures.
-Gene-by-environment interactions, in which the effect of a genotype is modified by an environmental exposure, likewise capture the context-dependence of genetic effects and are of particular interest for conditions thought to involve environmental triggers.
-In the context of ME/CFS these quantities are of importance, as the illness has a noted sex bias~\cite{10.1093/hmg/ddaa169, Bakken2014} and documented environmental exposures associated with risk~\cite{Gunn1993, Lloyd1990, iom_2015, Hilland2024}.
-Finally, the relationship between genotype and phenotype may not be additive, and the departures from additivity introduced in Section~\ref{sec:non-additive} are estimable within the framework applied here.
-Estimating these quantities is more demanding than estimating the marginal additive effect: interaction effects are identified from the contrast between strata, and non-additive effects from the heterozygote and rarer homozygote genotype classes, so the effective sample size supporting each parameter is a fraction of that available for the additive term.
-Reliable estimation therefore requires substantially greater power, and for this reason the interaction analyses reported here are restricted to the loci that replicated.
+Gene-by-sex interactions, in which a variant's effect on outcome differs between
+males and females, are documented across a range of complex traits and can
+reveal sex-specific genetic architecture that a sex-combined analysis obscures.
+Gene-by-environment interactions, in which the effect of a genotype is modified
+by an environmental exposure, likewise capture the context-dependence of genetic
+effects and are of particular interest for conditions thought to involve
+environmental triggers.
+In the context of ME/CFS these quantities are of importance, as the illness has
+a noted sex bias~\cite{10.1093/hmg/ddaa169, Bakken2014} and documented
+environmental exposures associated with risk~\cite{Gunn1993, Lloyd1990,
+iom_2015, Hilland2024}.
+Finally, the relationship between genotype and phenotype may not be additive,
+and the departures from additivity introduced in Section~\ref{sec:non-additive}
+are estimable within the framework applied here.
+Estimating these quantities is more demanding than estimating the marginal
+additive effect: interaction effects are identified from the contrast between
+strata, and non-additive effects from the heterozygote and rarer homozygote
+genotype classes, so the effective sample size supporting each parameter is a
+fraction of that available for the additive term.
+Reliable estimation therefore requires substantially greater power, and for this
+reason the interaction analyses reported here are restricted to the loci that
+replicated.
 
-This chapter presents the first replicated genetic associations for ME/CFS, demonstrating both the utility of the targeted learning framework for genetic studies and the importance of concordant phenotype definitions in ME/CFS research.
+This chapter presents the first replicated genetic associations for ME/CFS,
+demonstrating both the utility of the targeted learning framework for genetic
+studies and the importance of concordant phenotype definitions in ME/CFS
+research.
 
 \section{Genome-Wide Association Analysis}
 
-We defined three disjoint study populations for our discovery and replication analyses, following a multi-evidence phenotyping strategy, together with a fourth cohort drawn from DecodeME used for validation.
-All participants were required to have known genetic sex (male or female) and were filtered by predicted ancestry.
-To ensure populations were homogeneous, we selected the ancestry with the highest power to detect small genetic effects: White British for UK Biobank cohorts (UKB Field 22006, coding 1) and European for All of Us.
-Increasing representation in genetic research nonetheless remains critical for the future of disease research and global health \cite{corpas_bridging_2025, raven-adams_defining_2024}, and cross-ancestral studies have identified differential genetic effects implicated in disease risk under similar phenotyping strategies across ancestral groups \cite{de_lillo_cross-ancestry_2021}.
+We defined three disjoint study populations for our discovery and replication
+analyses, following a multi-evidence phenotyping strategy, together with a
+fourth cohort drawn from DecodeME used for validation.
+All participants were required to have known genetic sex (male or female) and
+were filtered by predicted ancestry.
+To ensure populations were homogeneous, we selected the ancestry with the
+highest power to detect small genetic effects: White British for UK Biobank
+cohorts (UKB Field 22006, coding 1) and European for All of Us.
+Increasing representation in genetic research nonetheless remains critical for
+the future of disease research and global health \cite{corpas_bridging_2025,
+raven-adams_defining_2024}, and cross-ancestral studies have identified
+differential genetic effects implicated in disease risk under similar
+phenotyping strategies across ancestral groups
+\cite{de_lillo_cross-ancestry_2021}.
 
 \subsection{Cohort Definitions}\label{sec:cohort-definitions}
 
 \subsubsection{Discovery Cohort (UKB1)}
 
-For the discovery cohort, we defined ME/CFS cases (MC1) by leveraging several available data sources: self-reported disease status, health surveys, and questionnaire responses.
-Participants in MC1 must have self-reported a diagnosis by a healthcare professional of `Chronic Fatigue Syndrome' in a verbal interview at their first visit to a UKB Assessment Centre (UKB Field 20002), and reported an overall health rating of `Poor' or `Fair' (UKB Field 2178).
-The debilitating nature of ME/CFS is unlikely to be consistent with responses of `Good' or `Excellent'.
-Furthermore, if a participant completed the Experience of Pain Questionnaire (PQ) (UKB Field 120010), they needed to have answered `Yes' to the question ``Have you ever been told by a doctor that you have Myalgic Encephalomyelitis/Chronic Fatigue Syndrome?''
+For the discovery cohort, we defined ME/CFS cases (MC1) by leveraging several
+available data sources: self-reported disease status, health surveys, and
+questionnaire responses.
+Participants in MC1 must have self-reported a diagnosis by a healthcare
+professional of `Chronic Fatigue Syndrome' in a verbal interview at their first
+visit to a UKB Assessment Centre (UKB Field 20002), and reported an overall
+health rating of `Poor' or `Fair' (UKB Field 2178).
+The debilitating nature of ME/CFS is unlikely to be consistent with responses of
+`Good' or `Excellent'.
+Furthermore, if a participant completed the Experience of Pain Questionnaire
+(PQ) (UKB Field 120010), they needed to have answered `Yes' to the question
+``Have you ever been told by a doctor that you have Myalgic
+Encephalomyelitis/Chronic Fatigue Syndrome?''
 
-For controls (NC1), participants must have completed the PQ and answered `No' to the ME/CFS question, must not have self-reported a CFS diagnosis in any of the four verbal assessment centre interviews, and cannot have linkage to an ME/CFS Primary Care record (CTV3 or Read v2 code) or to the ICD10:G93.3 code (`Postviral fatigue syndrome').
-NC1 participants must also have reported an overall health rating of `Good' or `Excellent'.
-Through these criteria, we identified 1,268 cases (MC1) and 113,132 controls (NC1).
+For controls (NC1), participants must have completed the PQ and answered `No' to
+the ME/CFS question, must not have self-reported a CFS diagnosis in any of the
+four verbal assessment centre interviews, and cannot have linkage to an ME/CFS
+Primary Care record (CTV3 or Read v2 code) or to the ICD10:G93.3 code
+(`Postviral fatigue syndrome').
+NC1 participants must also have reported an overall health rating of `Good' or
+`Excellent'.
+Through these criteria, we identified 1,268 cases (MC1) and 113,132 controls
+(NC1).
 
 \subsubsection{Replication Cohort (UKB2)}
 
-We created a disjoint replication cohort from the UKB under separate definitions.
-For MC2, we first required that individuals did not self-report CFS in the verbal recruitment interview, thereby ensuring no overlap with MC1.
+We created a disjoint replication cohort from the UKB under separate
+definitions.
+For MC2, we first required that individuals did not self-report CFS in the
+verbal recruitment interview, thereby ensuring no overlap with MC1.
 The overall health rating for cases was again restricted to `Poor' or `Fair'.
-To ensure that cases have ME/CFS, all in MC2 must have reported at least two of three lines of evidence: (i) self-reporting ME/CFS through the PQ, answering `No', `No' and `Yes' to the following sequence of questions: ``Tiredness, weariness, and fatigue goes away when resting?''
-(p120115, Extended Data), ``Tiredness, weariness or fatigue happening only because of exercising and/or working too much?''
-(p120116, Extended Data), and ``Tired after minimal physical or mental exertion?''
-(p120117, Extended Data); (ii) linkage to the ICD10:G93.3 code ``Postviral fatigue syndrome''; and (iii) linkage to a Primary Care record (CTV3 or Read v2) of ME/CFS.
+To ensure that cases have ME/CFS, all in MC2 must have reported at least two of
+three lines of evidence: (i) self-reporting ME/CFS through the PQ, answering
+`No', `No' and `Yes' to the following sequence of questions: ``Tiredness,
+weariness, and fatigue goes away when resting?''
+(p120115, Extended Data), ``Tiredness, weariness or fatigue happening only
+because of exercising and/or working too much?''
+(p120116, Extended Data), and ``Tired after minimal physical or mental
+exertion?''
+(p120117, Extended Data); (ii) linkage to the ICD10:G93.3 code ``Postviral
+fatigue syndrome''; and (iii) linkage to a Primary Care record (CTV3 or Read v2)
+of ME/CFS.
 
-NC2 controls did not complete the PQ, did not report a diagnosis of ME/CFS upon recruitment, and had neither linkage to the ICD10:G93.3 code nor a Primary Care record of ME/CFS, while reporting an overall health rating of `Good' or `Excellent'.
-As in the discovery cohort, all participants must have known genetic sex of male or female (UKB Field 22001) and were filtered by predicted white British ancestry.
-From these criteria, we defined 319 cases (MC2) and 28,471 controls (NC2), overlapping with neither MC1 nor NC1.
+NC2 controls did not complete the PQ, did not report a diagnosis of ME/CFS upon
+recruitment, and had neither linkage to the ICD10:G93.3 code nor a Primary Care
+record of ME/CFS, while reporting an overall health rating of `Good' or
+`Excellent'.
+As in the discovery cohort, all participants must have known genetic sex of male
+or female (UKB Field 22001) and were filtered by predicted white British
+ancestry.
+From these criteria, we defined 319 cases (MC2) and 28,471 controls (NC2),
+overlapping with neither MC1 nor NC1.
 
 \subsubsection{Replication Cohort (AoU)}
 
 We created a third cohort from the All of Us Controlled Tier version 8 database.
-For cases (MC3), participants must have a positive coding for one of the following: ``ICD10CM-G93.3: Postviral and related fatigue syndromes'', ``SNOMED-51771007: Postviral fatigue syndrome'', ``ICD10CM-G93.31: Postviral fatigue syndrome'', ``ICD10CM-G93.39: Other post-infection and related fatigue syndromes'', ``ICD9CM-780.71: Chronic fatigue syndrome'', or ``ICD10CM-G93.32: Myalgic encephalomyelitis/chronic fatigue syndrome''.
-Cases must also provide a rating of `Poor' or `Fair' to the Overall Health Survey question ``In general, would you say your health is?''
+For cases (MC3), participants must have a positive coding for one of the
+following: ``ICD10CM-G93.3: Postviral and related fatigue syndromes'',
+``SNOMED-51771007: Postviral fatigue syndrome'', ``ICD10CM-G93.31: Postviral
+fatigue syndrome'', ``ICD10CM-G93.39: Other post-infection and related fatigue
+syndromes'', ``ICD9CM-780.71: Chronic fatigue syndrome'', or ``ICD10CM-G93.32:
+Myalgic encephalomyelitis/chronic fatigue syndrome''.
+Cases must also provide a rating of `Poor' or `Fair' to the Overall Health
+Survey question ``In general, would you say your health is?''
 
-For controls (NC3), participants must not have reported a positive coding for `Chronic fatigue, unspecified', `Chronic fatigue syndrome', `Post exertional fatigue', or `Postviral fatigue syndrome'.
-Additionally, participants must provide a rating of `Excellent', `Very Good' or `Good' to all of the following Overall Health Survey questions: ``In general, would you say your health is?'', ``In general, how would you rate your physical health?'' and ``In general, how would you rate your mental health, including your mood and ability to think?''
-Participants must also have answered `Completely' and `None' respectively to ``To what extent are you able to carry out your everyday activities such as walking, climbing stairs, carrying groceries, or moving a chair?'' and ``In the past 7 days would you rate your fatigue on average?''
+For controls (NC3), participants must not have reported a positive coding for
+`Chronic fatigue, unspecified', `Chronic fatigue syndrome', `Post exertional
+fatigue', or `Postviral fatigue syndrome'.
+Additionally, participants must provide a rating of `Excellent', `Very Good' or
+`Good' to all of the following Overall Health Survey questions: ``In general,
+would you say your health is?'', ``In general, how would you rate your physical
+health?'' and ``In general, how would you rate your mental health, including
+your mood and ability to think?''
+Participants must also have answered `Completely' and `None' respectively to
+``To what extent are you able to carry out your everyday activities such as
+walking, climbing stairs, carrying groceries, or moving a chair?'' and ``In the
+past 7 days would you rate your fatigue on average?''
 We identified 371 cases (MC3) and 33,140 controls (NC3).
 The AoU has no known participants shared with the UKB.
 
 \subsubsection{Validation Cohort (DecodeME)}
 
-We additionally constructed a validation cohort of 2,143 DecodeME cases together with 191,336 UKB controls, all of which met the NC2 control criteria so as to remain disjoint from the controls sampled for the discovery analysis.
-DecodeME ascertained ME/CFS cases using clinically based criteria concordant with the Canadian Consensus Criteria~\cite{carruthers_myalgic_2003} and the IoM 2015 Criteria~\cite{iom_2015}, both of which require post-exertional malaise (PEM) for inclusion.
-To place the DecodeME estimates on the same scale as the discovery analysis, cases were randomly sampled to match the discovery prevalence of approximately $1.10\%$.
-Because control participants are shared between DecodeME and the UK Biobank, the two analyses are not independent, and this analysis therefore does not constitute formal replication.
-It is presented instead as a validation against a cohort ascertained under clinical criteria.
+We additionally constructed a validation cohort of 2,143 DecodeME cases together
+with 191,336 UKB controls, all of which met the NC2 control criteria so as to
+remain disjoint from the controls sampled for the discovery analysis.
+DecodeME ascertained ME/CFS cases using clinically based criteria concordant
+with the Canadian Consensus Criteria~\cite{carruthers_myalgic_2003} and the IoM
+2015 Criteria~\cite{iom_2015}, both of which require post-exertional malaise
+(PEM) for inclusion.
+To place the DecodeME estimates on the same scale as the discovery analysis,
+cases were randomly sampled to match the discovery prevalence of approximately
+$1.10\%$.
+Because control participants are shared between DecodeME and the UK Biobank, the
+two analyses are not independent, and this analysis therefore does not
+constitute formal replication.
+It is presented instead as a validation against a cohort ascertained under
+clinical criteria.
 
 The cohorts are summarised in Table~\ref{tab:cohort_summary}.
-To enable effect comparison across studies, the case proportion in each replication cohort approximately matched the discovery prevalence, $q_0 \approx 1.10\%$.
-This value falls within a recent meta-analysis' pooled estimate of ME/CFS prevalence of $0.89\%$ (95\% CI $0.60\%$--$1.33\%$)~\cite{lim_systematic_2020, samms_defining_2025}.
+To enable effect comparison across studies, the case proportion in each
+replication cohort approximately matched the discovery prevalence, $q_0 \approx
+1.10\%$.
+This value falls within a recent meta-analysis' pooled estimate of ME/CFS
+prevalence of $0.89\%$ (95\% CI $0.60\%$--$1.33\%$)~\cite{lim_systematic_2020,
+samms_defining_2025}.
 
 \begin{table}[H]
     \centering
-    \caption{Summary of the disjoint case-control cohorts used in the discovery, replication and validation analyses.
-    The UKB cohorts were filtered to predicted white British ancestry, whereas the AoU cohort was filtered to predicted European ancestry.
-    All cohorts were restricted to participants with known genetic sex (male or female).
-    The DecodeME validation cohort shares control participants with the UK Biobank and is therefore not independent.}
+    \caption{Summary of the disjoint case-control cohorts used in the discovery,
+    replication and validation analyses.
+    The UKB cohorts were filtered to predicted white British ancestry, whereas
+    the AoU cohort was filtered to predicted European ancestry.
+    All cohorts were restricted to participants with known genetic sex (male or
+    female).
+    The DecodeME validation cohort shares control participants with the UK
+    Biobank and is therefore not independent.}
     \label{tab:cohort_summary}
     \begin{tabular}{llccc}
         \toprule
@@ -113,111 +250,234 @@ This value falls within a recent meta-analysis' pooled estimate of ME/CFS preval
 
 \subsection{Discovery GWAS}
 
-We applied the TarGene-GWAS pipeline~\cite{labayle_targene_2026} to estimate the effects of genotyped SNPs on ME/CFS risk in UKB1.
-The foundations of targeted learning and the TarGene software architecture are described in Chapters~\ref{chap:targeted-learning} and~\ref{chap:targene}.
+We applied the TarGene-GWAS pipeline~\cite{labayle_targene_2026} to estimate the
+effects of genotyped SNPs on ME/CFS risk in UKB1.
+The foundations of targeted learning and the TarGene software architecture are
+described in Chapters~\ref{chap:targeted-learning} and~\ref{chap:targene}.
 
 \subsubsection{Quality Control}
 
-For the UKB1 cohort, we selected only genotyped (non-imputed) autosomal SNPs for analysis.
-These were filtered using PLINK2~\cite{chang_second-generation_2015} to exclude those with a minor allele frequency (MAF) below $0.01$ and those deviating from Hardy--Weinberg equilibrium ($p < 1 \times 10^{-10}$) within the observed cohort.
+For the UKB1 cohort, we selected only genotyped (non-imputed) autosomal SNPs for
+analysis.
+These were filtered using PLINK2~\cite{chang_second-generation_2015} to exclude
+those with a minor allele frequency (MAF) below $0.01$ and those deviating from
+Hardy--Weinberg equilibrium ($p < 1 \times 10^{-10}$) within the observed
+cohort.
 This resulted in a set of 670,243 SNPs for analysis in MC1/NC1.
-The SNPs selected for testing in the replication cohorts were also genotyped and subject to the same QC thresholds.
-In the prioritised analysis of imputed regions containing replicated signals in UKB1, only imputed SNPs with an imputation quality score of $0.9$ or greater were used.
+The SNPs selected for testing in the replication cohorts were also genotyped and
+subject to the same QC thresholds.
+In the prioritised analysis of imputed regions containing replicated signals in
+UKB1, only imputed SNPs with an imputation quality score of $0.9$ or greater
+were used.
 
-When estimating the effect of a variant on phenotype, the variant under test should not contribute to the principal components used as its adjustment set.
-Doing so results in proximal contamination, which can lead to spurious associations and biased effect estimates~\cite{lippert_fast_2011, yang_gcta_2011}.
-To avoid this we employed the leave-one-chromosome-out (LOCO) scheme, in which for each tested variant the chromosome on which the variant resides is excluded from the PC estimation.
-This is also computationally efficient, since a genome-wide analysis requires only as many sets of PCs as there are chromosomes (22 in an autosomal GWAS).
-We further excluded regions of long-range, high LD~\cite{Anderson2010} to mitigate bias in the inference of population structure, as these atypical regions can skew the PCA through their disproportionate influence~\cite{Price2008}.
+When estimating the effect of a variant on phenotype, the variant under test
+should not contribute to the principal components used as its adjustment set.
+Doing so results in proximal contamination, which can lead to spurious
+associations and biased effect estimates~\cite{lippert_fast_2011,
+yang_gcta_2011}.
+To avoid this we employed the leave-one-chromosome-out (LOCO) scheme, in which
+for each tested variant the chromosome on which the variant resides is excluded
+from the PC estimation.
+This is also computationally efficient, since a genome-wide analysis requires
+only as many sets of PCs as there are chromosomes (22 in an autosomal GWAS).
+We further excluded regions of long-range, high LD~\cite{Anderson2010} to
+mitigate bias in the inference of population structure, as these atypical
+regions can skew the PCA through their disproportionate
+influence~\cite{Price2008}.
 
-We performed LOCO-PCA with FlashPCA2~\cite{abraham_flashpca2_2017} on 114,400, 28,790 and 33,511 samples for the UKB1, UKB2 and AoU cohorts respectively.
-Inspection of the scree plots across all LOCO folds (Figure~\ref{fig:scree_loco}) indicated that four principal components are adequate to capture population stratification in these populations.
-We retained the first six components, which is conservative and sufficient for the analysis.
+We performed LOCO-PCA with FlashPCA2~\cite{abraham_flashpca2_2017} on 114,400,
+28,790 and 33,511 samples for the UKB1, UKB2 and AoU cohorts respectively.
+Inspection of the scree plots across all LOCO folds
+(Figure~\ref{fig:scree_loco}) indicated that four principal components are
+adequate to capture population stratification in these populations.
+We retained the first six components, which is conservative and sufficient for
+the analysis.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/sfig7_scree_loco.png}
-    \caption{Scree plots displaying the proportion of variance explained by each principal component in the UKB1 population under the LOCO scheme.
+    \caption{Scree plots displaying the proportion of variance explained by each
+    principal component in the UKB1 population under the LOCO scheme.
     The label for each panel denotes the chromosome excluded from that analysis.
-    Four principal components are adequate for capturing population stratification in this population; the first six were retained.}
+    Four principal components are adequate for capturing population
+    stratification in this population; the first six were retained.}
     \label{fig:scree_loco}
 \end{figure}
 
 \subsubsection{Targeted Estimation}
 
-In this work we estimated two classes of statistical parameter: effect size, expressed as the average treatment effect (ATE), and interaction effects, expressed as the average interaction effect (AIE).
-The corresponding variables are illustrated as directed acyclic graphs in Figure~\ref{fig:dag}.
-The ATE estimates the genetic effect of a single variant on ME/CFS risk ($Y$) as the genotype ($V$) changes from $AA$ to $Aa$, and similarly from $Aa$ to $aa$, accounting for population stratification ($W$) and additional covariates ($C$).
-The AIE quantifies whether the effect of a variant on disease differs between males and females, or across levels of an environmental factor $E$; if the genetic effect is not modified, this interaction is zero.
+In this work we estimated two classes of statistical parameter: effect size,
+expressed as the average treatment effect (ATE), and interaction effects,
+expressed as the average interaction effect (AIE).
+The corresponding variables are illustrated as directed acyclic graphs in
+Figure~\ref{fig:dag}.
+The ATE estimates the genetic effect of a single variant on ME/CFS risk ($Y$) as
+the genotype ($V$) changes from $AA$ to $Aa$, and similarly from $Aa$ to $aa$,
+accounting for population stratification ($W$) and additional covariates ($C$).
+The AIE quantifies whether the effect of a variant on disease differs between
+males and females, or across levels of an environmental factor $E$; if the
+genetic effect is not modified, this interaction is zero.
 Both estimands are defined formally in Chapter~\ref{chap:targeted-learning}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/fig5_dags.png}
-    \caption{Directed acyclic graphs illustrating the causal structure assumed for the experimental unit in this study.
-    Model A describes a single genetic effect of variant $V$ on disease risk $Y$ in the presence of population stratification $W$ and a set of additional covariates $C$.
-    Model B extends this to a two-point interaction effect in which the data-generating distribution includes a second treatment, in this case a series of environmental variables $X_i$, which may modify the effect of genotype on outcome.}
+    \caption{Directed acyclic graphs illustrating the causal structure assumed
+    for the experimental unit in this study.
+    Model A describes a single genetic effect of variant $V$ on disease risk $Y$
+    in the presence of population stratification $W$ and a set of additional
+    covariates $C$.
+    Model B extends this to a two-point interaction effect in which the
+    data-generating distribution includes a second treatment, in this case a
+    series of environmental variables $X_i$, which may modify the effect of
+    genotype on outcome.}
     \label{fig:dag}
 \end{figure}
 
-We used TarGene's GWAS workflow to estimate the targeted genetic effects on ME/CFS risk.
-As is common in GWAS, confounders were selected as principal components accounting for population stratification.
-We selected `Genetic sex' (UKB Field 22001) and `Age at assessment' (UKB Field 21003) as additional covariates in the UKB cohorts; in the AoU cohort, age was calculated from participant birthdate and `Sex assigned at birth' was used.
+We used TarGene's GWAS workflow to estimate the targeted genetic effects on
+ME/CFS risk.
+As is common in GWAS, confounders were selected as principal components
+accounting for population stratification.
+We selected `Genetic sex' (UKB Field 22001) and `Age at assessment' (UKB Field
+21003) as additional covariates in the UKB cohorts; in the AoU cohort, age was
+calculated from participant birthdate and `Sex assigned at birth' was used.
 
-We applied TarGene with the XGBoost algorithm~\cite{DBLP:journals/corr/ChenG16}, with model selection via cross-validation over two hyperparameters, maximum tree depth and $L_2$ regularisation strength, for both the outcome regression (disease as a function of variant and PCs) and the propensity score model (variant as a function of PCs).
-This configuration has been shown to have favourable power and coverage in binary outcome settings at biobank scale~\cite{labayle_semiparametric_2025}.
+We applied TarGene with the XGBoost algorithm~\cite{DBLP:journals/corr/ChenG16},
+with model selection via cross-validation over two hyperparameters, maximum tree
+depth and $L_2$ regularisation strength, for both the outcome regression
+(disease as a function of variant and PCs) and the propensity score model
+(variant as a function of PCs).
+This configuration has been shown to have favourable power and coverage in
+binary outcome settings at biobank scale~\cite{labayle_semiparametric_2025}.
 
-TarGene then combines the outcome and propensity score models with a semi-parametric estimator to remove bias arising from misspecification of the initial nuisance models.
-For our semi-parametric estimator we select weighted targeted minimum loss-based estimation (wTMLE), which has been demonstrated to be robust in cases of near-positivity violation such as the estimation of effects at rare genetic variants~\cite{labayle_semiparametric_2025}.
+TarGene then combines the outcome and propensity score models with a
+semi-parametric estimator to remove bias arising from misspecification of the
+initial nuisance models.
+For our semi-parametric estimator we select weighted targeted minimum loss-based
+estimation (wTMLE), which has been demonstrated to be robust in cases of
+near-positivity violation such as the estimation of effects at rare genetic
+variants~\cite{labayle_semiparametric_2025}.
 
-To remove the assumption of a variant having a linear effect on trait, the set of genotypes is categorically encoded as $\{AA, Aa, aa\}$, representing the homozygous major, heterozygous and homozygous minor genotypes respectively.
-The treatment effect is then estimated as the average change in outcome across the encoded genotype transitions.
-These tests are statistically dependent through their shared use of the heterozygous genotype, so joint testing using Hotelling's $T^2$ statistic (Section~\ref{sec:inference}) is employed to construct asymptotically valid confidence intervals and hypothesis tests.
+To remove the assumption of a variant having a linear effect on trait, the set
+of genotypes is categorically encoded as $\{AA, Aa, aa\}$, representing the
+homozygous major, heterozygous and homozygous minor genotypes respectively.
+The treatment effect is then estimated as the average change in outcome across
+the encoded genotype transitions.
+These tests are statistically dependent through their shared use of the
+heterozygous genotype, so joint testing using Hotelling's $T^2$ statistic
+(Section~\ref{sec:inference}) is employed to construct asymptotically valid
+confidence intervals and hypothesis tests.
 
-To ensure the stability of the estimates, TarGene applies a positivity constraint to each estimation problem, requiring that each genotype level has non-negligible probability of occurring across all strata of the confounders.
+To ensure the stability of the estimates, TarGene applies a positivity
+constraint to each estimation problem, requiring that each genotype level has
+non-negligible probability of occurring across all strata of the confounders.
 Where this constraint is violated, the query is not estimated.
-Analogously, in population genetics, imposing a minimum MAF serves to satisfy the positivity assumption by guaranteeing that each allele is sufficiently common within the population.
-We applied a constraint of $0.01$, following the guidance of Labayle et al.~\cite{labayle_semiparametric_2025}.
-This threshold is typically applied to the entire population, independent of disease status.
-However, because the control population is substantially larger than the case population, applying a MAF threshold of $0.01$ can result in rare variants being present in controls but effectively absent in cases.
-To address this, we implemented an additional filtering step retaining only those variants occurring at a frequency greater than $1\%$ in both the case and control groups, ensuring that both groups carry the alternative allele at a modest level.
-The genotype counts underlying the reported estimates are shown in Figure~\ref{fig:genotype_counts}, and the corresponding minor allele frequencies, compared against gnomAD non-Finnish European reference frequencies, in Figure~\ref{fig:maf_comparison}.
+Analogously, in population genetics, imposing a minimum MAF serves to satisfy
+the positivity assumption by guaranteeing that each allele is sufficiently
+common within the population.
+We applied a constraint of $0.01$, following the guidance of Labayle et
+al.~\cite{labayle_semiparametric_2025}.
+This threshold is typically applied to the entire population, independent of
+disease status.
+However, because the control population is substantially larger than the case
+population, applying a MAF threshold of $0.01$ can result in rare variants being
+present in controls but effectively absent in cases.
+To address this, we implemented an additional filtering step retaining only
+those variants occurring at a frequency greater than $1\%$ in both the case and
+control groups, ensuring that both groups carry the alternative allele at a
+modest level.
+The genotype counts underlying the reported estimates are shown in
+Figure~\ref{fig:genotype_counts}, and the corresponding minor allele
+frequencies, compared against gnomAD non-Finnish European reference frequencies,
+in Figure~\ref{fig:maf_comparison}.
 
-Finally, we account for multiple hypothesis testing by bounding the false discovery rate (FDR) at $\alpha = 0.05$ using the Benjamini--Hochberg procedure~\cite{benjamini_controlling_1995}.
-As established in Chapter~\ref{chap:targeted-learning}, causal identifiability is not achieved under a correlated LD structure, so associated variants may not themselves be causal of disease risk.
-Rather, we identify regions containing disease-associated variants within which at least one is inferred to be causal of altered ME/CFS risk.
+Finally, we account for multiple hypothesis testing by bounding the false
+discovery rate (FDR) at $\alpha = 0.05$ using the Benjamini--Hochberg
+procedure~\cite{benjamini_controlling_1995}.
+As established in Chapter~\ref{chap:targeted-learning}, causal identifiability
+is not achieved under a correlated LD structure, so associated variants may not
+themselves be causal of disease risk.
+Rather, we identify regions containing disease-associated variants within which
+at least one is inferred to be causal of altered ME/CFS risk.
 
 \subsubsection{Genome-Wide Significant Associations}
 
-Among the 670,243 SNPs that passed quality control, 183 were significantly associated with ME/CFS risk after controlling the FDR at $5\%$ (Figure~\ref{fig:manhattan}A).
+Among the 670,243 SNPs that passed quality control, 183 were significantly
+associated with ME/CFS risk after controlling the FDR at $5\%$
+(Figure~\ref{fig:manhattan}A).
 Of these, 15 achieved genome-wide significance ($p < 5 \times 10^{-8}$).
-We recorded a genomic inflation factor of $\lambda = 1.09$ at the median of our results (Figure~\ref{fig:manhattan}B), indicating adequate control of population stratification~\cite{Manrai2019}.
+We recorded a genomic inflation factor of $\lambda = 1.09$ at the median of our
+results (Figure~\ref{fig:manhattan}B), indicating adequate control of population
+stratification~\cite{Manrai2019}.
 
-These variants' effect estimates are expected to be upwardly biased owing to winner's curse.
-We therefore treat the 183 FDR-significant SNPs as prioritised candidates whose effects require testing for replication in independent cohorts, rather than as established associations in their own right.
+These variants' effect estimates are expected to be upwardly biased owing to
+winner's curse.
+We therefore treat the 183 FDR-significant SNPs as prioritised candidates whose
+effects require testing for replication in independent cohorts, rather than as
+established associations in their own right.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/fig1_manhattan_ukb1.png}
     \\[1em]
     \includegraphics[width=0.55\linewidth]{images/QQplot.png}
-    \caption{Results of the targeted estimation of the marginal genotyped variant effects in the UKB1 discovery cohort. \textbf{(A)} Variant associations across the 22 autosomes. The statistical significance of the effect is shown as $-\log_{10}$ of the $p$-value ($y$-axis) against the variant's chromosomal position ($x$-axis). The solid horizontal black line represents the threshold for genome-wide significance ($-\log_{10} p > 7.3$); the dashed red line represents the threshold when controlling the FDR at $\alpha = 0.05$. \textbf{(B)} Quantile-quantile plot displaying the departure of the effect size estimates from the null uniform distribution, with a modest genomic inflation at the median of $\lambda = 1.09$.}
+    \caption{Results of the targeted estimation of the marginal genotyped
+    variant effects in the UKB1 discovery cohort.
+    \textbf{(A)} Variant associations across the 22 autosomes.
+    The statistical significance of the effect is shown as $-\log_{10}$ of the
+    $p$-value ($y$-axis) against the variant's chromosomal position ($x$-axis).
+    The solid horizontal black line represents the threshold for genome-wide
+    significance ($-\log_{10} p > 7.3$); the dashed red line represents the
+    threshold when controlling the FDR at $\alpha = 0.05$.
+    \textbf{(B)} Quantile-quantile plot displaying the departure of the effect
+    size estimates from the null uniform distribution, with a modest genomic
+    inflation at the median of $\lambda = 1.09$.}
     \label{fig:manhattan}
 \end{figure}
 
-We then analysed the imputed regions surrounding the genome-wide significant genotyped variants, testing all high-quality imputed SNPs within $\pm 500$~kb windows (Figure~\ref{fig:manhattan_imputed}). We used FUMA~\cite{Watanabe2017} to perform LD clumping and to define genomic risk loci within these regions; the resulting twelve loci are given in Table~\ref{tab:risk_loci}. None of the lead variants at these loci reached replication significance in the disjoint replication cohorts.
+We then analysed the imputed regions surrounding the genome-wide significant
+genotyped variants, testing all high-quality imputed SNPs within $\pm 500$~kb
+windows (Figure~\ref{fig:manhattan_imputed}).
+We used FUMA~\cite{Watanabe2017} to perform LD clumping and to define genomic
+risk loci within these regions; the resulting twelve loci are given in
+Table~\ref{tab:risk_loci}.
+None of the lead variants at these loci reached replication significance in the
+disjoint replication cohorts.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{images/sfig2_manhattan_imputed.png}
-    \caption{Manhattan plot of the imputed regions surrounding the genome-wide significant genotyped variants from the discovery analysis. The solid red line represents genome-wide significance ($-\log_{10} p > 7.3$); the dotted grey line represents the FDR level used to determine significant associations for replication testing. Loci are labelled by their lead variant.}
+    \caption{Manhattan plot of the imputed regions surrounding the genome-wide
+    significant genotyped variants from the discovery analysis.
+    The solid red line represents genome-wide significance ($-\log_{10} p >
+    7.3$); the dotted grey line represents the FDR level used to determine
+    significant associations for replication testing.
+    Loci are labelled by their lead variant.}
     \label{fig:manhattan_imputed}
 \end{figure}
 
 \begin{landscape}
 \begin{table}[H]
     \centering
-    \caption{Genomic risk loci identified in the analysis of imputed variants within $\pm 500$~kb windows of the genotyped variants that reached genome-wide significance ($p < 5 \times 10^{-8}$) in the UKB1 discovery cohort, defined using FUMA. None of these lead variants reached replication significance in the disjoint replication cohorts. Loci were delineated using the UKB release2b 10k white British reference panel for all LD estimates. Independent significant SNPs are variants passing genome-wide significance that are mutually independent at $r^2 < 0.6$; the lead SNP of a locus is its lowest-$p$ variant. Candidate SNPs are all variants in the region in LD at $r^2 \geq 0.6$ with an independent significant SNP. Genomic risk loci are formed by merging LD blocks of independent significant SNPs within 250~kb of one another, so a single locus may contain multiple independent significant and lead SNPs. Positions and cytobands are reported on GRCh38. The nearest gene is the closest protein-coding gene to the lead SNP, provided for orientation only and not implying a causal assignment.}
+    \caption{Genomic risk loci identified in the analysis of imputed variants
+    within $\pm 500$~kb windows of the genotyped variants that reached
+    genome-wide significance ($p < 5 \times 10^{-8}$) in the UKB1 discovery
+    cohort, defined using FUMA.
+    None of these lead variants reached replication significance in the disjoint
+    replication cohorts.
+    Loci were delineated using the UKB release2b 10k white British reference
+    panel for all LD estimates.
+    Independent significant SNPs are variants passing genome-wide significance
+    that are mutually independent at $r^2 < 0.6$; the lead SNP of a locus is its
+    lowest-$p$ variant.
+    Candidate SNPs are all variants in the region in LD at $r^2 \geq 0.6$ with
+    an independent significant SNP.
+    Genomic risk loci are formed by merging LD blocks of independent significant
+    SNPs within 250~kb of one another, so a single locus may contain multiple
+    independent significant and lead SNPs.
+    Positions and cytobands are reported on GRCh38.
+    The nearest gene is the closest protein-coding gene to the lead SNP,
+    provided for orientation only and not implying a causal assignment.}
     \label{tab:risk_loci}
     \footnotesize
     \begin{tabular}{llllccc}
@@ -243,16 +503,34 @@ We then analysed the imputed regions surrounding the genome-wide significant gen
 
 \subsection{Replication}
 
-For the replication analyses, we tested the 183 SNPs that were marginally associated with ME/CFS risk in the discovery analysis (FDR $< 0.05$) in each replication cohort independently. Because the case proportion in each replication cohort was matched by design to the discovery prevalence, the resulting estimates are on a common scale and directly comparable across cohorts without rescaling.
+For the replication analyses, we tested the 183 SNPs that were marginally
+associated with ME/CFS risk in the discovery analysis (FDR $< 0.05$) in each
+replication cohort independently.
+Because the case proportion in each replication cohort was matched by design to
+the discovery prevalence, the resulting estimates are on a common scale and
+directly comparable across cohorts without rescaling.
 
 \subsubsection{Replicated Associations}
 
-Of the 183 tested variants, seven could not be tested in UKB2 and four could not be tested in AoU, owing to insufficient support across the population strata given the reduced sample sizes. Analysis of the UKB2 cohort replicated two significant associations (FDR $< 0.05$), and a further five variants replicated in the AoU cohort (FDR $< 0.05$). None of these seven variants was significantly associated in all three cohorts (Table~\ref{tab:replicated_variants}, Figure~\ref{fig:forest}). Further, none of the 15 variants that achieved genome-wide significance in UKB1 replicated in either UKB2 or AoU.
+Of the 183 tested variants, seven could not be tested in UKB2 and four could not
+be tested in AoU, owing to insufficient support across the population strata
+given the reduced sample sizes.
+Analysis of the UKB2 cohort replicated two significant associations (FDR $<
+0.05$), and a further five variants replicated in the AoU cohort (FDR $< 0.05$).
+None of these seven variants was significantly associated in all three cohorts
+(Table~\ref{tab:replicated_variants}, Figure~\ref{fig:forest}).
+Further, none of the 15 variants that achieved genome-wide significance in UKB1
+replicated in either UKB2 or AoU.
 
 \begin{landscape}
 \begin{table}[H]
     \centering
-    \caption{Replicated variant effects across the discovery and two replication cohorts. Values of $-\log_{10} p$ shown in bold indicate significant replicated associations with concordant effect direction. For intergenic variants, the nearest protein-coding gene is shown in parentheses.}
+    \caption{Replicated variant effects across the discovery and two replication
+    cohorts.
+    Values of $-\log_{10} p$ shown in bold indicate significant replicated
+    associations with concordant effect direction.
+    For intergenic variants, the nearest protein-coding gene is shown in
+    parentheses.}
     \label{tab:replicated_variants}
     \begin{tabular}{llllccc l}
         \toprule
@@ -272,112 +550,243 @@ Of the 183 tested variants, seven could not be tested in UKB2 and four could not
 \end{table}
 \end{landscape}
 
-The data were sufficiently supported in case genotype count and MAF to estimate the risk difference at these loci: the assessed genotype occurred in at least $1\%$ of the participants with ME/CFS in the observed cohort, while the variant also had a MAF of at least $1\%$ in the total population (Figures~\ref{fig:genotype_counts} and~\ref{fig:maf_comparison}).
+The data were sufficiently supported in case genotype count and MAF to estimate
+the risk difference at these loci: the assessed genotype occurred in at least
+$1\%$ of the participants with ME/CFS in the observed cohort, while the variant
+also had a MAF of at least $1\%$ in the total population
+(Figures~\ref{fig:genotype_counts} and~\ref{fig:maf_comparison}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\linewidth]{images/sfig3_genotype_counts.png}
-    \caption{Genotype counts across all replicated loci for the discovery analysis and at least one of the replication analyses. For each estimated effect at these loci, the count of the assessed genotype never falls below $1\%$ of the total case count. This threshold is applied as a precautionary measure to ensure support across cases in finite samples, even where no positivity violation arises from the substantially larger control population.}
+    \caption{Genotype counts across all replicated loci for the discovery
+    analysis and at least one of the replication analyses.
+    For each estimated effect at these loci, the count of the assessed genotype
+    never falls below $1\%$ of the total case count.
+    This threshold is applied as a precautionary measure to ensure support
+    across cases in finite samples, even where no positivity violation arises
+    from the substantially larger control population.}
     \label{fig:genotype_counts}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig4_maf_comparison.png}
-    \caption{Minor allele frequencies at each of the replicated loci, where they could be evaluated, compared with gnomAD non-Finnish European frequencies for reference. Only four variant frequencies could be calculated from the DecodeME cohort, as three variants were removed from the genotyped set during its quality control.}
+    \caption{Minor allele frequencies at each of the replicated loci, where they
+    could be evaluated, compared with gnomAD non-Finnish European frequencies
+    for reference.
+    Only four variant frequencies could be calculated from the DecodeME cohort,
+    as three variants were removed from the genotyped set during its quality
+    control.}
     \label{fig:maf_comparison}
 \end{figure}
 
 \subsubsection{Robustness to Population Dependence}
 
-The estimators applied here assume independence between participants, an assumption that may be weakened by cryptic relatedness within a biobank cohort. TarGene can account for weak population dependence through a class of Sieve Variance Plateau (SVP) estimators. This procedure is computationally intensive and is therefore recommended for use in post-hoc analyses of prioritised effects rather than genome-wide. We applied it to the seven replicated loci as a check on the inference reported above. Across all loci and cohorts, the SVP-corrected confidence intervals were unchanged from the original estimates (Figure~\ref{fig:svp}), indicating that accounting for population dependence does not materially alter the variance at these loci.
+The estimators applied here assume independence between participants, an
+assumption that may be weakened by cryptic relatedness within a biobank cohort.
+TarGene can account for weak population dependence through a class of Sieve
+Variance Plateau (SVP) estimators.
+This procedure is computationally intensive and is therefore recommended for use
+in post-hoc analyses of prioritised effects rather than genome-wide.
+We applied it to the seven replicated loci as a check on the inference reported
+above.
+Across all loci and cohorts, the SVP-corrected confidence intervals were
+unchanged from the original estimates (Figure~\ref{fig:svp}), indicating that
+accounting for population dependence does not materially alter the variance at
+these loci.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.62\linewidth]{images/sfig8_svp_estimator.png}
-    \caption{Effect estimates at the seven replicated loci are unchanged after correcting for population dependence with a Sieve Variance Plateau (SVP) estimator. Across all loci and cohorts the SVP-corrected confidence intervals are identical to the original estimates.}
+    \caption{Effect estimates at the seven replicated loci are unchanged after
+    correcting for population dependence with a Sieve Variance Plateau (SVP)
+    estimator.
+    Across all loci and cohorts the SVP-corrected confidence intervals are
+    identical to the original estimates.}
     \label{fig:svp}
 \end{figure}
 
 \subsubsection{Targeted Analysis of Imputed Regions}
 
-For each replicated variant, we additionally applied TarGene to the high-quality imputed variants within the surrounding region, to characterise the local structure of the association signal. These regional analyses are shown in Figures~\ref{fig:region_etv5} to~\ref{fig:region_grin2a}. In several cases the replicated genotyped variant is not the most strongly associated variant within its region, reflecting the sparse coverage of the genotyping array relative to the imputed set.
+For each replicated variant, we additionally applied TarGene to the high-quality
+imputed variants within the surrounding region, to characterise the local
+structure of the association signal.
+These regional analyses are shown in Figures~\ref{fig:region_etv5}
+to~\ref{fig:region_grin2a}.
+In several cases the replicated genotyped variant is not the most strongly
+associated variant within its region, reflecting the sparse coverage of the
+genotyping array relative to the imputed set.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig9_region_rs115186419.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs115186419. This variant lies in an intron of \textit{ETV5}, with moderate LD structure spanning intergenic regions and the nearby \textit{DGKG} gene.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs115186419.
+    This variant lies in an intron of \textit{ETV5}, with moderate LD structure
+    spanning intergenic regions and the nearby \textit{DGKG} gene.}
     \label{fig:region_etv5}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig10_region_rs73175505.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs73175505. This variant lies in a gene-sparse region with no known linkage to any protein-coding gene.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs73175505.
+    This variant lies in a gene-sparse region with no known linkage to any
+    protein-coding gene.}
     \label{fig:region_csmd1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig11_region_rs261902.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs261902. This variant lies in an intron of \textit{BICD1} and shows linkage with variants spanning the nearby \textit{FGD4} gene. Several variants in this region are more significantly associated with ME/CFS risk in the discovery cohort than the replicated variant itself, indicated by a diamond; some of these were among the 183 FDR-significant variants in the discovery GWAS.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs261902.
+    This variant lies in an intron of \textit{BICD1} and shows linkage with
+    variants spanning the nearby \textit{FGD4} gene.
+    Several variants in this region are more significantly associated with
+    ME/CFS risk in the discovery cohort than the replicated variant itself,
+    indicated by a diamond; some of these were among the 183 FDR-significant
+    variants in the discovery GWAS.}
     \label{fig:region_bicd1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig12_region_rs117553493.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs117553493. This variant lies in an intergenic region $3'$ of \textit{CLYBL} and is in moderate linkage with variants within introns of \textit{CLYBL}.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs117553493.
+    This variant lies in an intergenic region $3'$ of \textit{CLYBL} and is in
+    moderate linkage with variants within introns of \textit{CLYBL}.}
     \label{fig:region_clybl}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig13_region_rs72741654.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs72741654. This variant lies in an intergenic region on chromosome 15 near the \textit{RORA} gene.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs72741654.
+    This variant lies in an intergenic region on chromosome 15 near the
+    \textit{RORA} gene.}
     \label{fig:region_rora}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig14_region_rs76847656.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs76847656. This variant lies in an intergenic region of chromosome 16 and is in linkage with nearby variants within introns of \textit{XPO6} and \textit{SBK1}.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs76847656.
+    This variant lies in an intergenic region of chromosome 16 and is in linkage
+    with nearby variants within introns of \textit{XPO6} and \textit{SBK1}.}
     \label{fig:region_sbk1}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig15_region_rs74963073.png}
-    \caption{Targeted analysis of the imputed region containing the replicated variant rs74963073. This variant, and variants in moderate linkage with it, lie within introns of \textit{GRIN2A}.}
+    \caption{Targeted analysis of the imputed region containing the replicated
+    variant rs74963073.
+    This variant, and variants in moderate linkage with it, lie within introns
+    of \textit{GRIN2A}.}
     \label{fig:region_grin2a}
 \end{figure}
 
 \subsection{Meta-Analysis}
 
-To summarise the combined evidence at the loci that replicated in at least one disjoint cohort, we performed a fixed-effect inverse-variance-weighted meta-analysis of the per-genotype-transition risk differences across the three cohorts~\cite{borenstein_basic_2010}. For each locus, cohort-specific effect estimates were first harmonised to a common effect allele. To ensure a common estimand, each locus was pooled on a single genotype transition: the homozygous-major to heterozygous transition for all loci except rs261902, at which there was sufficient support to estimate both transitions jointly, but which was pooled on the heterozygous to homozygous-minor transition because that transition was responsible for its significance. The pooled estimate for each locus was computed as the mean of the cohort-specific risk differences weighted by the inverse of their squared standard errors, with $95\%$ confidence intervals derived from the pooled standard error.
+To summarise the combined evidence at the loci that replicated in at least one
+disjoint cohort, we performed a fixed-effect inverse-variance-weighted
+meta-analysis of the per-genotype-transition risk differences across the three
+cohorts~\cite{borenstein_basic_2010}.
+For each locus, cohort-specific effect estimates were first harmonised to a
+common effect allele.
+To ensure a common estimand, each locus was pooled on a single genotype
+transition: the homozygous-major to heterozygous transition for all loci except
+rs261902, at which there was sufficient support to estimate both transitions
+jointly, but which was pooled on the heterozygous to homozygous-minor transition
+because that transition was responsible for its significance.
+The pooled estimate for each locus was computed as the mean of the
+cohort-specific risk differences weighted by the inverse of their squared
+standard errors, with $95\%$ confidence intervals derived from the pooled
+standard error.
 
-Between-cohort heterogeneity was quantified using Cochran's $Q$ and the $I^2$ statistic~\cite{higgins_measuring_2003}. We adopted a fixed-effect model because the small number of contributing cohorts ($k = 3$) precludes reliable estimation of the between-study variance required by a random-effects model; the reported $I^2$ instead serves to flag loci at which the cohort-specific estimates diverge. Because the discovery cohort contributes the majority of the inverse-variance weight, and because the meta-analysed loci were selected on the basis of their prior replication, we interpret the pooled estimates as summaries of combined effect magnitude and cross-cohort coherence rather than as independent confirmation of association. Formal replication is established by the per-cohort tests reported in Table~\ref{tab:replicated_variants}.
+Between-cohort heterogeneity was quantified using Cochran's $Q$ and the $I^2$
+statistic~\cite{higgins_measuring_2003}.
+We adopted a fixed-effect model because the small number of contributing cohorts
+($k = 3$) precludes reliable estimation of the between-study variance required
+by a random-effects model; the reported $I^2$ instead serves to flag loci at
+which the cohort-specific estimates diverge.
+Because the discovery cohort contributes the majority of the inverse-variance
+weight, and because the meta-analysed loci were selected on the basis of their
+prior replication, we interpret the pooled estimates as summaries of combined
+effect magnitude and cross-cohort coherence rather than as independent
+confirmation of association.
+Formal replication is established by the per-cohort tests reported in
+Table~\ref{tab:replicated_variants}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/fig2_forest_meta.png}
-    \caption{Cross-cohort effect estimates and fixed-effect meta-analysis for the seven replicated ME/CFS risk loci. For each locus, per-genotype-transition risk differences are shown for the discovery cohort (UKB1), the UKB replication cohort (UKB2) and the AoU replication cohort, with squares scaled by inverse-variance weight and horizontal bars denoting $95\%$ confidence intervals. The risk difference is interpreted as the additive difference in the probability of ME/CFS between two genotypes at the same locus. The diamond gives the fixed-effect inverse-variance-weighted pooled estimate across the three cohorts, and the $I^2$ statistic quantifies between-cohort heterogeneity. Effect alleles were harmonised across cohorts prior to pooling.}
+    \caption{Cross-cohort effect estimates and fixed-effect meta-analysis for
+    the seven replicated ME/CFS risk loci.
+    For each locus, per-genotype-transition risk differences are shown for the
+    discovery cohort (UKB1), the UKB replication cohort (UKB2) and the AoU
+    replication cohort, with squares scaled by inverse-variance weight and
+    horizontal bars denoting $95\%$ confidence intervals.
+    The risk difference is interpreted as the additive difference in the
+    probability of ME/CFS between two genotypes at the same locus.
+    The diamond gives the fixed-effect inverse-variance-weighted pooled estimate
+    across the three cohorts, and the $I^2$ statistic quantifies between-cohort
+    heterogeneity.
+    Effect alleles were harmonised across cohorts prior to pooling.}
     \label{fig:forest}
 \end{figure}
 
 \subsection{Fine-Mapping and Colocalisation}
 
-We next used TarGene to test for association with ME/CFS risk within high-quality imputed regions in $\pm 500$~kb windows around each of the seven replicated variants, and performed fine-mapping and colocalisation against eQTLs from the GTEx version 10 database using the \texttt{coloc} R package~\cite{Wallace2021}. The \texttt{coloc.susie()} function allows for the colocalisation of multiple causal variants in the form of credible sets between two traits using SuSiE (Sum of Single Effects), a sparse Bayesian multiple linear regression method~\cite{wang_simple_2020}. For these credible sets to be identified, the LD structure of the observed variants must be known. We obtained the LD structure directly from the imputed SNPs in the UKB White British population, and approximated the LD structure for the eQTL population using the 1000 Genomes European Phase 3 data~\cite{auton_global_2015}.
+We next used TarGene to test for association with ME/CFS risk within
+high-quality imputed regions in $\pm 500$~kb windows around each of the seven
+replicated variants, and performed fine-mapping and colocalisation against eQTLs
+from the GTEx version 10 database using the \texttt{coloc} R
+package~\cite{Wallace2021}.
+The \texttt{coloc.susie()} function allows for the colocalisation of multiple
+causal variants in the form of credible sets between two traits using SuSiE (Sum
+of Single Effects), a sparse Bayesian multiple linear regression
+method~\cite{wang_simple_2020}.
+For these credible sets to be identified, the LD structure of the observed
+variants must be known.
+We obtained the LD structure directly from the imputed SNPs in the UKB White
+British population, and approximated the LD structure for the eQTL population
+using the 1000 Genomes European Phase 3 data~\cite{auton_global_2015}.
 
-For colocalisation we used the standard priors: $p_1 = 1 \times 10^{-4}$ for a causal variant in ME/CFS risk, $p_2 = 1 \times 10^{-4}$ for a causal variant in gene expression, and $p_{12} = 1 \times 10^{-5}$ for a shared causal variant. The analysis supports one of five posterior hypotheses: $H_0$, neither trait has a genetic association in the region; $H_1$, only ME/CFS risk is associated; $H_2$, only expression is associated; $H_3$, both traits are associated but through different causal variants; and $H_4$, the traits share a single causal variant, that is, they colocalise.
+For colocalisation we used the standard priors: $p_1 = 1 \times 10^{-4}$ for a
+causal variant in ME/CFS risk, $p_2 = 1 \times 10^{-4}$ for a causal variant in
+gene expression, and $p_{12} = 1 \times 10^{-5}$ for a shared causal variant.
+The analysis supports one of five posterior hypotheses: $H_0$, neither trait has
+a genetic association in the region; $H_1$, only ME/CFS risk is associated;
+$H_2$, only expression is associated; $H_3$, both traits are associated but
+through different causal variants; and $H_4$, the traits share a single causal
+variant, that is, they colocalise.
 
 \subsubsection{Credible Sets at the Chromosome 13 Locus}
 
-Among the seven replicated variants, only one credible set was resolved, on chromosome 13. Fine-mapping resolved a $95\%$ PIP credible set of five variants (Figure~\ref{fig:finemap}, Table~\ref{tab:credible_set}). The lead SNP at this locus, rs9585273, lies in the $3'$ UTR of the protein-coding gene Citramalyl-CoA Lyase (\textit{CLYBL}), whereas the other four lie $3'$ of \textit{CLYBL}. The replicated variant at this locus, rs117553493, also lies $3'$ of \textit{CLYBL} and is in moderate LD with the variants in the credible set ($0.54 \leq r^2 \leq 0.60$).
+Among the seven replicated variants, only one credible set was resolved, on
+chromosome 13.
+Fine-mapping resolved a $95\%$ PIP credible set of five variants
+(Figure~\ref{fig:finemap}, Table~\ref{tab:credible_set}).
+The lead SNP at this locus, rs9585273, lies in the $3'$ UTR of the
+protein-coding gene Citramalyl-CoA Lyase (\textit{CLYBL}), whereas the other
+four lie $3'$ of \textit{CLYBL}.
+The replicated variant at this locus, rs117553493, also lies $3'$ of
+\textit{CLYBL} and is in moderate LD with the variants in the credible set
+($0.54 \leq r^2 \leq 0.60$).
 \begin{landscape}
     \begin{table}[H]
     \centering
-    \caption{Fine-mapping result of the ME/CFS risk locus located on chromosome 13. Summary statistics for the SNPs in the credible set obtained from SuSiE fine-mapping of the ME/CFS risk locus on chromosome 13 in UKB1.}
+    \caption{Fine-mapping result of the ME/CFS risk locus located on chromosome
+    13.
+    Summary statistics for the SNPs in the credible set obtained from SuSiE
+    fine-mapping of the ME/CFS risk locus on chromosome 13 in UKB1.}
     \label{tab:credible_set}
     \begin{tabular}{llccccl}
         \toprule
@@ -396,22 +805,65 @@ Among the seven replicated variants, only one credible set was resolved, on chro
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\linewidth]{images/fig3_finemap_chr13.png}
-    \caption{Fine-mapping analysis of the imputed set of variants at the chromosome 13 risk locus, using the UK Biobank white British population as the LD reference. The replicated association with ME/CFS risk was found at rs117553493. \textbf{(Top)} Regional associations, shown as $-\log_{10} p$ against chromosomal position. Points are coloured by LD ($r^2$) with the lead variant, rs9585273, and the dashed grey line marks genome-wide significance. \textbf{(Middle)} The posterior inclusion probability for each variant indicates the probability that the variant is causal for the association signal; the $95\%$ credible set of five variants is indicated by diamonds. \textbf{(Bottom)} Protein-coding genes in the region, with exons shown as filled boxes, introns as connecting lines, and the direction of transcription indicated by arrows.}
+    \caption{Fine-mapping analysis of the imputed set of variants at the
+    chromosome 13 risk locus, using the UK Biobank white British population as
+    the LD reference.
+    The replicated association with ME/CFS risk was found at rs117553493.
+    \textbf{(Top)} Regional associations, shown as $-\log_{10} p$ against
+    chromosomal position.
+    Points are coloured by LD ($r^2$) with the lead variant, rs9585273, and the
+    dashed grey line marks genome-wide significance.
+    \textbf{(Middle)} The posterior inclusion probability for each variant
+    indicates the probability that the variant is causal for the association
+    signal; the $95\%$ credible set of five variants is indicated by diamonds.
+    \textbf{(Bottom)} Protein-coding genes in the region, with exons shown as
+    filled boxes, introns as connecting lines, and the direction of
+    transcription indicated by arrows.}
     \label{fig:finemap}
 \end{figure}
 
-One of the variants in the credible set, rs79025431, was significantly associated ($p = 5.27 \times 10^{-9}$) in the UKB1 discovery GWAS of genotyped variants. This SNP is nominally significant in UKB2 ($p = 0.0102$) but does not replicate after correction, which may reflect the moderate LD between the variants in this region. In summary, rs79025431 is most strongly associated with ME/CFS risk in the discovery analysis and was therefore prioritised by SuSiE fine-mapping of UKB1, whereas rs117553493 better captures the underlying signal at this locus in the UKB2 cohort.
+One of the variants in the credible set, rs79025431, was significantly
+associated ($p = 5.27 \times 10^{-9}$) in the UKB1 discovery GWAS of genotyped
+variants.
+This SNP is nominally significant in UKB2 ($p = 0.0102$) but does not replicate
+after correction, which may reflect the moderate LD between the variants in this
+region.
+In summary, rs79025431 is most strongly associated with ME/CFS risk in the
+discovery analysis and was therefore prioritised by SuSiE fine-mapping of UKB1,
+whereas rs117553493 better captures the underlying signal at this locus in the
+UKB2 cohort.
 
 \subsubsection{Colocalisation with \textit{CLYBL} Expression}
 
-As four of the five variants in the credible set are GTEx eQTLs for \textit{CLYBL} in putamen tissue, we fine-mapped the same region for \textit{CLYBL} mRNA expression using the GTEx version 10 database, obtaining two credible sets. Colocalisation analysis for ME/CFS risk and \textit{CLYBL} expression using \texttt{coloc.susie} revealed strong support for a shared causal variant ($PP.H_4 = 0.994$) between the ME/CFS risk credible set and the \textit{CLYBL} expression credible set in putamen (Table~\ref{tab:coloc}). The GWAS and eQTL effects are aligned to the same minor allele, which is associated with lower ME/CFS risk and higher \textit{CLYBL} mRNA expression; the risk allele is therefore associated with reduced \textit{CLYBL} expression.
+As four of the five variants in the credible set are GTEx eQTLs for
+\textit{CLYBL} in putamen tissue, we fine-mapped the same region for
+\textit{CLYBL} mRNA expression using the GTEx version 10 database, obtaining two
+credible sets.
+Colocalisation analysis for ME/CFS risk and \textit{CLYBL} expression using
+\texttt{coloc.susie} revealed strong support for a shared causal variant
+($PP.H_4 = 0.994$) between the ME/CFS risk credible set and the \textit{CLYBL}
+expression credible set in putamen (Table~\ref{tab:coloc}).
+The GWAS and eQTL effects are aligned to the same minor allele, which is
+associated with lower ME/CFS risk and higher \textit{CLYBL} mRNA expression; the
+risk allele is therefore associated with reduced \textit{CLYBL} expression.
 
-A second, independent \textit{CLYBL} expression signal at the Arg259 stop-gain variant rs41281112 is distinct from the ME/CFS association ($PP.H_3 = 0.999$), indicating that the loss-of-function variant does not share a causal variant with the ME/CFS risk signal at this locus.
+A second, independent \textit{CLYBL} expression signal at the Arg259 stop-gain
+variant rs41281112 is distinct from the ME/CFS association ($PP.H_3 = 0.999$),
+indicating that the loss-of-function variant does not share a causal variant
+with the ME/CFS risk signal at this locus.
 
 \begin{landscape}
 \begin{table}[H]
     \centering
-    \caption{Colocalisation of the chromosome 13 ME/CFS risk signal with \textit{CLYBL} expression in brain putamen (GTEx v10). SuSiE fine-mapping of both traits over the 2,078 shared variants between datasets resolved a single GWAS credible set that colocalises with a \textit{CLYBL} expression credible set. The four listed variants are common to both credible sets. GWAS and eQTL effects are aligned to the same minor allele. A second, independent expression signal at the Arg259 stop-gain variant rs41281112 is distinct from the ME/CFS association.}
+    \caption{Colocalisation of the chromosome 13 ME/CFS risk signal with
+    \textit{CLYBL} expression in brain putamen (GTEx v10).
+    SuSiE fine-mapping of both traits over the 2,078 shared variants between
+    datasets resolved a single GWAS credible set that colocalises with a
+    \textit{CLYBL} expression credible set.
+    The four listed variants are common to both credible sets.
+    GWAS and eQTL effects are aligned to the same minor allele.
+    A second, independent expression signal at the Arg259 stop-gain variant
+    rs41281112 is distinct from the ME/CFS association.}
     \label{tab:coloc}
     \begin{tabular}{llcccccc}
         \toprule
@@ -435,47 +887,136 @@ A second, independent \textit{CLYBL} expression signal at the Arg259 stop-gain v
 
 \subsubsection{Gene-by-Sex Interactions}
 
-Reasoning that ME/CFS is a female-biased disease~\cite{Bakken2014}, we used TarGene to perform a gene-by-sex interaction analysis across the set of seven replicated variants. After correcting for multiple tests (FDR $< 0.05$), we did not identify any significant interactions. Two variants showed nominally significant ($p < 0.05$) sex-differential effects: rs261902 ($p = 0.013$) and rs76847656 ($p = 0.029$). For rs261902, addition of the A allele to the AG genotype increases ME/CFS risk in females to a greater extent than in males, whereas for rs76847656, addition of the C allele to the TT genotype increases risk in males to a greater extent than in females (Figure~\ref{fig:aie_sex}).
+Reasoning that ME/CFS is a female-biased disease~\cite{Bakken2014}, we used
+TarGene to perform a gene-by-sex interaction analysis across the set of seven
+replicated variants.
+After correcting for multiple tests (FDR $< 0.05$), we did not identify any
+significant interactions.
+Two variants showed nominally significant ($p < 0.05$) sex-differential effects:
+rs261902 ($p = 0.013$) and rs76847656 ($p = 0.029$).
+For rs261902, addition of the A allele to the AG genotype increases ME/CFS risk
+in females to a greater extent than in males, whereas for rs76847656, addition
+of the C allele to the TT genotype increases risk in males to a greater extent
+than in females (Figure~\ref{fig:aie_sex}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig5_aie_sex.png}
-    \caption{Average interaction effects of genotype-by-sex on ME/CFS risk for rs261902 (AG$\rightarrow$AA) and rs76847656 (TT$\rightarrow$TC). Each point is the interaction effect on the risk-difference scale for the female $\rightarrow$ male contrast, based on genetic sex. A negative value indicates a larger genotype effect in females and a positive value a larger effect in males. Bars show $95\%$ confidence intervals. Both interactions are nominally significant but do not survive correction for multiple testing.}
+    \caption{Average interaction effects of genotype-by-sex on ME/CFS risk for
+    rs261902 (AG$\rightarrow$AA) and rs76847656 (TT$\rightarrow$TC).
+    Each point is the interaction effect on the risk-difference scale for the
+    female $\rightarrow$ male contrast, based on genetic sex.
+    A negative value indicates a larger genotype effect in females and a
+    positive value a larger effect in males.
+    Bars show $95\%$ confidence intervals.
+    Both interactions are nominally significant but do not survive correction
+    for multiple testing.}
     \label{fig:aie_sex}
 \end{figure}
 
 \subsubsection{Gene-by-Deprivation Interactions}
 
-The involvement of socioeconomic status in ME/CFS risk has been contentious, with several conflicting reports of its role in disease prevalence~\cite{Gunn1993, Lloyd1990, Katz2009, Karfakis2018, Hilland2024}. In examining the socioeconomic circumstances of UKB1 participants, we used area-level measures of socioeconomic deprivation as a proxy. The Townsend Deprivation Index (TDI, UKB Field 22189) is a materialistic measure based on ownership and employment~\cite{Townsend1987}, whereas the Indices of Multiple Deprivation are area-level measures considering health, crime, employment, income, living environment, education, and barriers to housing and services, specific to the geography in which they are recorded~\cite{DepartmentforCommunitiesandLocalGovernment2010}.
+The involvement of socioeconomic status in ME/CFS risk has been contentious,
+with several conflicting reports of its role in disease
+prevalence~\cite{Gunn1993, Lloyd1990, Katz2009, Karfakis2018, Hilland2024}.
+In examining the socioeconomic circumstances of UKB1 participants, we used
+area-level measures of socioeconomic deprivation as a proxy.
+The Townsend Deprivation Index (TDI, UKB Field 22189) is a materialistic measure
+based on ownership and employment~\cite{Townsend1987}, whereas the Indices of
+Multiple Deprivation are area-level measures considering health, crime,
+employment, income, living environment, education, and barriers to housing and
+services, specific to the geography in which they are
+recorded~\cite{DepartmentforCommunitiesandLocalGovernment2010}.
 
-ME/CFS participants in UKB1 were associated with significantly higher area-level deprivation than controls across the Townsend Deprivation Index ($p = 5.3 \times 10^{-25}$), the English Index of Multiple Deprivation ($p = 3.2 \times 10^{-27}$), and the Scottish Index of Multiple Deprivation ($p = 5.4 \times 10^{-7}$) (Figure~\ref{fig:deprivation}). Because these data lack a temporal dimension, it is not possible to determine whether deprivation increases ME/CFS risk or whether ME/CFS status tends to result in participants becoming more deprived.
+ME/CFS participants in UKB1 were associated with significantly higher area-level
+deprivation than controls across the Townsend Deprivation Index ($p = 5.3 \times
+10^{-25}$), the English Index of Multiple Deprivation ($p = 3.2 \times
+10^{-27}$), and the Scottish Index of Multiple Deprivation ($p = 5.4 \times
+10^{-7}$) (Figure~\ref{fig:deprivation}).
+Because these data lack a temporal dimension, it is not possible to determine
+whether deprivation increases ME/CFS risk or whether ME/CFS status tends to
+result in participants becoming more deprived.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{images/fig4_deprivation_distributions.png}
-    \caption{Box-and-whisker and violin plots showing the distribution of area-level deprivation for UKB1 cases and controls: Townsend Deprivation Index (top left), English Indices of Multiple Deprivation (top right), and Scottish Indices of Multiple Deprivation (bottom left). Within the UKB1 cohort, cases generally experience more deprivation than controls. An asterisk indicates that the groups differ significantly in their deprivation distribution.}
+    \caption{Box-and-whisker and violin plots showing the distribution of
+    area-level deprivation for UKB1 cases and controls: Townsend Deprivation
+    Index (top left), English Indices of Multiple Deprivation (top right), and
+    Scottish Indices of Multiple Deprivation (bottom left).
+    Within the UKB1 cohort, cases generally experience more deprivation than
+    controls.
+    An asterisk indicates that the groups differ significantly in their
+    deprivation distribution.}
     \label{fig:deprivation}
 \end{figure}
 
-For the gene-by-deprivation analysis we used the TDI and the English Index of Multiple Deprivation, restricting to the English definition because it was the most well powered and because definitions across countries within the United Kingdom are not directly comparable~\cite{abel_adjusted_2016}. These continuous measures were dichotomised at the median into higher-than-median and lower-than-median scores, as TarGene requires categorical treatment variables.
+For the gene-by-deprivation analysis we used the TDI and the English Index of
+Multiple Deprivation, restricting to the English definition because it was the
+most well powered and because definitions across countries within the United
+Kingdom are not directly comparable~\cite{abel_adjusted_2016}.
+These continuous measures were dichotomised at the median into
+higher-than-median and lower-than-median scores, as TarGene requires categorical
+treatment variables.
 
-Applying TarGene to the seven replicated variants for both measures, we again found no significant interactions after correcting for multiple tests (FDR $< 0.05$). A nominally significant interaction was observed at rs73175505 ($p = 0.024$), for which the effect of adding the risk allele T to the CC genotype was increased among those experiencing higher levels of deprivation (Figure~\ref{fig:aie_deprivation}).
+Applying TarGene to the seven replicated variants for both measures, we again
+found no significant interactions after correcting for multiple tests (FDR $<
+0.05$).
+A nominally significant interaction was observed at rs73175505 ($p = 0.024$),
+for which the effect of adding the risk allele T to the CC genotype was
+increased among those experiencing higher levels of deprivation
+(Figure~\ref{fig:aie_deprivation}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{images/sfig6_aie_deprivation.png}
-    \caption{Average interaction effect of genotype-by-deprivation on ME/CFS risk for rs73175505 (CC$\rightarrow$CT). The effect is shown on the risk-difference scale for the less-deprived $\rightarrow$ more-deprived contrast, where area-level deprivation (English Indices of Multiple Deprivation) was dichotomised at the median. The bar shows the $95\%$ confidence interval. The interaction is nominally significant ($p = 0.024$) but does not survive correction for multiple testing.}
+    \caption{Average interaction effect of genotype-by-deprivation on ME/CFS
+    risk for rs73175505 (CC$\rightarrow$CT).
+    The effect is shown on the risk-difference scale for the less-deprived
+    $\rightarrow$ more-deprived contrast, where area-level deprivation (English
+    Indices of Multiple Deprivation) was dichotomised at the median.
+    The bar shows the $95\%$ confidence interval.
+    The interaction is nominally significant ($p = 0.024$) but does not survive
+    correction for multiple testing.}
     \label{fig:aie_deprivation}
 \end{figure}
 
 \subsection{Validation against DecodeME}
 
-To investigate whether the replicated associations were apparent in a cohort whose cases were ascertained against clinical ME/CFS criteria, we applied the same estimation strategy to the DecodeME validation cohort described above. Because the prevalence was matched to that of the discovery analysis, the estimates are directly comparable with the discovery and replication effects without rescaling. Age was not included as a covariate in this analysis, as the cases and controls have non-matching age distributions (37--73 years in the UK Biobank; 16--92 years in DecodeME), leaving a substantial proportion of cases without age-comparable controls.
+To investigate whether the replicated associations were apparent in a cohort
+whose cases were ascertained against clinical ME/CFS criteria, we applied the
+same estimation strategy to the DecodeME validation cohort described above.
+Because the prevalence was matched to that of the discovery analysis, the
+estimates are directly comparable with the discovery and replication effects
+without rescaling.
+Age was not included as a covariate in this analysis, as the cases and controls
+have non-matching age distributions (37--73 years in the UK Biobank; 16--92
+years in DecodeME), leaving a substantial proportion of cases without
+age-comparable controls.
 
-Only four of the seven replicated variants were present in the quality-controlled DecodeME genotyped data and could therefore be assessed. None of the four was associated with ME/CFS risk in this analysis (Table~\ref{tab:decodeme}). To determine whether these non-significant results reflect a true absence of association rather than insufficient power, we computed for each testable variant the power of the DecodeME analysis to detect the corresponding discovery effect, for a two-sided Wald test at $\alpha = 0.05$ given the standard error observed in the DecodeME analysis. The analysis had $83$--$100\%$ power to detect effects of the magnitude estimated in discovery, yet the observed estimates were consistently close to zero. The associations are therefore unlikely to be present in DecodeME at the magnitude estimated in discovery, although the existence of smaller effects at these loci cannot be excluded.
+Only four of the seven replicated variants were present in the
+quality-controlled DecodeME genotyped data and could therefore be assessed.
+None of the four was associated with ME/CFS risk in this analysis
+(Table~\ref{tab:decodeme}).
+To determine whether these non-significant results reflect a true absence of
+association rather than insufficient power, we computed for each testable
+variant the power of the DecodeME analysis to detect the corresponding discovery
+effect, for a two-sided Wald test at $\alpha = 0.05$ given the standard error
+observed in the DecodeME analysis.
+The analysis had $83$--$100\%$ power to detect effects of the magnitude
+estimated in discovery, yet the observed estimates were consistently close to
+zero.
+The associations are therefore unlikely to be present in DecodeME at the
+magnitude estimated in discovery, although the existence of smaller effects at
+these loci cannot be excluded.
 
 \begin{table}[H]
-    \caption{Look-up of the replicated ME/CFS risk loci in the DecodeME validation cohort. Risk differences are reported with $95\%$ confidence intervals. Power denotes the power of the DecodeME analysis to detect an effect of the magnitude estimated in the discovery cohort, for a two-sided Wald test at $\alpha = 0.05$.}
+    \caption{Look-up of the replicated ME/CFS risk loci in the DecodeME
+    validation cohort.
+    Risk differences are reported with $95\%$ confidence intervals.
+    Power denotes the power of the DecodeME analysis to detect an effect of the
+    magnitude estimated in the discovery cohort, for a two-sided Wald test at
+    $\alpha = 0.05$.}
     \label{tab:decodeme}
     \begin{tabular}{llcccc}
         \toprule
@@ -491,66 +1032,363 @@ Only four of the seven replicated variants were present in the quality-controlle
 
 \section{Discussion}
 
-We defined ME/CFS cases and controls in biobank data by leveraging multiple lines of evidence, following Beentjes et al.~\cite{beentjes_replicated_2025} and Samms and Ponting~\cite{samms_defining_2025}, noting that cohorts assembled from a single line of evidence contain more participants whose recorded characteristics are discordant with ME/CFS~\cite{samms_defining_2025}. Using TarGene, we identified 183 SNPs associated with ME/CFS risk (FDR $< 0.05$) in the UKB1 discovery cohort, of which 15 reached genome-wide significance. In the follow-up replication analyses, two associations replicated in the UKB2 cohort and a further five in the AoU cohort, marking the first ME/CFS study to report genetic associations that replicate in independent cohorts.
+We defined ME/CFS cases and controls in biobank data by leveraging multiple
+lines of evidence, following Beentjes et al.~\cite{beentjes_replicated_2025} and
+Samms and Ponting~\cite{samms_defining_2025}, noting that cohorts assembled from
+a single line of evidence contain more participants whose recorded
+characteristics are discordant with ME/CFS~\cite{samms_defining_2025}.
+Using TarGene, we identified 183 SNPs associated with ME/CFS risk (FDR $< 0.05$)
+in the UKB1 discovery cohort, of which 15 reached genome-wide significance.
+In the follow-up replication analyses, two associations replicated in the UKB2
+cohort and a further five in the AoU cohort, marking the first ME/CFS study to
+report genetic associations that replicate in independent cohorts.
 
 \subsection{Absence of Associations Shared Across All Three Cohorts}
 
-Three factors could explain the absence of associations shared across all three cohorts. First, the cohorts were phenotyped by similar yet distinct procedures and may therefore reflect partially non-overlapping portions of a heterogeneous phenotype. Second, the UKB cohorts differ from the AoU cohort with respect to healthcare systems, ancestry composition, age distribution and health status reporting; local LD structure may consequently vary, such that a variant may tag a causal signal more strongly in one population than another. Third, the replication cohorts are relatively underpowered, and effects selected on discovery significance are subject to winner's curse and are therefore expected to attenuate upon re-estimation.
+Three factors could explain the absence of associations shared across all three
+cohorts.
+First, the cohorts were phenotyped by similar yet distinct procedures and may
+therefore reflect partially non-overlapping portions of a heterogeneous
+phenotype.
+Second, the UKB cohorts differ from the AoU cohort with respect to healthcare
+systems, ancestry composition, age distribution and health status reporting;
+local LD structure may consequently vary, such that a variant may tag a causal
+signal more strongly in one population than another.
+Third, the replication cohorts are relatively underpowered, and effects selected
+on discovery significance are subject to winner's curse and are therefore
+expected to attenuate upon re-estimation.
 
 \subsection{Comparison with DecodeME}
 
-A comparison of our results with those of the initial DecodeME GWAS~\cite{team_initial_2025} shows no overlap in significant loci. Furthermore, a direct look-up of our replicated variants in DecodeME cases using the same estimation strategy found none of the four testable loci to be associated with ME/CFS risk, despite adequate power to detect effects of the magnitude estimated in discovery. As control individuals overlap between the UK Biobank and DecodeME cohorts, this look-up is not formal replication. Several differences between the studies bear on the interpretation of this result.
+A comparison of our results with those of the initial DecodeME
+GWAS~\cite{team_initial_2025} shows no overlap in significant loci.
+Furthermore, a direct look-up of our replicated variants in DecodeME cases using
+the same estimation strategy found none of the four testable loci to be
+associated with ME/CFS risk, despite adequate power to detect effects of the
+magnitude estimated in discovery.
+As control individuals overlap between the UK Biobank and DecodeME cohorts, this
+look-up is not formal replication.
+Several differences between the studies bear on the interpretation of this
+result.
 
-The two studies used different case phenotypes. DecodeME employed clinical definitions for ME/CFS based on the Canadian Consensus Criteria~\cite{carruthers_myalgic_2003} or the 2015 Institute of Medicine Criteria~\cite{iom_2015}, both of which require PEM for inclusion. As the UKB and AoU do not collect evidence for PEM status, our phenotype criteria necessarily relied on synthesising other available evidence across multiple data sources: self-report, diagnostic codes, symptom data, pain questionnaires, and overall health ratings. This multi-evidence approach provided internal consistency but cannot reproduce the diagnostic specificity of criteria that require PEM. DecodeME controls were selected from the UKB after excluding any evidence of ME/CFS but were not required to report above-average health, whereas our controls purposefully exclude participants with any indicators of poor health, chronic pain, or fatigue. These differences produce distinct inclusion and exclusion criteria.
+The two studies used different case phenotypes.
+DecodeME employed clinical definitions for ME/CFS based on the Canadian
+Consensus Criteria~\cite{carruthers_myalgic_2003} or the 2015 Institute of
+Medicine Criteria~\cite{iom_2015}, both of which require PEM for inclusion.
+As the UKB and AoU do not collect evidence for PEM status, our phenotype
+criteria necessarily relied on synthesising other available evidence across
+multiple data sources: self-report, diagnostic codes, symptom data, pain
+questionnaires, and overall health ratings.
+This multi-evidence approach provided internal consistency but cannot reproduce
+the diagnostic specificity of criteria that require PEM.
+DecodeME controls were selected from the UKB after excluding any evidence of
+ME/CFS but were not required to report above-average health, whereas our
+controls purposefully exclude participants with any indicators of poor health,
+chronic pain, or fatigue.
+These differences produce distinct inclusion and exclusion criteria.
 
-Recruitment strategies also differ across studies in ways that could shape their respective genetic architectures~\cite{team_initial_2025, schoeler_participation_2023, borza_computational_2025}. DecodeME is a disease-specific, participant-driven study that actively recruited individuals with clinician-diagnosed ME/CFS through patient advocacy networks, social media, specialist clinics and community groups, and facilitated DNA collection for those who were house- or bed-bound~\cite{devereux-cooke_decodeme_2022}. As a result, DecodeME participants meet more formal diagnostic criteria, may have longstanding or severe symptoms, have engaged with their healthcare system, and were motivated to participate in disease-focused research. This strategy likely captures clinically well-defined and potentially more severe cases with earlier symptom onset. By contrast, the UKB is a prospective population-based study in which ME/CFS cases were identified retrospectively~\cite{Bycroft2018}; participation requires attendance at a recruitment centre, which would not be possible for those with severe and in some cases even mild ME/CFS~\cite{iom_2015, Bycroft2018}. While the AoU Research Program is also prospective, it permits participants to submit data and samples from home, which may enable the recruitment of individuals with more severe phenotypes~\cite{Denny2019}. ME/CFS diagnoses in both the AoU and the UKB likely reflect heterogeneous clinical practice across healthcare systems and the discretion of individual healthcare professionals~\cite{samms_unequal_2025}.
+Recruitment strategies also differ across studies in ways that could shape their
+respective genetic architectures~\cite{team_initial_2025,
+schoeler_participation_2023, borza_computational_2025}.
+DecodeME is a disease-specific, participant-driven study that actively recruited
+individuals with clinician-diagnosed ME/CFS through patient advocacy networks,
+social media, specialist clinics and community groups, and facilitated DNA
+collection for those who were house- or
+bed-bound~\cite{devereux-cooke_decodeme_2022}.
+As a result, DecodeME participants meet more formal diagnostic criteria, may
+have longstanding or severe symptoms, have engaged with their healthcare system,
+and were motivated to participate in disease-focused research.
+This strategy likely captures clinically well-defined and potentially more
+severe cases with earlier symptom onset.
+By contrast, the UKB is a prospective population-based study in which ME/CFS
+cases were identified retrospectively~\cite{Bycroft2018}; participation requires
+attendance at a recruitment centre, which would not be possible for those with
+severe and in some cases even mild ME/CFS~\cite{iom_2015, Bycroft2018}.
+While the AoU Research Program is also prospective, it permits participants to
+submit data and samples from home, which may enable the recruitment of
+individuals with more severe phenotypes~\cite{Denny2019}.
+ME/CFS diagnoses in both the AoU and the UKB likely reflect heterogeneous
+clinical practice across healthcare systems and the discretion of individual
+healthcare professionals~\cite{samms_unequal_2025}.
 
-Moreover, the true prevalence of ME/CFS is contested and susceptible to systemic factors~\cite{Vahratian2023, Canela-Xandri2018, national_institute_for_health_and_care_excellence_myalgic_2021, lim_review_2020}, and biobank studies are known to have recruitment biases that could affect the prevalence of ME/CFS within observed cohorts~\cite{schoeler_participation_2023, fry_comparison_2017, wang_sociodemographic_2025}. The UKB in particular has a notable healthy-volunteer bias and was restricted at recruitment to ages 40--69, which further complicates the reliability of ME/CFS ascertainment.
+Moreover, the true prevalence of ME/CFS is contested and susceptible to systemic
+factors~\cite{Vahratian2023, Canela-Xandri2018,
+national_institute_for_health_and_care_excellence_myalgic_2021,
+lim_review_2020}, and biobank studies are known to have recruitment biases that
+could affect the prevalence of ME/CFS within observed
+cohorts~\cite{schoeler_participation_2023, fry_comparison_2017,
+wang_sociodemographic_2025}.
+The UKB in particular has a notable healthy-volunteer bias and was restricted at
+recruitment to ages 40--69, which further complicates the reliability of ME/CFS
+ascertainment.
 
-From a statistical perspective, the absence of overlap with the DecodeME GWAS is explained in part by the fact that the two analyses do not estimate the same population parameter. DecodeME's primary analyses used REGENIE, which fits a parametric logistic regression adjusted for principal components and sex, and reports a conditional log-odds ratio~\cite{mbatchou_computationally_2021}. The targeted analyses applied here instead target a marginal risk difference, estimated semi-parametrically using wTMLE~\cite{labayle_targene_2026}. These estimands differ in several respects, each of which would be sufficient to produce divergent sets of significant results.
+From a statistical perspective, the absence of overlap with the DecodeME GWAS is
+explained in part by the fact that the two analyses do not estimate the same
+population parameter.
+DecodeME's primary analyses used REGENIE, which fits a parametric logistic
+regression adjusted for principal components and sex, and reports a conditional
+log-odds ratio~\cite{mbatchou_computationally_2021}.
+The targeted analyses applied here instead target a marginal risk difference,
+estimated semi-parametrically using wTMLE~\cite{labayle_targene_2026}.
+These estimands differ in several respects, each of which would be sufficient to
+produce divergent sets of significant results.
 
-First, the two estimands are defined on different scales that are not generally comparable. The risk difference is additive on the probability scale and bounded within $[0,1]$, whereas the log-odds ratio is additive on the log-odds scale and unbounded. A single variant can produce a small risk difference and a substantial log-odds ratio when the baseline risk is low, as is expected in a disease GWAS setting. Second, the odds ratio is non-collapsible, as discussed in Section~\ref{sec:association testing}, meaning that the conditional odds ratio adjusted for a set of covariates does not equal its marginal equivalent even in the absence of confounding~\cite{greenland_confounding_1999}. Two studies that adjust for different covariates therefore do not estimate the same population parameter, even where both adjustment sets are sufficient. By contrast the risk difference is collapsible and yields a single population-level interpretation regardless of the adjustment set~\cite{didelez_logic_2022}. Third, the two approaches differ in their assumptions and therefore in what they test. REGENIE relies on a parametric logistic regression in which the log-odds is taken to be linear in the variant and the included covariates; where this assumption is violated the estimator is biased. TarGene exploits double robustness to minimise model misspecification bias while making no unnecessary assumptions on the data-generating procedure. The two procedures therefore test different null hypotheses: REGENIE tests whether the variant coefficient in a fixed logistic form is zero, while TarGene tests whether the marginal risk difference is zero. These hypotheses are not equivalent and can disagree on individual variants even where the underlying biological association is identical.
+First, the two estimands are defined on different scales that are not generally
+comparable.
+The risk difference is additive on the probability scale and bounded within
+$[0,1]$, whereas the log-odds ratio is additive on the log-odds scale and
+unbounded.
+A single variant can produce a small risk difference and a substantial log-odds
+ratio when the baseline risk is low, as is expected in a disease GWAS setting.
+Second, the odds ratio is non-collapsible, as discussed in
+Section~\ref{sec:association testing}, meaning that the conditional odds ratio
+adjusted for a set of covariates does not equal its marginal equivalent even in
+the absence of confounding~\cite{greenland_confounding_1999}.
+Two studies that adjust for different covariates therefore do not estimate the
+same population parameter, even where both adjustment sets are sufficient.
+By contrast the risk difference is collapsible and yields a single
+population-level interpretation regardless of the adjustment
+set~\cite{didelez_logic_2022}.
+Third, the two approaches differ in their assumptions and therefore in what they
+test.
+REGENIE relies on a parametric logistic regression in which the log-odds is
+taken to be linear in the variant and the included covariates; where this
+assumption is violated the estimator is biased.
+TarGene exploits double robustness to minimise model misspecification bias while
+making no unnecessary assumptions on the data-generating procedure.
+The two procedures therefore test different null hypotheses: REGENIE tests
+whether the variant coefficient in a fixed logistic form is zero, while TarGene
+tests whether the marginal risk difference is zero.
+These hypotheses are not equivalent and can disagree on individual variants even
+where the underlying biological association is identical.
 
 \subsection{Biological Interpretation of the \textit{CLYBL} Association}
 
-As with most GWAS associations, our replicated risk loci lie in non-coding regions of the genome. To identify biological mechanisms that could explain their contribution to ME/CFS risk, we investigated linkage between these loci and regulatory function using fine-mapping and colocalisation. Fine-mapping of the imputed regions containing the replicated loci revealed one credible set, at the chromosome 13 locus (13q32.3). Subsequent colocalisation with GTEx version 10 eQTL credible sets indicated that ME/CFS risk and \textit{CLYBL} mRNA expression in putamen are likely influenced by the same genetic variation ($PP.H_4 = 0.994$), with the ME/CFS risk allele associated with lower \textit{CLYBL} expression.
+As with most GWAS associations, our replicated risk loci lie in non-coding
+regions of the genome.
+To identify biological mechanisms that could explain their contribution to
+ME/CFS risk, we investigated linkage between these loci and regulatory function
+using fine-mapping and colocalisation.
+Fine-mapping of the imputed regions containing the replicated loci revealed one
+credible set, at the chromosome 13 locus (13q32.3).
+Subsequent colocalisation with GTEx version 10 eQTL credible sets indicated that
+ME/CFS risk and \textit{CLYBL} mRNA expression in putamen are likely influenced
+by the same genetic variation ($PP.H_4 = 0.994$), with the ME/CFS risk allele
+associated with lower \textit{CLYBL} expression.
 
-Notably, the replicated variant rs117553493 is neither a significant eQTL for \textit{CLYBL} in putamen nor among the credible set of variants explaining ME/CFS risk in UKB1. This likely reflects the moderate LD among tag SNPs in the region: rs79025431 best proxies the genetic signal for ME/CFS risk in the discovery cohort and was therefore prioritised by SuSiE fine-mapping, whereas rs117553493 better captures the underlying signal in the replication cohort. Colocalisation could only be investigated where fine-mapped credible sets overlapped known eQTLs, so tissue specificity cannot be verified from these results alone. The replicated variant is, however, a \textit{cis}-eQTL for \textit{CLYBL} in whole blood in the eQTLGen phase I resource \cite{Vosa2021}, although the colocalised signal is only indirectly related to it.
+Notably, the replicated variant rs117553493 is neither a significant eQTL for
+\textit{CLYBL} in putamen nor among the credible set of variants explaining
+ME/CFS risk in UKB1.
+This likely reflects the moderate LD among tag SNPs in the region: rs79025431
+best proxies the genetic signal for ME/CFS risk in the discovery cohort and was
+therefore prioritised by SuSiE fine-mapping, whereas rs117553493 better captures
+the underlying signal in the replication cohort.
+Colocalisation could only be investigated where fine-mapped credible sets
+overlapped known eQTLs, so tissue specificity cannot be verified from these
+results alone.
+The replicated variant is, however, a \textit{cis}-eQTL for \textit{CLYBL} in
+whole blood in the eQTLGen phase I resource \cite{Vosa2021}, although the
+colocalised signal is only indirectly related to it.
 
-\textit{CLYBL} belongs to a small class of polymorphic human genes for which bi-allelic variation can result in loss of protein function. In humans this loss of function is attributable to the Arg259 truncating variant rs41281112, whose heterozygous and homozygous genotypes result in reduced or absent \textit{CLYBL} expression respectively~\cite{Shen2017, strittmatter_clybl_2014, griffith_clybl_2025}. Although rs41281112 has documented metabolic effects, including vitamin B$_{12}$ deficiency, the loss of function is not associated with a Mendelian disease phenotype, and homozygous carriers are generally healthy~\cite{awan_p266_2025}. Human tolerance to partial or complete \textit{CLYBL} loss of function suggests that \textit{CLYBL} dosage is not tightly coupled to overt physiological dysfunction. In our discovery GWAS there was no evidence for association between the loss-of-function variant and ME/CFS risk ($p > 0.05$), and this variant does not colocalise with the ME/CFS credible set ($PP.H_3 = 0.999$). By contrast, non-coding regulatory variants typically generate modest, tissue-specific differences in gene expression and can contribute to risk in complex traits~\cite{ward_interpreting_2012, connally_missing_2022}. The loss-of-function and regulatory variants at this locus may therefore represent biologically distinct perturbations of \textit{CLYBL}: the former producing a systemic reduction in enzymatic activity that appears well tolerated, the latter inducing localised expression changes in the putamen and potentially other tissues.
+\textit{CLYBL} belongs to a small class of polymorphic human genes for which
+bi-allelic variation can result in loss of protein function.
+In humans this loss of function is attributable to the Arg259 truncating variant
+rs41281112, whose heterozygous and homozygous genotypes result in reduced or
+absent \textit{CLYBL} expression respectively~\cite{Shen2017,
+strittmatter_clybl_2014, griffith_clybl_2025}.
+Although rs41281112 has documented metabolic effects, including vitamin B$_{12}$
+deficiency, the loss of function is not associated with a Mendelian disease
+phenotype, and homozygous carriers are generally healthy~\cite{awan_p266_2025}.
+Human tolerance to partial or complete \textit{CLYBL} loss of function suggests
+that \textit{CLYBL} dosage is not tightly coupled to overt physiological
+dysfunction.
+In our discovery GWAS there was no evidence for association between the
+loss-of-function variant and ME/CFS risk ($p > 0.05$), and this variant does not
+colocalise with the ME/CFS credible set ($PP.H_3 = 0.999$).
+By contrast, non-coding regulatory variants typically generate modest,
+tissue-specific differences in gene expression and can contribute to risk in
+complex traits~\cite{ward_interpreting_2012, connally_missing_2022}.
+The loss-of-function and regulatory variants at this locus may therefore
+represent biologically distinct perturbations of \textit{CLYBL}: the former
+producing a systemic reduction in enzymatic activity that appears well
+tolerated, the latter inducing localised expression changes in the putamen and
+potentially other tissues.
 
-\textit{CLYBL} is involved in mitochondrial vitamin B$_{12}$ metabolism~\cite{Shen2017, strittmatter_clybl_2014, griffith_clybl_2025, awan_p266_2025, REID2017736}, a process critical for maintaining efficient mitochondrial function and cellular energy production. Vitamin B$_{12}$ is essential for the efficient operation of mitochondrial enzymes, and its deficiency or dysregulation can lead to compromised energy homeostasis, a feature often implicated in ME/CFS~\cite{Walitt2024}. Alterations in this metabolic pathway lead to the accumulation of five-carbon dicarboxylate intermediates that inhibit methylmalonyl-CoA mutase, an enzyme essential for amino acid catabolism, contributing to vitamin B$_{12}$ deficiency~\cite{Ruetz2019}; the most potent inhibitor, malyl-CoA, is found in primary metabolism pathways~\cite{griffith_clybl_2025}.
+\textit{CLYBL} is involved in mitochondrial vitamin B$_{12}$
+metabolism~\cite{Shen2017, strittmatter_clybl_2014, griffith_clybl_2025,
+awan_p266_2025, REID2017736}, a process critical for maintaining efficient
+mitochondrial function and cellular energy production.
+Vitamin B$_{12}$ is essential for the efficient operation of mitochondrial
+enzymes, and its deficiency or dysregulation can lead to compromised energy
+homeostasis, a feature often implicated in ME/CFS~\cite{Walitt2024}.
+Alterations in this metabolic pathway lead to the accumulation of five-carbon
+dicarboxylate intermediates that inhibit methylmalonyl-CoA mutase, an enzyme
+essential for amino acid catabolism, contributing to vitamin B$_{12}$
+deficiency~\cite{Ruetz2019}; the most potent inhibitor, malyl-CoA, is found in
+primary metabolism pathways~\cite{griffith_clybl_2025}.
 
-An existing hypothesis has highlighted a potential role for \textit{CLYBL} in the itaconate shunt of the tricarboxylic acid cycle that could explain aspects of ME/CFS pathogenesis~\cite{McGregor2019}. Itaconate, an immunometabolite produced in activated macrophages, is a key regulator of inflammation and cellular metabolism~\cite{Peace2022}. The itaconate shunt arises through upregulation of immune-responsive gene 1 / aconitate decarboxylase 1 (\textit{IRG1}/\textit{ACOD1}) under inflammatory stimuli. This innate immune response increases itaconate through the conversion of \textit{cis}-aconitate, while simultaneously circumventing energy production within the TCA cycle as a defensive mechanism to inhibit a pathogen's isocitrate lyase. The shunt is a temporary response to inflammatory stimuli, and in the healthy state the cell returns to its previous energy-producing capability. The itaconate shunt hypothesis for ME/CFS posits that in affected cells the shunt remains active, causing chronic impairment of cellular energy production and contributing to the symptoms experienced by people with ME/CFS. In this pathway, \textit{CLYBL} participates in the CoA-dependent degradation of five-carbon dicarboxylate intermediates forming downstream of itaconate metabolism, such as itaconyl-CoA and citramalyl-CoA, which inhibit methylmalonyl-CoA mutase if not efficiently cleared~\cite{Shen2017}. Recent work has identified a CoA-independent route for itaconate metabolism in which itaconate is converted to 2-hydroxymethylsuccinate, a pathway that bypasses \textit{CLYBL} and may operate in specific cellular contexts~\cite{chen_itaconate_2025}. Because \textit{IRG1}/\textit{ACOD1}-dependent itaconate production in the brain is primarily restricted to activated microglia, reduced \textit{CLYBL} expression in putamen may be most relevant in these neuroimmune cells, which are uniquely capable of generating the itaconate-derived intermediates requiring \textit{CLYBL} for CoA-dependent clearance~\cite{engskog-vlachos_metabolic_2025}. These observations raise the possibility that \textit{CLYBL} expression in the putamen influences local metabolism of itaconate-derived intermediates under inflammatory conditions, whereas ubiquitous loss or truncation of \textit{CLYBL} may rely more substantially on alternative degradation pathways, resulting in minimal systemic accumulation of inhibitory intermediates.
+An existing hypothesis has highlighted a potential role for \textit{CLYBL} in
+the itaconate shunt of the tricarboxylic acid cycle that could explain aspects
+of ME/CFS pathogenesis~\cite{McGregor2019}.
+Itaconate, an immunometabolite produced in activated macrophages, is a key
+regulator of inflammation and cellular metabolism~\cite{Peace2022}.
+The itaconate shunt arises through upregulation of immune-responsive gene 1 /
+aconitate decarboxylase 1 (\textit{IRG1}/\textit{ACOD1}) under inflammatory
+stimuli.
+This innate immune response increases itaconate through the conversion of
+\textit{cis}-aconitate, while simultaneously circumventing energy production
+within the TCA cycle as a defensive mechanism to inhibit a pathogen's isocitrate
+lyase.
+The shunt is a temporary response to inflammatory stimuli, and in the healthy
+state the cell returns to its previous energy-producing capability.
+The itaconate shunt hypothesis for ME/CFS posits that in affected cells the
+shunt remains active, causing chronic impairment of cellular energy production
+and contributing to the symptoms experienced by people with ME/CFS.
+In this pathway, \textit{CLYBL} participates in the CoA-dependent degradation of
+five-carbon dicarboxylate intermediates forming downstream of itaconate
+metabolism, such as itaconyl-CoA and citramalyl-CoA, which inhibit
+methylmalonyl-CoA mutase if not efficiently cleared~\cite{Shen2017}.
+Recent work has identified a CoA-independent route for itaconate metabolism in
+which itaconate is converted to 2-hydroxymethylsuccinate, a pathway that
+bypasses \textit{CLYBL} and may operate in specific cellular
+contexts~\cite{chen_itaconate_2025}.
+Because \textit{IRG1}/\textit{ACOD1}-dependent itaconate production in the brain
+is primarily restricted to activated microglia, reduced \textit{CLYBL}
+expression in putamen may be most relevant in these neuroimmune cells, which are
+uniquely capable of generating the itaconate-derived intermediates requiring
+\textit{CLYBL} for CoA-dependent
+clearance~\cite{engskog-vlachos_metabolic_2025}.
+These observations raise the possibility that \textit{CLYBL} expression in the
+putamen influences local metabolism of itaconate-derived intermediates under
+inflammatory conditions, whereas ubiquitous loss or truncation of \textit{CLYBL}
+may rely more substantially on alternative degradation pathways, resulting in
+minimal systemic accumulation of inhibitory intermediates.
 
-We cannot discount the possibility that other genes near rs117553493 and \textit{CLYBL}, such as \textit{GPR183}, \textit{PCCA} or \textit{TM9SF2}, instead explain ME/CFS risk at this locus, despite the absence of colocalisation evidence for them.
+We cannot discount the possibility that other genes near rs117553493 and
+\textit{CLYBL}, such as \textit{GPR183}, \textit{PCCA} or \textit{TM9SF2},
+instead explain ME/CFS risk at this locus, despite the absence of colocalisation
+evidence for them.
 
 \subsection{Additional Replicated Loci}
 
-Six further loci were replicated in this work. rs261902 (12p11.2) lies in an intron of \textit{BICD1}, which encodes a dynein-dynactin adaptor governing neurotrophin-receptor trafficking; its bi-allelic loss of function causes peripheral neuropathy, and common variation at this locus is associated with brain parenchymal volume in multiple sclerosis~\cite{baranzini_genome-wide_2009}. rs74963073 (16p13.2) lies in an intron of \textit{GRIN2A}, encoding the GluN2A NMDA-receptor subunit implicated in cognitive dysfunction and neuroinflammation~\cite{hosseini_grin2a_2025}. rs76847656 (16p11.2) is intergenic and resides in a gene-dense locus that also harbours \textit{SH2B1} and \textit{TUFM}; it is a \textit{cis}-eQTL for \textit{TUFM} and \textit{CCDC101} in whole blood, and \textit{TUFM} is implicated in mitochondrial and innate immune functions~\cite{liu_tufm_2024, li_tufm_2026}. rs73175505 (8p23.2) lies $5'$ of \textit{CSMD1}, encoding a synaptic protein previously implicated in ME/CFS aetiology~\cite{Das2022}. rs72741654 (15q22.2) lies $5'$ of \textit{RORA}, a gene implicated in inflammation pathways and reported at sub-genome-wide significance in a GWAS contrasting severe with less severe ME/CFS~\cite{st-jean_preprint_2026}, although the variant reported in that study is not in LD with the variant replicated here. rs115186419 (3q27.7) lies in an intron of \textit{ETV5}, a gene previously implicated in and functionally linked to obesity~\cite{gutierrez-aguilar_role_2014}. Two of the replicated variants, at the \textit{CLYBL} and \textit{GRIN2A} loci, lie within ENCODE4 candidate \textit{cis}-regulatory enhancer elements~\cite{reese_encode4_2023}. Each of the seven replicated associations merits future experimental investigation.
+Six further loci were replicated in this work. rs261902 (12p11.2) lies in an
+intron of \textit{BICD1}, which encodes a dynein-dynactin adaptor governing
+neurotrophin-receptor trafficking; its bi-allelic loss of function causes
+peripheral neuropathy, and common variation at this locus is associated with
+brain parenchymal volume in multiple
+sclerosis~\cite{baranzini_genome-wide_2009}. rs74963073 (16p13.2) lies in an
+intron of \textit{GRIN2A}, encoding the GluN2A NMDA-receptor subunit implicated
+in cognitive dysfunction and neuroinflammation~\cite{hosseini_grin2a_2025}.
+rs76847656 (16p11.2) is intergenic and resides in a gene-dense locus that also
+harbours \textit{SH2B1} and \textit{TUFM}; it is a \textit{cis}-eQTL for
+\textit{TUFM} and \textit{CCDC101} in whole blood, and \textit{TUFM} is
+implicated in mitochondrial and innate immune functions~\cite{liu_tufm_2024,
+li_tufm_2026}. rs73175505 (8p23.2) lies $5'$ of \textit{CSMD1}, encoding a
+synaptic protein previously implicated in ME/CFS aetiology~\cite{Das2022}.
+rs72741654 (15q22.2) lies $5'$ of \textit{RORA}, a gene implicated in
+inflammation pathways and reported at sub-genome-wide significance in a GWAS
+contrasting severe with less severe ME/CFS~\cite{st-jean_preprint_2026},
+although the variant reported in that study is not in LD with the variant
+replicated here. rs115186419 (3q27.7) lies in an intron of \textit{ETV5}, a gene
+previously implicated in and functionally linked to
+obesity~\cite{gutierrez-aguilar_role_2014}.
+Two of the replicated variants, at the \textit{CLYBL} and \textit{GRIN2A} loci,
+lie within ENCODE4 candidate \textit{cis}-regulatory enhancer
+elements~\cite{reese_encode4_2023}.
+Each of the seven replicated associations merits future experimental
+investigation.
 
 \subsection{Implications for ME/CFS Research}
 
-Our findings emphasise the importance of constructing ME/CFS case and control definitions using multiple lines of evidence in biobank populations that lack clinical diagnostic data. The replication of these associations while leveraging a framework that minimises bias in the estimation of genetic effects provides some confidence that these loci are linked to variants in pathways contributing to ME/CFS risk. That said, the DecodeME look-up indicates that these associations are unlikely to be present at the estimated magnitude in a cohort ascertained under clinical criteria requiring PEM, which places an important constraint on their interpretation and points to phenotype definition as a central issue for the field.
+Our findings emphasise the importance of constructing ME/CFS case and control
+definitions using multiple lines of evidence in biobank populations that lack
+clinical diagnostic data.
+The replication of these associations while leveraging a framework that
+minimises bias in the estimation of genetic effects provides some confidence
+that these loci are linked to variants in pathways contributing to ME/CFS risk.
+That said, the DecodeME look-up indicates that these associations are unlikely
+to be present at the estimated magnitude in a cohort ascertained under clinical
+criteria requiring PEM, which places an important constraint on their
+interpretation and points to phenotype definition as a central issue for the
+field.
 
 \subsection{Limitations}
 
-Several limitations warrant consideration. First, despite our multi-evidence phenotyping approach, ME/CFS case ascertainment in biobank data remains imperfect. Neither the UKB nor AoU collects information on PEM, which is considered a cardinal symptom of ME/CFS under current diagnostic criteria~\cite{carruthers_myalgic_2003, iom_2015}. Our case definitions may therefore include individuals with chronic fatigue arising from other causes, potentially diluting genetic signals specific to ME/CFS. The DecodeME results reported above are consistent with this concern.
+Several limitations warrant consideration.
+First, despite our multi-evidence phenotyping approach, ME/CFS case
+ascertainment in biobank data remains imperfect.
+Neither the UKB nor AoU collects information on PEM, which is considered a
+cardinal symptom of ME/CFS under current diagnostic
+criteria~\cite{carruthers_myalgic_2003, iom_2015}.
+Our case definitions may therefore include individuals with chronic fatigue
+arising from other causes, potentially diluting genetic signals specific to
+ME/CFS.
+The DecodeME results reported above are consistent with this concern.
 
-Second, our analyses were restricted to participants of white British (UKB) or European (AoU) genetic ancestry to maximise statistical power and limit population stratification. This restricts the generalisability of our findings to other ancestral populations and perpetuates the under-representation of diverse populations in ME/CFS research.
+Second, our analyses were restricted to participants of white British (UKB) or
+European (AoU) genetic ancestry to maximise statistical power and limit
+population stratification.
+This restricts the generalisability of our findings to other ancestral
+populations and perpetuates the under-representation of diverse populations in
+ME/CFS research.
 
-Third, the replication cohorts were substantially smaller than the discovery cohort, limiting statistical power. Non-replication should therefore not be interpreted as indicating the absence of an effect, and better-powered studies are required to further evaluate the non-replicated associations.
+Third, the replication cohorts were substantially smaller than the discovery
+cohort, limiting statistical power.
+Non-replication should therefore not be interpreted as indicating the absence of
+an effect, and better-powered studies are required to further evaluate the
+non-replicated associations.
 
-Fourth, while we found no significant non-additive, gene-by-sex, or gene-by-deprivation interactions, the power to detect interactions is inherently lower than for direct effects, and true non-linear effects of modest size may remain undetected.
+Fourth, while we found no significant non-additive, gene-by-sex, or
+gene-by-deprivation interactions, the power to detect interactions is inherently
+lower than for direct effects, and true non-linear effects of modest size may
+remain undetected.
 
-Fifth, our colocalisation analyses depend on the quality and completeness of eQTL resources. Tissue-specific regulatory effects in cell types not well represented in GTEx, such as specific immune cell subsets, may be missed, as may expression effects that manifest only upon stimulus or that operate earlier in life.
+Fifth, our colocalisation analyses depend on the quality and completeness of
+eQTL resources.
+Tissue-specific regulatory effects in cell types not well represented in GTEx,
+such as specific immune cell subsets, may be missed, as may expression effects
+that manifest only upon stimulus or that operate earlier in life.
 
-Sixth, as established in Chapter~\ref{chap:targeted-learning}, identification of the causal estimand is not achieved by the adjustment sets available in these cohorts, since the dynastic and linkage disequilibrium paths remain open. The estimates reported here are therefore statistical quantities whose causal interpretation is subject to residual confounding of undetermined magnitude and direction. Relatedly, the nuisance functions were estimated with a tuned gradient boosting algorithm for which no theoretical consistency guarantee is available, as discussed in Section~\ref{sec:empirical-process}; the rate conditions required for efficiency are assumed rather than established.
+Sixth, as established in Chapter~\ref{chap:targeted-learning}, identification of
+the causal estimand is not achieved by the adjustment sets available in these
+cohorts, since the dynastic and linkage disequilibrium paths remain open.
+The estimates reported here are therefore statistical quantities whose causal
+interpretation is subject to residual confounding of undetermined magnitude and
+direction.
+Relatedly, the nuisance functions were estimated with a tuned gradient boosting
+algorithm for which no theoretical consistency guarantee is available, as
+discussed in Section~\ref{sec:empirical-process}; the rate conditions required
+for efficiency are assumed rather than established.
 
 \subsection{Summary}
 
-In this chapter we presented a genome-wide association study of ME/CFS risk using semi-parametric efficient estimation implemented in TarGene. By defining ME/CFS cases and controls using multiple lines of evidence from biobank data, we identified 183 genotyped variants significantly associated with ME/CFS risk in the discovery cohort. Of these, seven replicated in at least one of two independent replication cohorts, marking the first instance of replicated genetic associations for ME/CFS across disjoint populations, although none replicated in all three cohorts.
+In this chapter we presented a genome-wide association study of ME/CFS risk
+using semi-parametric efficient estimation implemented in TarGene.
+By defining ME/CFS cases and controls using multiple lines of evidence from
+biobank data, we identified 183 genotyped variants significantly associated with
+ME/CFS risk in the discovery cohort.
+Of these, seven replicated in at least one of two independent replication
+cohorts, marking the first instance of replicated genetic associations for
+ME/CFS across disjoint populations, although none replicated in all three
+cohorts.
 
-Fine-mapping and colocalisation prioritised a risk locus on chromosome 13 that colocalises with expression of \textit{CLYBL} in putamen ($PP.H_4 = 0.994$), with the risk allele associated with reduced expression, suggesting that tissue-specific regulation of this mitochondrial enzyme may contribute to ME/CFS pathophysiology. The biological plausibility of this finding is supported by \textit{CLYBL}'s role in itaconate metabolism and vitamin B$_{12}$ homeostasis, pathways previously hypothesised to be relevant to ME/CFS. The \textit{CLYBL} Arg259 stop-gain variant was not associated with ME/CFS risk and forms a signal distinct from the risk association. Gene-by-sex and gene-by-deprivation interaction analyses yielded no findings surviving correction for multiple testing, although cases exhibited substantially higher levels of socioeconomic deprivation than controls. A look-up in DecodeME, whose cases were ascertained under clinical criteria, did not support the presence of these associations at the magnitudes estimated in discovery.
+Fine-mapping and colocalisation prioritised a risk locus on chromosome 13 that
+colocalises with expression of \textit{CLYBL} in putamen ($PP.H_4 = 0.994$),
+with the risk allele associated with reduced expression, suggesting that
+tissue-specific regulation of this mitochondrial enzyme may contribute to ME/CFS
+pathophysiology.
+The biological plausibility of this finding is supported by \textit{CLYBL}'s
+role in itaconate metabolism and vitamin B$_{12}$ homeostasis, pathways
+previously hypothesised to be relevant to ME/CFS.
+The \textit{CLYBL} Arg259 stop-gain variant was not associated with ME/CFS risk
+and forms a signal distinct from the risk association.
+Gene-by-sex and gene-by-deprivation interaction analyses yielded no findings
+surviving correction for multiple testing, although cases exhibited
+substantially higher levels of socioeconomic deprivation than controls.
+A look-up in DecodeME, whose cases were ascertained under clinical criteria, did
+not support the presence of these associations at the magnitudes estimated in
+discovery.
 
-These results demonstrate the utility of semi-parametric estimation methods for genetic association studies, and highlight both the importance and the current limitations of phenotype definition in biobank-based research on ME/CFS.
+These results demonstrate the utility of semi-parametric estimation methods for
+genetic association studies, and highlight both the importance and the current
+limitations of phenotype definition in biobank-based research on ME/CFS.

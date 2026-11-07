@@ -2,13 +2,24 @@
 \chapter{Simulation Details}\label{app:simulations}
 
 \section{Model Misspecification Bias}\label{app:misspecification}
-This section specifies the simulation underlying Figure~\ref{fig:misspecification-bias}, which illustrates the asymptotic behaviour of a parametric plug-in estimator against a targeted estimator sharing the same initial fit.
-The purpose of the simulation is to demonstrate that model misspecification bias does not diminish with sample size, and that the targeted update step removes it.
-The quantities referred to below, in particular the outcome regression $Q$, the treatment mechanism $g$, and the targeting step, are defined in Sections~\ref{sec:semi-parametric} and~\ref{sec:tmle}.
+This section specifies the simulation underlying
+Figure~\ref{fig:misspecification-bias}, which illustrates the asymptotic
+behaviour of a parametric plug-in estimator against a targeted estimator sharing
+the same initial fit.
+The purpose of the simulation is to demonstrate that model misspecification bias
+does not diminish with sample size, and that the targeted update step removes
+it.
+The quantities referred to below, in particular the outcome regression $Q$, the
+treatment mechanism $g$, and the targeting step, are defined in
+Sections~\ref{sec:semi-parametric} and~\ref{sec:tmle}.
 
 \subsection{Data-Generating Process}
-The observed data unit is $O = (W_1, W_2, W_3, A, Y) \sim P_0$, where $W_1$, $W_2$ and $W_3$ are baseline covariates, $A \in \{0,1\}$ is a binary treatment, and $Y \in \{0,1\}$ is a binary outcome.
-Covariates are drawn independently as $W_1 \sim \mathrm{Uniform}(-2, 2)$, $W_2 \sim \mathrm{Bernoulli}(0.5)$, and $W_3$ as a standard normal truncated to $[-2.5, 2.5]$.
+The observed data unit is $O = (W_1, W_2, W_3, A, Y) \sim P_0$, where $W_1$,
+$W_2$ and $W_3$ are baseline covariates, $A \in \{0,1\}$ is a binary treatment,
+and $Y \in \{0,1\}$ is a binary outcome.
+Covariates are drawn independently as $W_1 \sim \mathrm{Uniform}(-2, 2)$, $W_2
+\sim \mathrm{Bernoulli}(0.5)$, and $W_3$ as a standard normal truncated to
+$[-2.5, 2.5]$.
 The treatment mechanism is
 \begin{equation}
 \begin{split}
@@ -25,51 +36,89 @@ and the outcome regression is
 \end{split}
 \label{eq:app_Q0}
 \end{equation}
-The target parameter is the marginal risk difference, $\psi_0 = \mathbb{E}_W\left[\bar{Q}_0(1, W) - \bar{Q}_0(0, W)\right]$, evaluated by Monte Carlo integration over $4 \times 10^6$ covariate draws to give $\psi_0 = 0.1381$.
+The target parameter is the marginal risk difference, $\psi_0 =
+\mathbb{E}_W\left[\bar{Q}_0(1, W) - \bar{Q}_0(0, W)\right]$, evaluated by Monte
+Carlo integration over $4 \times 10^6$ covariate draws to give $\psi_0 =
+0.1381$.
 
 Three features of this specification are deliberate.
-First, both $g_0$ and $\bar{Q}_0$ are non-linear in $W_1$, and the treatment mechanism depends on the same non-linear terms that the working outcome model omits.
-Confounding therefore operates through the part of the covariate space that the misspecified model cannot represent; where the omitted non-linearity lies in a covariate unrelated to treatment, the resulting bias is negligible.
-Second, the outcome regression contains an $A \times W_3$ interaction, so the treatment effect is heterogeneous across the covariate space.
-Third, the covariates $W_1$ and $W_3$ are bounded, which keeps the propensity score within approximately $[0.15, 0.84]$ across the covariate space, so that the behaviour illustrated is attributable to misspecification and not to weak overlap.
+First, both $g_0$ and $\bar{Q}_0$ are non-linear in $W_1$, and the treatment
+mechanism depends on the same non-linear terms that the working outcome model
+omits.
+Confounding therefore operates through the part of the covariate space that the
+misspecified model cannot represent; where the omitted non-linearity lies in a
+covariate unrelated to treatment, the resulting bias is negligible.
+Second, the outcome regression contains an $A \times W_3$ interaction, so the
+treatment effect is heterogeneous across the covariate space.
+Third, the covariates $W_1$ and $W_3$ are bounded, which keeps the propensity
+score within approximately $[0.15, 0.84]$ across the covariate space, so that
+the behaviour illustrated is attributable to misspecification and not to weak
+overlap.
 
 \subsection{Estimators}
-Both estimators use the same initial estimate of the outcome regression, obtained by maximum likelihood from the main-terms logistic working model
+Both estimators use the same initial estimate of the outcome regression,
+obtained by maximum likelihood from the main-terms logistic working model
 \begin{equation}
     \bar{Q}_n(A, W) = \operatorname{expit}\!\left(\beta_0 + \beta_A A + \beta_1 W_1 + \beta_2 W_2 + \beta_3 W_3\right),
     \label{eq:app_Qmis}
 \end{equation}
-which omits the sine, quadratic and interaction terms of \eqref{eq:app_Q0} and is therefore misspecified.
-This is the sense in which the two estimators share an initial fit: any difference between them is attributable to the targeting step alone.
+which omits the sine, quadratic and interaction terms of \eqref{eq:app_Q0} and
+is therefore misspecified.
+This is the sense in which the two estimators share an initial fit: any
+difference between them is attributable to the targeting step alone.
 
-The parametric plug-in evaluates the target parameter directly at this fit, giving $\hat\psi_{\text{param}} = n^{-1}\sum_i \left[\bar{Q}_n(1, W_i) - \bar{Q}_n(0, W_i)\right]$.
-This is the g-computation estimator obtained from a misspecified outcome model, and corresponds to the model-first strategy described in Section~\ref{sec:association testing}.
+The parametric plug-in evaluates the target parameter directly at this fit,
+giving $\hat\psi_{\text{param}} = n^{-1}\sum_i \left[\bar{Q}_n(1, W_i) -
+\bar{Q}_n(0, W_i)\right]$.
+This is the g-computation estimator obtained from a misspecified outcome model,
+and corresponds to the model-first strategy described in
+Section~\ref{sec:association testing}.
 
-The targeted estimator fluctuates the same initial fit along the least favourable submodel before substitution.
-The treatment mechanism is estimated by maximum likelihood from the logistic working model
+The targeted estimator fluctuates the same initial fit along the least
+favourable submodel before substitution.
+The treatment mechanism is estimated by maximum likelihood from the logistic
+working model
 \begin{equation}
     g_n(W) = \operatorname{expit}\!\left(\alpha_0 + \alpha_2 W_2 + \alpha_3 W_3 + \alpha_4 \sin(1.5 W_1) + \alpha_5 W_1^2\right),
     \label{eq:app_gcorrect}
 \end{equation}
-which contains the functional form of \eqref{eq:app_g0} and is therefore correctly specified.
-Estimates are truncated to $[0.01, 0.99]$, though this bound is not active given the overlap described above.
-The clever covariate is $H(A, W) = A / g_n(W) - (1 - A) / (1 - g_n(W))$, and the fluctuation parameter is obtained by maximum likelihood in the logistic submodel with $\operatorname{logit}\bar{Q}_n(A, W)$ as offset.
-Since only one nuisance function must be correctly specified for the targeted estimator to be consistent, and here it is the treatment mechanism, this simulation illustrates the double robustness property established in Section~\ref{sec:second-order-remainder}.
-Explicitly, the outcome regression is misspecified for both estimators, but only the parametric plug-in is biased by it.
+which contains the functional form of \eqref{eq:app_g0} and is therefore
+correctly specified.
+Estimates are truncated to $[0.01, 0.99]$, though this bound is not active given
+the overlap described above.
+The clever covariate is $H(A, W) = A / g_n(W) - (1 - A) / (1 - g_n(W))$, and the
+fluctuation parameter is obtained by maximum likelihood in the logistic submodel
+with $\operatorname{logit}\bar{Q}_n(A, W)$ as offset.
+Since only one nuisance function must be correctly specified for the targeted
+estimator to be consistent, and here it is the treatment mechanism, this
+simulation illustrates the double robustness property established in
+Section~\ref{sec:second-order-remainder}.
+Explicitly, the outcome regression is misspecified for both estimators, but only
+the parametric plug-in is biased by it.
 
-Both nuisance functions are fitted by maximum likelihood rather than by a machine learning library, so that the difference between the two estimators isolates the targeting step rather than reflecting differences in the flexibility of the initial fits.
-The rate conditions of Section~\ref{sec:remainder} are satisfied trivially here, since the correctly specified $g_n$ converges at the parametric rate.
+Both nuisance functions are fitted by maximum likelihood rather than by a
+machine learning library, so that the difference between the two estimators
+isolates the targeting step rather than reflecting differences in the
+flexibility of the initial fits.
+The rate conditions of Section~\ref{sec:remainder} are satisfied trivially here,
+since the correctly specified $g_n$ converges at the parametric rate.
 
 \subsection{Simulation Settings and Results}
-Sample sizes are $n \in \{500,\ 1000,\ 2000,\ 5000,\ 10000,\ 20000,\ 50000\}$, with $500$ replicates at each.
-Random number generation is seeded deterministically, so the results reported are exactly reproducible from the script accompanying this thesis.
+Sample sizes are $n \in \{500,\ 1000,\ 2000,\ 5000,\ 10000,\ 20000,\ 50000\}$,
+with $500$ replicates at each.
+Random number generation is seeded deterministically, so the results reported
+are exactly reproducible from the script accompanying this thesis.
 Results are given in Table~\ref{tab:app_misspec}.
 
 \begin{table}[H]
     \centering
-    \caption{Bias and coverage of nominal $95\%$ confidence intervals for the parametric plug-in and the targeted estimator across sample size, over $500$ replicates at each $n$, with $\psi_0 = 0.1381$.
-    The bias of the parametric plug-in is constant in $n$ while its standard error shrinks at rate $n^{-1/2}$, so coverage degrades toward zero.
-    The targeted estimator, from the same initial fit, is unbiased and retains nominal coverage.}
+    \caption{Bias and coverage of nominal $95\%$ confidence intervals for the
+    parametric plug-in and the targeted estimator across sample size, over $500$
+    replicates at each $n$, with $\psi_0 = 0.1381$.
+    The bias of the parametric plug-in is constant in $n$ while its standard
+    error shrinks at rate $n^{-1/2}$, so coverage degrades toward zero.
+    The targeted estimator, from the same initial fit, is unbiased and retains
+    nominal coverage.}
     \label{tab:app_misspec}
     \begin{tabular}{lcccc}
         \toprule
@@ -88,9 +137,13 @@ Results are given in Table~\ref{tab:app_misspec}.
     \end{tabular}
 \end{table}
 
-The bias of the parametric plug-in is $0.029$ at every sample size, approximately $21\%$ of $\psi_0$, and does not diminish as $n$ increases.
-Its standard error shrinks at rate $n^{-1/2}$, so the confidence intervals contract around a value that is not the target parameter and coverage falls from $0.900$ to zero.
-The targeted estimator has bias below $0.002$ throughout and retains coverage between $0.946$ and $0.976$.
+The bias of the parametric plug-in is $0.029$ at every sample size,
+approximately $21\%$ of $\psi_0$, and does not diminish as $n$ increases.
+Its standard error shrinks at rate $n^{-1/2}$, so the confidence intervals
+contract around a value that is not the target parameter and coverage falls from
+$0.900$ to zero.
+The targeted estimator has bias below $0.002$ throughout and retains coverage
+between $0.946$ and $0.976$.
 
 \chapter{Software Testing}
 \section{Unit Test} \label{sec:unit-test}
