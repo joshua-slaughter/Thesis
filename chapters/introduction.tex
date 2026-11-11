@@ -4,13 +4,14 @@ of human disease, as many common diseases possess a measurable genetic component
 that modifies risk across individuals \cite{visscher_heritability_2008,
 manolio_finding_2009}.
 Identifying these genetic variants that influence disease susceptibility can
-provide insight into disease mechanisms and ultimately inform treatment through
-the identification of therapeutic targets \cite{cao_gwas_2014}.
+provide insight into causal biological mechanisms for disease and 
+ultimately inform treatment through the identification of therapeutic 
+targets \cite{cao_gwas_2014}.
 In the context of human genetics, disease can be broadly classified into
 Mendelian and complex disorders.
 Mendelian diseases are caused by pathogenic variation in a single gene, whereas
-complex diseases are caused by the combination of many small genetic effects
-across the genome \cite{boyle_expanded_2017}.
+complex diseases are suspected to be caused by the contributions of many small 
+genetic effects across the genome \cite{boyle_expanded_2017}.
 The identification of genetic variants associated with complex disease presents
 a statistical inference problem involving thousands to millions of variants
 across the genome.
@@ -64,20 +65,16 @@ ineffective on their own in capturing the disease \cite{Samms2025}.
 Thus, studies have begun to employ composite metrics for identifying and
 replicating linked biological mechanisms implicated in ME/CFS when using biobank
 data \cite{beentjes_replicated_2025}.
-These phenotyping challenges are then accompanied by a more general
-methodological concern in that conventional GWAS methodology relies on
-parametric regression models to estimate the effect of genetic variation on
-disease risk \cite{Uffelmann2021}.
 
-These approaches typically adopt the additive genetic model, in which an
-additional copy of an allele is assumed to confer an identical, independent
-contribution to a trait.
-By construction, this model excludes non-additive genetic effects such as
-dominance, epistasis, and gene-by-environment interaction effects.
-Furthermore, these models assume a linear dependence between the outcome and
-sources of population stratification, typically captured via heuristics, as well
-as other key covariates of interest that may influence outcome such as age and
-sex.
+Beyond phenotyping challenges, genetic discovery for ME/CFS is further 
+complicated by a more general methodological concern in that conventional 
+GWAS methodology employ models with strong parametric assumptions on the data 
+to estimate the effect of genetic variation on disease risk \cite{Uffelmann2021}. 
+Such parametric assumptions include the linear dependence amongst outcome,
+sources of population stratification, and other covariates of interest 
+that may influence the realisation of outcome such as age and sex. 
+By construction, these models also exclude non-additive genetic effects such 
+as dominance, epistasis, and gene-by-environment interaction effects.
 While modern implementations such as BOLT-LMM \cite{loh_efficient_2015}, SAIGE
 \cite{Zhou2018} and REGENIE \cite{mbatchou_computationally_2021} have addressed
 specific limitations of conventional GWAS, they still remain anchored within the
@@ -86,29 +83,23 @@ When these assumptions are violated, the resulting model misspecification can
 lead to statistically biased effect estimates and miscalibrated hypothesis
 tests, further increasing false positive and false negative rates
 \cite{monir_comparing_2017,ray_effect_2020, verhulst_best_2021}.
-Here, statistical bias refers to how far the average estimate across many
-samples would be from the true value of the statistical query
-\cite{dang_causal_2023}.
-An estimator must perform well even when we do not know the form of the
-association between variables in our dataset, and it must be fully
-pre-specified.
 Importantly, these issues are only exacerbated by increasing sample size
 \cite{labayle_semiparametric_2025}.
 Under large-sample regimes, the sampling variance of the estimator shrinks while
 bias from model misspecification persists, resulting in confidence intervals
 that tighten around a parameter that is not the true target of interest.
-In the era of large biobanks --- where resources such as the UK Biobank include
+In the era of large biobanks, where resources such as the UK Biobank include
 approximately 500,000 participants \cite{Bycroft2018} and newer initiatives such
 as the All of Us Research Program aim to exceed one million participants
-\cite{Denny2019} --- the application of these parametric models warrants
-reconsideration.
-As sample sizes continue to grow, it becomes increasingly important to develop
-flexible statistical methods for GWAS that are robust to misspecification.
+\cite{Denny2019}, the application of these parametric models warrants
+reconsideration. As sample sizes continue to grow, it becomes increasingly 
+important to develop flexible statistical methods for GWAS that are robust 
+to model misspecification.
 
-These limitations have motivated the application Targeted Learning (TL)
-framework to GWAS, which leverages asymptotic statistics, machine learning, and
-causal inference to construct estimators tailored to the scientific question of
-interest within the limits of the observed data
+The prospect of minimising model misspecification bias motivated the development 
+of Targeted Learning (TL). A framework that leverages asymptotic statistics, 
+machine learning, and causal inference to construct estimators tailored to the 
+scientific question of interest within the limits of the observed data
 \cite{mark_j_van_der_laan_targeted_2006, mark_j_van_der_laan_targeted_2011}.
 The framework presents a structured workflow known as the Roadmap for
 Statistical and Causal Inference, designed for the translation of a scientific
@@ -129,45 +120,40 @@ yield causal interpretation \cite{petersen_causal_2014, hernan_causal_2020}.
 In the GWAS setting, while this property is favourable, the identification of
 causal remains an open challenge as linkage disequilibrium (LD) enforces the
 non-random association of variants.
-Thus causal variants cannot be pinpointed by GWAS alone and downstream
+Thus, causal variants cannot be pinpointed by GWAS alone and downstream
 procedures such as fine-mapping aim to identify candidate causal variants
 \cite{schaid_genome-wide_2018, wang_simple_2020}.
-In this work, we apply the TL framework to GWAS to yield estimators of marginal
-genetic effects under explicit identification assumptions, narrowing the gap
-between the underlying causal question and the statistical query while
-minimising statistical bias introduced by model misspecification.
-We adapt such an estimation strategy for this purpose and extend it to
-accommodate case-control study designs commonly employed in disease genetics
-\cite{tenny_case_2023}.
 
-This thesis applies the TL framework to supplement the progress that
-conventional GWAS has achieved in ME/CFS.
+In this work, I integrate the TL framework with GWAS in the form of a 
+scalable pipeline that can yield bespoke estimators of marginal genetic 
+effects under explicit identification assumptions, narrowing the gap 
+between the underlying causal question and the statistical query 
+while minimising statistical bias introduced by model misspecification. 
+I then adapt this pipeline for the discovery of genetic risk variants for ME/CFS
+and the validation of previously associated variants to supplement 
+the progress that conventional GWAS has achieved in ME/CFS research so far.
 By explicitly defining the target quantity of interest with respect to the
 assumed data-generating process and making clear the identifiability assumptions
 or lack thereof, this work generates reliable estimates, with mathematical
 guarantees, of genetic effects on ME/CFS risk and supports their replication
 across independent cohorts.
 Although motivated by ME/CFS, the methodology presented here is broadly
-applicable to GWAS across complex disease research, where parametric assumptions
-and study design heterogeneity similarly limit the reliability of inference.
+applicable to GWAS across complex trait research, where parametric assumptions
+and heterogeneity in study design similarly limit the reliability of inference.
 
 \section{Thesis Overview}
-Chapter~\ref{chap:background} presents the history of ME/CFS clinical diagnoses
-and how the quality and heterogeneity of these diagnoses can contribute to the
-subsequent quality of genetic research in ME/CFS.
-This is supplemented by detailing the current landscape of GWAS designs used to
-undertake these studies and noting where bias can occur in the study as a result
-of conventional design choices or estimation procedure.
-The current lack of replication across ME/CFS GWAS findings in the literature
-calls for more careful GWAS design choices concerning both the phenotyping of
-ME/CFS and a estimation procedure.
-
-Chapter~\ref{chap:targeted-learning} provides a targeted framework specific to
-designing GWAS for ME/CFS in biobank contexts.
-This framework utilises a step-by-step approach in interrogating available data
-before applying a statistically rigorous estimation approach genetic effects.
-Here, we suggest the use of semi-parametric modelling strategies that make few
-assumptions on the data-generating distribution on the genetic risk for ME/CFS.
+In Chapter~\ref{chap:background} I present a brief history of ME/CFS, 
+how the condition's heterogenous symptomology led to variable clinical and research
+definitions being formed, and how such definitions can contribute to the 
+findings of downstream genetic discovery for ME/CFS in population settings. 
+I further discuss how genetic discovery for ME/CFS, and other human traits, 
+can be biased by certain conventional design choices often used in GWAS leading to 
+potentially incorrect inference. This combination of the characteristics of both the
+state of ME/CFS definitions overtime and biased designs for genetic discovery may
+contribute to the lack of replicated genetic loci implicated in ME/CFS research.  
+To address this problem, I present a semiparametric framework, known as targeted learning 
+that directly addresses the biases that may occur in conventional GWAS designs by 
+making few assumptions on the data-generating distribution on the genetic risk for ME/CFS.
 
 Chapter~\ref{chap:targene} details the development of the TarGene GWAS software.
 Here, I present the frameworks employed for project management as well as tools
@@ -180,7 +166,7 @@ the user experience to immediately assess GWAS outputs and summary statistics.
 In Chapter~\ref{chap:biobank-mecfs}, I apply the TarGene GWAS software to
 investigate the genetic risk of ME/CFS in two disjoint cohorts in the UK Biobank
 as well as a disjoint cohort in the All of Us Research Program.
-For discovery, we utilise an appropriately powered powered UK Biobank cohort to
+For discovery, we utilise an appropriately powered UK Biobank cohort to
 conduct genome-wide testing, with the others constructed for replication.
 
 In Chapter~\ref{chap:decodeme}, I apply the TL framework to validate the results
@@ -194,37 +180,66 @@ contributions and future direction for GWAS and ME/CFS research.
 \section{Outputs}
 \begin{itemize}
     \item A preprint of the study: Seven replicated genomic associations of
-    myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS).
+    myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS): a biobank study.
     \textbf{Joshua Slaughter}, Olivier Labayle, Breeshey Roskams-Hieter, Joshua
-    J. Dibble, Sjoerd V. Beentjes, Ava Khamseh, Chris P. Ponting. [Awaiting
-    Preprint]
+    J. Dibble, Simon J. McGrath, Sjoerd V. Beentjes, Ava Khamseh, Chris P. Ponting.
+    \textit{medRxiv}. \href{https://doi.org/10.64898/2026.09.09.26362115}{https://doi.org/10.64898/2026.09.09.26362115}.
+    
+    Where I led the investigation. Here, I curated the ME/CFS case-control cohorts
+    from the UK Biobank and All of Us Research Program repositories using multiple lines
+    of evidence affirming ME/CFS status in individuals. From this curation strategy,
+    I formed three disjoint cohorts for the study; one larger cohort for the purpose of
+    genetic discovery and two smaller cohorts for testing replication. I then used the TarGene
+    GWAS pipeline that I developed to conduct the semiparametric estimation of the effect of 
+    genetic variants on population risk for ME/CFS within the observed cohorts. This analysis yielded 
+    176 significantly associated variants in discovery, for which seven of them successfully replicated
+    in the smaller, disjoint cohorts marking the first instance of replicated genetic
+    variant effects observed in ME/CFS research. I then performed a meta-analysis to further 
+    investigate the consistency of the effects across all three cohorts for the replicated variants.
+    To gain insight into the likely causal variants and the biological mechanisms that they implicate,
+    I performed targeted analyses of imputed regions around the replicated variants to fine-map
+    likely causal variants and colocalise the fine-mapped regions to gene-expression traits from the
+    GTEx v10 database. Here, one signal strongly colocalised with the expression of \textit{CLYBL} 
+    in putamen tissue in which the risk allele was associated with reduced \textit{CLYBL} mRNA 
+    expression. This work is detailed further in the contents of Chapter~\ref{chap:biobank-mecfs}.
+     
     \item Contributions to the published method: Semiparametric efficient
     estimation of small genetic effects in large-scale population cohorts.
     Olivier Labayle, Breeshey Roskams-Hieter, \textbf{Joshua Slaughter}, Kelsey
     Tetley-Campbell, Mark J. van der Laan, Chris P. Ponting, Sjoerd V. Beentjes,
-    Ava Khamseh.
-    \textit{Biostatistics}. doi:
-    \href{https://doi.org/10.1093/biostatistics/kxaf030}{https://doi.org/10.1093/biostatistics/kxaf030}.
-    Where I provided analysis of gene-by-environment interaction effects for the
-    non-linear FTO locus associated with obesity rs1421085.
-    \item Contributions to the published
+    Ava Khamseh. \textit{Biostatistics}. \href{https://doi.org/10.1093/biostatistics/kxaf030}{https://doi.org/10.1093/biostatistics/kxaf030}.
+    
+    Where I contributed significantly to the development of the software, TarGene, 
+    in which the methods were implemented. Additionally, I designed the
+    phenome-wide interaction study (PheWIS) presented in the work, in which I
+    built a pipeline to estimate the gene-by-environment interaction effects of 
+    the FTO locus rs1421085 and socioeconomic status across 768 traits in the UK Biobank.
+    This analysis revealed 21 significant super additive variant-deprivation interaction effects
+    on BMI related traits. This work has been omitted from the content of this thesis.
+    
+    \item Contributions to the development of
     \href{https://github.com/TARGENE/targene-pipeline}{TarGene software}, a
     scaleable Nextflow pipeline that enables the targeted estimation of genetic
-    effects \\ (doi:
-    \href{https://doi.org/10.21105/joss.09603}{https://doi.org/10.21105/joss.09603}).
-    Olivier Labayle, \textbf{Joshua Slaughter}, Breeshey Roskams-Hieter,
-Kelsey Tetley-Campbell, Mark J. van der Laan, Chris P. Ponting,
-Ava Khamseh, and Sjoerd Viktor Beentjes.
-I implemented a scalable TarGene GWAS pipeline that enables the targeted
-discovery of genetic effects.
-    \item Contributions to the DecodeME study in which I applied the methods and
-    software discussed in this thesis to evaluate the validity of variant
-    effects within the female cohort largest ME/CFS cohort to date as well as
-    perform gene-by-sex analysis to identify variants with sex-differential
-    effects on illness risk\\ (doi:
-    \href{https://doi.org/10.1101/2025.08.06.25333109}{https://doi.org/10.1101/2025.08.06.25333109}).
+    effects. Olivier Labayle, \textbf{Joshua Slaughter}, Breeshey Roskams-Hieter,
+    Kelsey Tetley-Campbell, Mark J. van der Laan, Chris P. Ponting,
+    Ava Khamseh, and Sjoerd Viktor Beentjes. 
+    \href{https://doi.org/10.21105/joss.09603}{https://doi.org/10.21105/joss.09603}.
+
+    Here, I contributed explicitly to the development of the GWAS configuration of the
+    TarGene software, enabling workflows for  genetic discovery. The development of this
+    workflow required specific considerations and design choices which are detailed in
+    Chapter~\ref{chap:targene}. This pipeline is now being used for genetic discovery in
+    the DecodeME project and projects concerning cardiovascular disease.
+    
+    \item Contributions to the DecodeME study \href{https://doi.org/10.1101/2025.08.06.25333109}{https://doi.org/10.1101/2025.08.06.25333109}).
     Genetics Delivery Team, ..., \textbf{Joshua Slaughter}, ..., Chris P.
     Ponting.
+    Where I used the TarGene pipeline to estimate the effect of previously
+    associated genetic variants in the DecodeME discovery studies on 
+    population risk the population risk for ME/CFS in the female-only cohort. 
+    I also used the TarGene pipeline to conduct a gene-by-sex interaction analysis
+    to identify variants with sex-differential effects on ME/CFS risk.
+    
     \item Contributions to the Julia package
     \href{https://github.com/TARGENE/TMLE.jl}{TMLE.jl} which allows for the
     general application of the TL framework to tabular datasets.
@@ -240,29 +255,19 @@ discovery of genetic effects.
 \section{Statement of Contributions}
 This work is the result of collaboration amongst several parties and would not
 be possible without their contributions and guidance.
-What follows is an explicit descriptions of where contributions were made
-outside of my own.
+What follows is an explicit description of where contributions to the work 
+were made outside my own.
 
 \begin{itemize}
-    \item In Chapter~\ref{chap:targeted-learning}, I present the application of
-    the TL framework to the problem of constructing estimators for GWAS with
-    considerations for complex disease and more specifically, the application
-    space of ME/CFS.
-    The idea of integrating TL with statistical genetics was introduced by Ava
-    Khamseh and Sjoerd Beentjes.
-    Together with Olivier Labayle, they led on the initial development and
-    application of TarGene, as published in
-    https://doi.org/10.1093/biostatistics/kxaf030.
-    My contribution to TarGene development and application are made explicit as
-    above.
     \item In Chapter~\ref{chap:targene}, I present the TarGene software
     originally conceptualised and implemented by Olivier Labayle.
     I have contributed significantly through this work through the development
-    of the GWAS configuration and the implementation of weighted estimation
+    of the GWAS workflow and the implementation of weighted estimation
     procedures that account for case-control study designs.
     This work would not be possible without the supervision of Olivier Labayle
     who taught me best practices in software development and Breeshey
-    Roskams-Hieter who provided input with the Nextflow implementation.
+    Roskams-Hieter who provided input on the Nextflow implementation of the 
+    software.
     \item In Chapter \ref{chap:biobank-mecfs}, I present the experimental design
     for the discovery and replication GWAS for ME/CFS in disjoint biobank
     sourced populations.
@@ -275,11 +280,11 @@ outside of my own.
 This research has been conducted using the UK Biobank Resource under Application
 Number 76173 and uses data provided by patients and collected by the NHS as part
 of their care and support.
-We gratefully acknowledge the UK Biobank and All of Us participants for their
+I gratefully acknowledge the UK Biobank and All of Us participants for their
 contributions, without whom this research would not have been possible.
-We thank the National Institute of Health’s All of Us Research Program and UK
+I thank the National Institute of Health's All of Us Research Program and UK
 Biobank for making available the participant data examined in this study.
-We also acknowledge the contributions of the DecodeME team and participants as
+I also acknowledge the contributions of the DecodeME team and participants as
 their efforts have marked a new era of ME/CFS research and whose data also
 informed this work.
 DecodeME is funded by the National Institute for Health and Care Research (NIHR)
