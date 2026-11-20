@@ -37,3 +37,6 @@ eushield-normal-old.pdf
 .DS_Store
 Thumbs.db
 *.swp
+
+# VSCode specific
+.vscode/*
