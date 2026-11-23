@@ -3110,16 +3110,18 @@ cohorts with different case proportions on a common population scale, and
 whether the resulting inference is calibrated at the sample sizes and allele
 frequencies typical of GWAS.
 The objectives are to:
-\begin{enumerate}[label=\textbf{O3.\arabic*}, leftmargin=*]
-    \item Re-estimate the DecodeME lead associations as marginal risk
-    differences at genotyped proxy variants (Chapter~\ref{chap:decodeme});
-    \item Estimate the non-linear effects at the same loci, and the
+\begin{enumerate}[leftmargin=*]
+    \item adapt the case-control weighted estimators of Rose and van der
+    Laan~\cite{rose_causal_2011} to the comparison of cohorts with differing
+    case proportions, and implement them for the analysis of DecodeME
+    (Chapter~\ref{chap:decodeme});
+    \item re-estimate the DecodeME lead associations as marginal risk
+    differences at genotyped proxy variants, in a female-only and a mixed-sex
+    cohort (Chapter~\ref{chap:decodeme});
+    \item estimate the allelic effect difference at the same loci, and the
     average interaction effect with sex in the mixed-sex cohort
     (Chapter~\ref{chap:decodeme});
-    \item Adapt the case-control weighted estimators of Rose and van der
-    Laan~\cite{rose_causal_2011} to the comparison of cohorts with differing
-    case proportions, and apply them to DecodeME (Chapter~\ref{chap:decodeme});
-    \item Characterise the bias and Type I error of the weighted estimator by
+    \item characterise the bias and Type~I error of the weighted estimator by
     simulation across numbers of cases and minor allele frequencies
     (Chapter~\ref{chap:decodeme}).
 \end{enumerate}

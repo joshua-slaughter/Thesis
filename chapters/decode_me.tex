@@ -1,12 +1,12 @@
 \chapter{Targeted Estimation in DecodeME} \label{chap:decodeme}
-\section{Introduction}
+\section{Introduction}\label{sec:decodeme-intro}
 The analyses of Chapter~\ref{chap:biobank-mecfs} were performed in cohorts
 assembled from prospective biobanks, in which ME/CFS status was affirmed
 retrospectively from diagnostic codes, self-reported clinical diagnoses and
 survey responses.
-DecodeME follows a different study design.
-It is a disease-specific case-control cohort that recruited individuals with
-clinician-diagnosed ME/CFS through patient advocacy networks, specialist clinics
+DecodeME, on the other hand, is a disease-specific case-control cohort that 
+recruited individuals with clinician-diagnosed ME/CFS through 
+patient advocacy networks, specialist clinics
 and community groups, ascertaining cases against the Canadian Consensus
 Criteria~\cite{carruthers_myalgic_2003} and the 2015 Institute of Medicine
 criteria~\cite{iom_2015}, both of which require post-exertional malaise for
@@ -23,25 +23,222 @@ REGENIE estimates a conditional odds ratio through Firth-penalised logistic
 regression, whereas TarGene estimates several marginal genetic effects using a
 doubly robust semi-parametric estimator that avoids parametric assumptions on
 the relationship between genotype, covariates and disease.
-As set out in Chapters~\ref{chap:background} and \ref{chap:targeted-learning},
+As set out in Chapter~\ref{chap:background},
 these estimands are defined on different scales, differ in their collapsibility,
 and make different assumptions on the data-generating procedure.
 A signal recovered under both therefore constitutes stronger evidence of a
 genuine difference in disease risk between genotype groups than a signal
 recovered under either alone.
 
-Additionally, the case-control weighted estimation strategy developed in
-Section~\ref{sec:replication} was the natural candidate for handling the
-case-control imbalance in these data, and was applied in the first instance.
-In application it produced a genomic inflation factor far in excess of what
+In order to target the relevant marginal estimands for the analysis, 
+a case-control weighted TMLE was constructed to handle the
+case-control imbalance in the study, and was applied in the first instance.
+In application, it produced a genomic inflation factor far in excess of what
 population structure alone could explain, which motivated a reversion to a
-design-based approach in which controls are subsampled to match a target
+design-based approach in which cases are subsampled to match a target
 prevalence similar to the strategy employed in Chapter~\ref{chap:biobank-mecfs}.
 The second half of this chapter reports a simulation study of the case-control
 weighted estimator to investigate whether the Type~I error rate is successfully
 controlled in regimes where cases become more scarce.
 
-\section{Study Design}
+\subsection{The DecodeME Study}\label{sec:decodeme-study}
+The primary DecodeME analysis compared 15,579 cases of European ancestry with
+259,909 UK Biobank controls, sampled to match the cases in sex ratio and
+ancestry~\cite{team_initial_2025}.
+The cases were genotyped on the UK Biobank Axiom array, the
+same genotyping platform used for
+the controls, and cases and controls were imputed jointly.
+The analysis identified eight genome-wide significant loci across its
+association analyses, including 6p22.2, 17q22 and 20q13.13, together with the
+class~II HLA allele HLA-DQA1*05:01, and estimated an SNP-based heritability of
+0.095 on the liability scale~\cite{team_initial_2025}.
+A female-only analysis of 12,833 cases recovered three of the six loci from the
+primary analysis, a male-only analysis of 2,746 cases found none, and none of the
+eight loci showed evidence of sex bias~\cite{team_initial_2025}.
+The genomic inflation factor of the primary analysis was 1.066.
+
+\subsection{Case-Control Sampling and Marginal Estimands}\label{sec:ccw-background}
+The statistical estimands targeted in this thesis, approximately identified
+under the working model of Section~\ref{sec:working-scm}, are marginal
+quantities defined with respect to the original population, and are therefore
+sensitive to the proportion of cases in the observed sample
+(Section~\ref{sec:outcome-dependent-sampling})~\cite{rose_causal_2011}.
+
+It is possible to account for this sampling imbalance by applying weights to the 
+of the known source-population prevalence to the estimation procedure so that the
+estimator targets the full-data parameter \cite{rose_simple_2011}. 
+The construction of such an estimation for genetic effects is given in 
+Section~\ref{sec:replication}. 
+A more naive approach to this is design based in which cases or controls observed 
+in the study are subsampled so that the case proportion in the analysed sample 
+matches a specified target prevalence, and the ordinary estimator is then applied.
+The first approach is favourable as it is statistically more efficient, 
+whereas the second discards data but requires no weighting procedure.
+
+\subsection{Aims and Objectives}\label{sec:decodeme-aims}
+This chapter addresses the third aim of this thesis (Section~\ref{sec:aims}):
+to determine whether genetic associations with ME/CFS are robust to the choice
+of estimand and to differences in case ascertainment between studies.
+Its objectives are to:
+\begin{enumerate}[leftmargin=*]
+    \item construct case-control weighted estimators of genetic effects that
+    adapt the weighting of Rose and van der Laan~\cite{rose_simple_2011} to the
+    comparison of cohorts with differing case proportions, and implement them
+    for the analysis of DecodeME (Section~\ref{sec:replication});
+    \item re-estimate the DecodeME lead associations as marginal risk
+    differences at genotyped proxy variants, in a female-only and a mixed-sex
+    cohort (Section~\ref{sec:decodeme-validation-results});
+    \item estimate the allelic effect difference at the same loci, and the
+    average interaction effect with sex in the mixed-sex cohort
+    (Section~\ref{sec:decodeme-validation-results});
+    \item characterise the bias and Type~I error of the weighted estimator by
+    simulation across numbers of cases and minor allele frequencies
+    (Section~\ref{sec:ccw-investigation}).
+\end{enumerate}
+
+\section{Case-Control Weighted Estimation for Replication}\label{sec:replication}
+In population genetics research for ME/CFS, there exists a lack of replication
+among reported genetic associations with the illness, which remains one of the
+largest gaps in the research area from a population genetics perspective
+\cite{10.1093/hmg/ddaa169}.
+Chapter~\ref{chap:background} described a framework for the estimation of
+asymptotically unbiased and efficient genetic effects that has been successfully
+applied in population genetics contexts \cite{roskams-hieter_epistatic_2025,
+labayle_semiparametric_2025}.
+What has yet to be discussed is how to design sufficient replication studies 
+using this framework.
+In a naive approach, one might consider running the same statistical analysis in
+a disjoint population and comparing the resulting estimates.
+However, disease status is realised in data as a binary variable, and cohorts
+differ in the proportion of cases they contain relative to the source
+population.
+Where two studies sample cases at different rates, the estimands they recover
+are not the same population-level quantity, and the resulting estimates are not
+directly comparable even when the underlying genetic effect is identical.
+
+To account for this, and for the analysis of DecodeME reported in this chapter,
+I adapt the case-control weighted estimation strategy of Rose and van der Laan
+\cite{rose_simple_2011} to the replication of genetic effects on disease.
+This strategy was developed for case-control studies in which the sampling bias
+is deliberate, as when cases are oversampled to maximise power.
+The estimator recovers the full-data estimand $\Psi(P_{X,0})$, defined with
+respect to the source population rather than to the observed sample.
+Two studies with different case proportions therefore target the same quantity,
+and their estimates become comparable.
+
+For valid replication, three assumptions must hold:
+\begin{enumerate}
+    \item \textbf{Exchangeability of effect modifiers}: the conditional outcome
+    distribution $P(Y \mid V, \mathbf{W}, \mathbf{C})$ is the same in both
+    populations.
+    This fails where the populations differ in unmeasured modifiers of the
+    genetic effect.
+    \item \textbf{Positivity in replication}: for all genotypes and covariate
+    strata observed in the discovery study, $P(V = v \mid \mathbf{W},
+    \mathbf{C}, S = \text{replication}) > 0$.
+    \item \textbf{Consistent estimand definition}: the estimand is identically
+    defined across studies, including the same confounders, covariates, and
+    outcome definition.
+\end{enumerate}
+
+\subsection{Adjusting for Sampling Bias}
+In this analysis, the working causal model and identification result of
+Section~\ref{sec:working-scm} is retained, since the assumed data-generating process is
+unchanged.
+However, the bias selection process must be taken into account.
+
+The replication study unit under independent case-control sampling is defined as
+\begin{equation}
+    O = \left((V_1, \textbf{W}_1, \textbf{C}_1),\; (V_0^j, \textbf{W}_0^j, \textbf{C}_0^j : j = 1 \dots J)\right) \sim P_0,
+\end{equation}
+in which a case is sampled from
+$P_{X,0}(V, \textbf{W}, \textbf{C} \mid Y=1)$ and $J$ controls from $P_{X,0}(V,
+\textbf{W}, \textbf{C} \mid Y=0)$, with $J = n_{\text{co}}/n_{\text{ca}}$ the
+number of controls per case.
+The source-population prevalence of disease, $q_0 \equiv P_{X,0}(Y = 1)$, is
+assumed to be known in this case.
+The conditional distributions $P_{X,0}(V, \textbf{W}, \textbf{C} \mid Y=1)$ and
+$P_{X,0}(V, \textbf{W}, \textbf{C} \mid Y=0)$, together with the weights $(q_0,
+1-q_0)$, determine the statistical model for the distribution of $O$.
+
+The choice of weights for cases and controls is intuitive.
+In the source population, cases occur at prevalence $q_0$ and controls at $1 -
+q_0$.
+Assigning weight $q_0$ to the case and $(1-q_0)/J$ to each of the $J$ controls
+restores the source-population proportions in the empirical loss, so that the
+estimator targets $\Psi(P_{X,0})$ rather than a parameter of the observed
+sample.
+
+Here, $q_0$ is assumed to be known or accurately estimated from external
+sources.
+For ME/CFS, prevalence estimates in the United Kingdom range from $0.2\%$ to
+$1.2\%$, with the most recent estimate at $0.6\%$
+(Section~\ref{sec:existing-evidence}), and this uncertainty propagates into the
+weighted estimates.
+Sensitivity to $q_0$ can be assessed by re-estimating the target parameter across
+this plausible range.
+
+\subsection{Construction of the Case-Control Weighted Efficient Estimator}
+This section will detail the construction of the case-control weighted TMLE for 
+the specific application of estimating genetic effects under biased sampling regimes.
+In this application, the marginal distribution $Q_{W,0}$ is estimated by weighted maximum likelihood,
+\begin{equation}
+    \hat{Q}_{W,n} = \arg\min_{Q_W} \sum_{i=1}^n \left( q_0 L^{F}(Q_W)(W_{1,i})
+    + \frac{1 - q_0}{J} \sum_{j=1}^J L^{F}(Q_W)(W^j_{0,i}) \right),
+\end{equation}
+where $L^{F}(Q_W) = -\log Q_W$ is the log-likelihood loss.
+The minimiser is the weighted empirical distribution of $\mathbf{W}$, so no
+learner is required.
+
+The outcome regression is estimated by minimising the case-control weighted
+Bernoulli loss, with $L^F$ as defined in Section~\ref{sec:tmle},
+\begin{equation} \label{eq:Q_Y_weighted}
+     L(Q_Y)(O) = q_0 L^{F}(Q_Y)(V_{1}, \textbf{W}_{1}, \textbf{C}_{1})
+    + \frac{1 - q_0}{J} \sum_{j=1}^J L^{F}(Q_Y)(V^j_{0}, \textbf{W}^j_{0}, \textbf{C}^j_{0}),
+\end{equation}
+and the genotype mechanism by minimising the corresponding weighted loss,
+\begin{equation} \label{eq:g_weighted}
+    L(g)(O) = -q_0 \log g(V_{1} \mid \textbf{W}_{1})
+    - \frac{1 - q_0}{J} \sum_{j=1}^J \log g(V^j_{0} \mid \textbf{W}^j_{0}).
+\end{equation}
+The targeting step uses the same parametric submodel as in
+Section~\ref{sec:tmle}, with the fluctuation parameter obtained by minimising
+the weighted rather than the full-data loss,
+\begin{equation}
+    \hat{\epsilon} = \arg\min_{\epsilon} \sum^n_{i=1}
+     \left( q_0 L^F(\hat{Q}(\epsilon))(V_{1,i}, \textbf{W}_{1,i}, \textbf{C}_{1,i})
+     + \frac{1-q_0}{J}\sum^J_{j=1} L^F(\hat{Q}(\epsilon))(V^j_{0,i}, \textbf{W}^j_{0,i}, \textbf{C}^j_{0,i}) \right).
+\end{equation}
+The resulting $\hat{Q}_{\hat\epsilon}$ is substituted into the case-control
+weighted plug-in estimator, yielding an estimate of the full-data target
+parameter.
+
+\subsection{Inference}
+The case-control weighted estimator is asymptotically linear with influence
+curve the weighted counterpart of the full-data efficient influence function
+\cite{rose_simple_2011},
+\begin{equation} \label{eq:ccw_IC}
+    D_n(O) = q_0 D^F_n(V_1, \textbf{W}_1, \textbf{C}_1, 1)
+    + \frac{1-q_0}{J}\sum^J_{j=1} D^F_n(V^j_{0}, \textbf{W}^j_{0}, \textbf{C}^j_{0}, 0).
+\end{equation}
+The variance of the estimator is estimated by the sample variance of
+\eqref{eq:ccw_IC}, from which Wald-type confidence intervals and $p$-values
+follow as in Section~\ref{sec:inference}.
+Because $q_0$ is treated as known, this variance does not reflect uncertainty in
+the prevalence itself, which is instead addressed by the sensitivity analysis
+described above.
+
+By explicitly accounting for differences in case proportion between discovery
+and replication cohorts, this construction yields estimators that target the
+same underlying causal parameter despite differences in sampling, provided the
+transport assumptions above are met.
+
+The estimator was implemented in \TMLE for this analysis, through the
+\texttt{prevalence} parameter of the TMLE and one-step estimators, and verified
+by the tests described in Sections~\ref{sec:ccw-implementation}
+and~\ref{sec:testing}.
+
+\section{Study Design}\label{sec:decodeme-design}
 
 \subsection{Cohort Definition}
 The primary analysis presented here uses a female-only cohort comprising 1,678
@@ -61,28 +258,16 @@ Because ME/CFS prevalence differs between the sexes, the mixed-sex cohort used
 for the interaction analysis was constructed separately, at a prevalence of
 approximately $0.6\%$ concordant with prevalence estimates from the literature
 \cite{samms_unequal_2025}, and comprises 1,837 cases and 304,468 controls.
+Matching the case proportion to these prevalences with the available UK Biobank
+controls required subsampling the DecodeME cases.
+The female cohort uses about 13\% of the 12,833 female cases in the primary
+female-only analysis, and the mixed-sex cohort about 12\% of the 15,579 cases in
+the primary analysis~\cite{team_initial_2025}.
 
 \subsection{Control of Case-Control Imbalance}
-The statistical estimands defined in Chapter~\ref{chap:targeted-learning} as a
-result of approximate identification are marginal quantities defined with
-respect to a source population, and are therefore sensitive to the proportion of
-cases in the observed sample \cite{rose_causal_2011}.
-Two analyses conducted at different case proportions do not recover the same
-population-level quantity, so some means of placing them on a common scale is
-required before any comparison can be made.
-
-Two strategies are available.
-The first is the case-control weighted estimation strategy of
-Section~\ref{sec:replication}, in which the estimation procedure is weighted by
-the known source-population prevalence so that the estimator targets the
-full-data parameter.
-The second is design-based in which cases or controls are subsampled so that the
-case proportion in the analysed sample matches a specified target prevalence,
-and the ordinary estimator is then applied.
-The first is statistically more efficient, as it uses all available observations
-(cases and controls), whereas the second discards data but requires no weighting
-procedure.
-The analyses reported in this chapter use the second, design-based approach.
+The analyses reported in Section~\ref{sec:decodeme-validation-results} use the
+design-based approach of Section~\ref{sec:ccw-background} rather than the
+weighted estimator of Section~\ref{sec:replication}.
 This was not the original intention, and the reasons for the change are the
 subject of Section~\ref{sec:ccw-investigation}.
 
@@ -108,10 +293,11 @@ dependence through the shared heterozygous class.
 Multiple testing was controlled by Bonferroni correction of the family-wise
 error rate \cite{bonferroni1936teoria} at $5\%$ across the variants tested.
 
-\section{Validation of DecodeME Associations}
+\section{Validation of DecodeME Associations}\label{sec:decodeme-validation-results}
 
 \subsection{Marginal Genetic Effects}
-Of the four loci evaluated in the female cohort, three were validated after
+Of the four variants evaluated in the female cohort, at three loci, three were
+validated after
 correction for multiple testing (Table~\ref{tab:decode_validation}).
 Two of these lie within the chromosome 6p22.2 locus, at proxies for rs9358913
 ($r^2 = 1.0$) and rs12661552 ($r^2 = 0.89$), and the third at a proxy for
@@ -125,9 +311,16 @@ Interpreted directly, an estimate of $2.5 \times 10^{-3}$ at the 17q22 locus
 means that the probability of ME/CFS is higher by approximately $0.25$
 percentage points among individuals carrying the assessed genotype than among
 those carrying the reference genotype, at the matched prevalence of $0.92\%$.
-This is a substantial relative change against a baseline of under one percent,
-and is consistent in magnitude with the odds ratios of approximately $1.08$
-reported by the primary analysis \cite{team_initial_2025}.
+This is a relative increase of about 27\% against a baseline of under one
+percent.
+At this prevalence, the odds ratios of about 1.08 per allele reported by the
+primary analysis~\cite{team_initial_2025} correspond to a risk difference of
+about $0.8 \times 10^{-3}$.
+Averaged over the two transitions, the estimates at 6p22.2 are close to this
+value (Figure~\ref{fig:decode_joint}).
+At 17q22, the effect is concentrated in the TC$\rightarrow$TT transition, whose
+estimate is about three times as large, while the CC$\rightarrow$TC estimate is
+close to zero (Section~\ref{sec:decodeme-nonlinear}).
 
 \begin{landscape}
 \begin{table}[H]
@@ -156,16 +349,17 @@ reported by the primary analysis \cite{team_initial_2025}.
 \end{table}
 \end{landscape}
 
-Here, we show three of four loci validate under an estimator targeting a
-different quantity, on a different scale providing support for these
-associations beyond that available from the primary analysis alone.
+These results show that three of the four variants, at two loci, are validated
+under an estimator targeting a different quantity on a different scale,
+providing support for these associations beyond that available from the primary
+analysis alone.
 The two analyses share the same case ascertainment and largely the same control
 pool, so this is not independent replication in the sense used in
 Chapter~\ref{chap:biobank-mecfs}.
-What is established through this targeted validation is that the signals are not
-artefacts of the parametric form assumed by the primary analysis.
+What this targeted validation indicates is that the signals are not artefacts of
+the parametric form assumed by the primary analysis.
 
-\subsection{Non-Linear Genetic Effects}
+\subsection{Non-Linear Genetic Effects}\label{sec:decodeme-nonlinear}
 Because both genotypic transitions were estimated at each locus, the departure
 from additivity at each variant is directly available as the allelic effect
 difference defined in Section~\ref{sec:causal_AED}.
@@ -190,8 +384,8 @@ variants tested (FWER-adjusted $p = 0.132$).
         \toprule
         Chr & Lead variant & Genotyped proxy (GRCh38) & $r^2$ & Non-linear effect & $p$ & FWER-adjusted $p$ \\
         \midrule
-        6p    & rs12661552  & 6:26239176:A:G  & 0.89 & $-3.6 \times 10^{-4}$ & 0.72  & 1.00 \\
-        6p    & rs9358913   & 6:26287827:A:G  & 1.00 & $-9.1 \times 10^{-4}$ & 0.42  & 1.00 \\
+        6p    & rs12661552  & 6:26287827:A:G  & 0.89 & $-3.6 \times 10^{-4}$ & 0.72  & 1.00 \\
+        6p    & rs9358913   & 6:26239176:A:G  & 1.00 & $-9.1 \times 10^{-4}$ & 0.42  & 1.00 \\
         17    & rs34626694  & 17:52192908:C:T & 0.99 & $+2.1 \times 10^{-3}$ & 0.033 & 0.132 \\
         20    & rs779402116 & 20:48911205:A:C & 1.00 & $+8.9 \times 10^{-4}$ & 0.31  & 1.00 \\
         \bottomrule
@@ -212,13 +406,24 @@ variants tested (FWER-adjusted $p = 0.132$).
     \label{fig:decode_joint}
 \end{figure}
 
+Figure~\ref{fig:decode_joint} shows the two transitions at each variant.
+At both 6p22.2 variants, the first transition (AA$\rightarrow$GA and
+GG$\rightarrow$AG respectively) is positive with a confidence interval that
+excludes zero, and the second is smaller and imprecise.
+At 17q22 the pattern is reversed: the CC$\rightarrow$TC estimate is close to zero
+and the TC$\rightarrow$TT estimate is about $2.5 \times 10^{-3}$, which is the
+departure from additivity tested above.
+At 20q13.3 only the CC$\rightarrow$AC transition differs from zero, with a
+negative estimate; Table~\ref{tab:decode_validation} reports the same contrast in
+the opposite direction (AC$\rightarrow$CC).
+
 The absence of detectable dominance at these loci is expected rather than
 surprising.
 As established in Section~\ref{sec:non-additive}, estimating a departure from
 additivity requires support in the rarer homozygous class, and the power to do
 so is a small fraction of that available for the marginal effect.
 With four loci and effects of the magnitude estimated here, the analysis is not
-well placed to detect non-additivity of the size that would be biologically
+well-placed to detect non-additivity of the size that would be biologically
 plausible, and these results should be read as an absence of evidence rather
 than evidence of only additive action occurring at these loci.
 
@@ -241,6 +446,12 @@ contrast between strata and is therefore supported by a fraction of the
 effective sample size available for the marginal effect, so the null result is
 weak evidence against sex-differential genetic effects rather than evidence for
 their absence.
+All fourteen interaction estimates lie within 0.001 of zero
+(Figure~\ref{fig:decode_gxs}), but their confidence intervals extend to about
+0.002 to 0.003 on either side, which is comparable to the marginal effects in the
+female cohort (Table~\ref{tab:decode_validation}).
+Sex differences as large as the marginal effects therefore cannot be excluded at
+most loci.
 
 \begin{figure}[H]
     \centering
@@ -292,9 +503,11 @@ lower matched prevalence, and the sex-matching of cases to controls introduces
 the selection concern described above.
 The 6p and 17 loci that validate in the female stratum are attenuated to nominal
 or non-significance here.
-This is consistent with the female stratum carrying the majority of the signal
-in a female-biased illness, and supports the decision to conduct the primary
-secondary analysis in that stratum.
+This attenuation is not, however, evidence of a female-specific effect: the
+gene-by-sex analysis found no interaction at these loci, and the primary
+analysis found no evidence of sex bias at any of its loci~\cite{team_initial_2025}.
+The selection concern is therefore the stronger reason for conducting the main
+secondary analysis in the female stratum.
 
 \subsection{Loci Identified by Targeted Estimation}
 The targeted analysis additionally identified seven FUMA-defined genome-wide
@@ -373,7 +586,11 @@ MAF (Figure~\ref{fig:inflated_qq}).
 Neither behaviour is explicable by residual population structure, which is
 controlled by the same principal components in both analyses, and the results
 are inconsistent with the asymptotic properties established in
-Chapter~\ref{chap:targeted-learning}.
+Section~\ref{sec:semi-parametric}.
+The genomic inflation factor was 2.07 for variants with a MAF of at least 0.15,
+3.35 for a MAF between 0.05 and 0.15, and 6.38 for a MAF below 0.05
+(Figure~\ref{fig:inflated_qq}), compared with 1.066 in the primary REGENIE
+analysis of the same cases~\cite{team_initial_2025}.
 
 \begin{figure}
     \centering
@@ -562,11 +779,137 @@ including in the cells where both are miscalibrated.
 
 The cause being unresolved is the reason the analyses reported in this chapter
 retain the design-based approach.
-Subsampling controls to a matched prevalence is less efficient, but its
+Subsampling cases to a matched prevalence is less efficient, but its
 calibration is not in question, and adopting it does not require a diagnosis
 that is not yet available.
 Establishing the source of the inflation, and with it whether the weighted
 estimator can be used at scale, is left for future work.
+
+\section{Discussion}\label{sec:decodeme-discussion}
+
+\subsection{Contributions}
+The novel contributions of this chapter are:
+\begin{enumerate}
+    \item the construction, for this analysis, of a case-control weighted
+    targeted estimator of genetic effects, which adapts the weighting of Rose
+    and van der Laan~\cite{rose_simple_2011} to genotype treatments through a
+    case--control unit of one case and $J$ controls, weighted losses for the
+    outcome regression, genotype mechanism and targeting step, and an
+    influence-curve-based variance (Section~\ref{sec:replication}), together with
+    its implementation in TMLE.jl (Section~\ref{sec:ccw-implementation});
+    \item a simulation study showing that the weighted estimator recovers the
+    source-population risk difference at sampling case fractions from 1\% to
+    50\%, and that its Type~I error matches that of the unweighted estimator,
+    with miscalibration confined to variants carried by few cases
+    (Section~\ref{sec:ccw-investigation});
+    \item the validation of DecodeME associations at 6p22.2 and 17q22 as
+    marginal risk differences, estimated semi-parametrically in a female-only
+    cohort (Section~\ref{sec:decodeme-validation-results});
+    \item estimates of departures from additivity and of gene-by-sex interaction
+    at the DecodeME loci, none of which survived correction for multiple
+    testing; and
+    \item seven loci not reported by the primary analysis, two of which are
+    supported by genotyped variants in linkage disequilibrium with the lead
+    variant.
+\end{enumerate}
+The weighted estimator was not used for the reported validation, because its
+application to the full DecodeME data produced inflation that the simulation
+study did not reproduce (Section~\ref{sec:ccw-investigation}).
+The remainder of this discussion places these results in the context of the
+primary analysis and of comparable work in other conditions.
+
+\subsection{Comparison with the Primary DecodeME Analysis}
+The targeted analysis validated two of the loci reported by the primary
+analysis while using a small fraction of its data. The sub-sampled female cohort contained
+1,678 cases, about 13\% of the 12,833 female cases in DecodeME's female-only
+analysis~\cite{team_initial_2025}.
+Agreement between estimators that target different quantities, a conditional
+odds ratio and a marginal risk difference, under different assumptions about the
+data-generating process, indicates that these associations do not depend on the
+logistic form of the primary model.
+The failure to validate the remaining loci is uninformative, because the
+subsample has far less power than the primary analysis.
+The magnitudes agree at 6p22.2, where the estimates averaged over both
+transitions are close to the risk difference implied by the primary odds ratio.
+At 17q22 the targeted estimates suggest that the effect is concentrated in the
+TT genotype, but this departure from additivity did not survive correction for
+multiple testing, and dominance contributes little to the heritability of most
+complex traits~\cite{doi:10.1126/science.abn8455}, so it is best left as a hypothesis
+for the full DecodeME sample to test.
+
+\subsection{Calibration under Case-Control Imbalance in Other Studies}
+The miscalibration found in the simulation grid mirrors that of conventional
+association tests.
+For single low-count variants, Ma et al.\ identified the minor allele count as
+the key parameter determining test calibration, and found the Firth test to have
+the best combination of Type~I error and power below a count of roughly
+400~\cite{ma_recommended_2013}.
+In an analysis of more than 1,400 binary phenotypes in the UK Biobank, Zhou et
+al.\ showed that linear and logistic mixed models produce large Type~I error
+rates when case-control ratios are unbalanced, and corrected this with a
+saddlepoint approximation~\cite{Zhou2018}.
+The grid shows that semi-parametric estimators with Wald-type inference share
+this limitation. As shown in Figure~\ref{fig:ccw_qq}, 
+the cells with inflated Type~I error, the expected number of
+minor alleles among cases was between two and four.
+The $1\%$ case-frequency filter used in Chapter~\ref{chap:biobank-mecfs} limits
+this regime, but in the smaller replication cohorts it admits variants carried
+by as few as four cases.
+
+Weighting to correct for sampling has also been applied to other selection
+mechanisms in genetic association studies.
+Weighting UK Biobank participants to the census population changed genetic
+association estimates for traits related to health, behaviour and socioeconomic
+status, at the cost of a $62\%$ reduction in effective sample
+size~\cite{van_alten_correcting_2025}, and weighting-based methods allow
+secondary phenotypes to be analysed in case-control
+samples~\cite{li_secondary_2020}.
+In both, as here, weighting recovers a population quantity at the price of
+precision and requires external information (Section~\ref{sec:outcome-dependent-sampling}).
+
+\subsection{The Inflation in the Full-Data Analysis}\label{sec:decodeme-inflation}
+The inflation observed when the weighted estimator was applied to all DecodeME
+cases remains unexplained, but comparison with other studies narrows the
+candidates.
+One such candidate, is that the estimator is overfitting the nuisance
+functions.
+The application adjusted for continuous principal components, whereas the
+simulation included a single binary confounder, for which a gradient-boosting
+model has nothing to overfit.
+Within a homogenous ancestry group, genotype depends only weakly on the principal
+components. For example, in the UKB1 cohort, the six retained components
+together explain about $0.05\%$ of genotype variance
+(Figure~\ref{fig:scree_loco}).
+Fitted and evaluated on the same data, a flexible model can assign higher
+probabilities to each individual's observed genotype, which shrinks the
+inverse-probability weights in the influence curve, and with them the estimated
+variance, most strongly for rare genotypes.
+This would produce inflation that grows as the minor allele frequency falls, as
+observed (Figure~\ref{fig:inflated_qq}).
+In simulations with flexible nuisance estimators, only cross-fitted doubly
+robust estimators achieved nominal confidence-interval
+coverage~\cite{zivich_machine_2021}.
+
+\subsection{Sex-Specific Effects}
+Restricting the main analysis to females follows from the female bias of
+ME/CFS and from the selection concerns of sex-matched designs
+(Section~\ref{sec:decodeme-design}).
+The results do not, however, point to sex-specific genetic effects.
+No gene-by-sex interaction was significant, and DecodeME's own sex-stratified
+analyses found no evidence of sex bias at any of its eight loci, with two of the
+female-significant variants also replicating in males~\cite{team_initial_2025}.
+This agrees with studies of other complex traits.
+Across 530 traits in the UK Biobank, Bernabeu et al.\ found differences in
+genetic architecture between the sexes to be small but
+widespread~\cite{bernabeu_sex_2021}, and Zhu et al.\ found that gene-by-sex
+interaction acts mainly by scaling the magnitude of shared genetic effects
+rather than through sex-specific variants~\cite{zhu_amplification_2023}.
+Detecting interactions of this kind requires far larger samples than detecting
+marginal effects (Section~\ref{sec:non-additive}), and the confidence intervals
+in Figure~\ref{fig:decode_gxs} are as wide as the marginal effects themselves.
+Because both cohorts draw their controls from the UK Biobank, sex-differential
+participation in that cohort~\cite{pirastu_genetic_2021} is a further reason to
+interpret sex-stratified estimates with caution.
 
 \subsection{Limitations}
 Several limitations bear on the results of this chapter.
@@ -599,11 +942,23 @@ captured by the confounder set, and cryptic relatedness.
 Any of these may contribute to the behaviour observed in application, and the
 grid neither implicates nor excludes them.
 
+The validation used about 13\% of the female DecodeME cases, so it has far less
+power than the primary analysis, and loci that were not validated cannot be
+interpreted as unsupported.
+The risk difference reported for each variant is that of the transition
+contributing most to the joint test, which selects the larger of two estimates
+and so overstates the effect.
+The primary analysis also had many more cases than the targeted analysis, so
+genuine additive associations of the sizes estimated here would be expected to
+appear in it; the seven additional loci are therefore candidates for
+replication rather than established associations.
+
 \subsection{Summary}
-This chapter reported a secondary analysis of the DecodeME cohort using targeted
-estimation.
+This chapter constructed a case-control weighted targeted estimator of genetic
+effects for the analysis of DecodeME, and reported a secondary analysis of the
+DecodeME cohort using targeted estimation.
 In a female-only cohort of 1,678 cases and 169,643 matched controls at a
-prevalence of $0.92\%$, three of four loci identified by the primary analysis
+prevalence of $0.92\%$, three of four variants identified by the primary analysis
 were validated after correction for multiple testing, at 6p22.2 and 17q22.
 No departure from additivity survived correction, though a nominal effect was
 observed at the chromosome 17 locus, and no gene-by-sex interaction was
@@ -624,7 +979,9 @@ and is addressed by filtering on minor allele count rather than frequency.
 
 This finding does not account for the inflation seen in application, which arose
 in an analysis of $15{,}579$ cases at variants that were not rare.
-Its cause remains unidentified.
+Its cause remains unidentified, although overfitting of the nuisance functions
+to continuous confounders, which the grid could not test, is a candidate
+(Section~\ref{sec:decodeme-inflation}).
 What the grid does establish is that the case-control weighting is not
 responsible, since the weighted and standard estimators behave alike throughout,
 including where both are miscalibrated.
